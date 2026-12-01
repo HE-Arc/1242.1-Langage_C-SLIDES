@@ -147,6 +147,10 @@
     .reveal svg.diagram .arrow { fill: none; stroke: #000000; stroke-width: 3; }
     .reveal svg.diagram .arrow.red { stroke: #FF0000; stroke-width: 5; }
     .reveal svg.diagram .step { fill: #0070C0; }
+    .reveal svg.diagram .memcell.heap { fill: #00B0F0; }
+    .reveal svg.diagram .zone { stroke: #1F3864; stroke-width: 2; stroke-dasharray: 10 8; }
+    .reveal svg.diagram .tie { stroke: #0000FF; stroke-width: 2; }
+    .reveal svg.diagram text.zonelabel { font-size: 30px; fill: #1F3864; }
 
     /* call-by-value walkthrough: one gutter character per code line, coloured by the function it belongs to */
     .reveal code .bar { display: inline-block; width: 1ch; }
@@ -202,8 +206,8 @@
       line-height: 42px;
       white-space: nowrap;
     }
-    .reveal .bar-count { width: 110px; font-family: 'Courier New', Courier, monospace; font-weight: bold; font-size: 38px; text-align: left; }
-    .reveal .scale { display: flex; justify-content: flex-end; padding-right: 126px; font-size: 24px; color: #1F3864; }
+    .reveal .bar-count { width: 210px; font-family: 'Courier New', Courier, monospace; font-weight: bold; font-size: 38px; text-align: left; white-space: nowrap; }
+    .reveal .scale { display: flex; justify-content: flex-end; padding-right: 226px; font-size: 24px; color: #1F3864; }
     .reveal .scale span { width: 55px; text-align: left; border-left: 2px solid #1F3864; padding-left: 2px; }
 
     .reveal .seg { display: flex; align-items: stretch; }
@@ -235,21 +239,8 @@
     .reveal code .here { color: #0000FF; font-weight: bold; }
     .reveal .seg .left.stacklbl { align-self: flex-start; padding-top: 6px; }
 
-    .reveal .orgmap { display: grid; margin: 0 auto; width: max-content; }
-    .reveal .orgmap .box {
-      box-sizing: border-box;
-      border-left: 4px solid #000;
-      border-right: 4px solid #000;
-      border-top: 2px solid #000;
-      text-align: center;
-      font-size: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .reveal .box-cell { box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 30px; }
-    .reveal .orgmap .lbl { font-size: 32px; padding-left: 14px; display: flex; align-items: center; }
-    .reveal .orgmap .side { font-size: 28px; color: #0000FF; display: flex; align-items: center; justify-content: center; text-align: center; }
+    .reveal svg.orgsvg text { font-family: "Roboto", Helvetica, sans-serif; font-size: 32px; }
+    .reveal svg.orgsvg .cell { stroke: #000; stroke-width: 2; }
 
     .reveal .chars { display: flex; align-items: center; font-size: 30px; }
     .reveal .chars .ptr {
@@ -300,18 +291,17 @@
         <h2>
           Allocation dynamique
         </h2>
-        <p class="tight">1. Allocation statique vs dynamique</p>
+        <p class="tight">1. Taille fixe vs allocation dynamique</p>
         <p class="tight">2. Allocation de variables en mémoire</p>
         <p class="tight">3. Allocation de tableaux</p>
         <p class="tight">4. Tableaux de pointeurs</p>
-        <aside class="notes">Référence:<br>http://fr.wikibooks.org/wiki/Programmation_C/Tableaux<br>intéressant  . P.ex. la possibilité d'écrire   T[i]    ou i[T]   (à éviter!!)</aside>
       </section>
 
       <!----------          ALLOCATION STATIQUE VS DYNAMIQUE          ---------->
       <section>
 
         <section>
-          <h2 class="long-title">10.1 Allocation de mémoire statique</h2>
+          <h2 class="long-title">10.1 Taille connue à la compilation</h2>
           <p class="tight flush" style="padding-left: 80px; font-size: 1.3em;">Taille en octets ?</p>
           <div style="display: flex; align-items: flex-start; justify-content: center; gap: 30px;">
             <pre style="width: 1060px; margin: 0; flex: none;"><code
@@ -324,7 +314,7 @@
 
             <span class="note">2)</span> short d[10][9];
 
-            <span class="note">3)</span> float e[] = {2.1,1.1,9.22,-7.1,8.992};
+            <span class="note">3)</span> int e[] = {2,1,9,-7,8};
 
             <span class="note">4)</span> double a, b, c;
 
@@ -332,41 +322,41 @@
 
             <span class="note">6)</span> char *h;
 
-            <span class="note">7)</span> float *i[10];
+            <span class="note">7)</span> double *i[10];
           </code></pre>
-            <div style="width: 600px;">
-              <div class="bar-row fragment"><div class="bar" style="width: 55px;">char</div><div class="bar-count">x40</div></div>
-              <div class="bar-row fragment"><div class="bar" style="width: 110px;">short</div><div class="bar-count">x90</div></div>
-              <div class="bar-row fragment"><div class="bar" style="width: 220px;">int, float</div><div class="bar-count">x5</div></div>
-              <div class="bar-row fragment"><div class="bar" style="width: 440px;">double</div><div class="bar-count">x3</div></div>
+            <div style="width: 700px;">
+              <div class="bar-row fragment"><div class="bar" style="width: 55px;">char</div><div class="bar-count">x40 = <span class="blue">40</span></div></div>
+              <div class="bar-row fragment"><div class="bar" style="width: 110px;">short</div><div class="bar-count">x90 = <span class="blue">180</span></div></div>
+              <div class="bar-row fragment"><div class="bar" style="width: 220px;">int</div><div class="bar-count">x5 = <span class="blue">20</span></div></div>
+              <div class="bar-row fragment"><div class="bar" style="width: 440px;">double</div><div class="bar-count">x3 = <span class="blue">24</span></div></div>
               <div class="scale"><span>8</span><span></span><span></span><span></span><span>4</span><span></span><span>2</span><span>1</span></div>
-              <div class="bar-row fragment"><div class="bar" style="width: 440px;">Pointeur – sous win64</div><div class="bar-count">x1</div></div>
-              <div class="bar-row fragment"><div class="bar" style="width: 440px;">Pointeur – sous win64</div><div class="bar-count">x1</div></div>
-              <div class="bar-row fragment"><div class="bar" style="width: 440px;">Pointeur – sous win64</div><div class="bar-count">x10</div></div>
+              <div class="bar-row fragment"><div class="bar" style="width: 440px;">Pointeur (64 bits)</div><div class="bar-count">x1 = <span class="blue">8</span></div></div>
+              <div class="bar-row fragment"><div class="bar" style="width: 440px;">Pointeur (64 bits)</div><div class="bar-count">x1 = <span class="blue">8</span></div></div>
+              <div class="bar-row fragment"><div class="bar" style="width: 440px;">Pointeur (64 bits)</div><div class="bar-count">x10 = <span class="blue">80</span></div></div>
             </div>
           </div>
-          <aside class="notes"><b>Short char: 1 octet</b><br><b>Int               2 octets</b><br><b>Float         : 4 octets</b><br><b>Double      : 8 octets</b><br><b>(En DOS : p = 2 -&gt; Adressage de 65535 octets</b><br><b>               p = 4, -&gt; Adressage de 4294967296 octets = 4 Gigaoctets = 4096 MegaOctets</b><br><b>en Win32 : p = 4) .</b><br>Système 64: 18446744073709551616 bytes = 18014398509481984 kB = 17592186044416 MB = 17179869184 GB = 16777216 TB =16384 PB =<br>float A, B, C;        			/* réservation de 12  octets */<br>short D[10][20];      		/* réservation de 400 octets */<br>char E[] = {"Hello !"};	/* réservation de 8  octets */<br>char F[][10] = {"un", "deux", "trois", "quatre"};	/* réservation de 40  octets */<br><b>double *G;      // réservation de p octets</b><br><b>char *H;        	// réservation de p octets, la taille ne dépend pas du type pointé (un pointeur contient une adresse)</b><br><b>float *I[10];   	/* réservation de 10*p octets */</b></aside>
         </section>
 
         <section>
-          <h2 class="long-title">10.1 L'opérateur unaire et fonction : <span class="mono blue">sizeof</span>()</h2>
+          <h2>10.1 L'opérateur <span class="mono blue">sizeof</span></h2>
           <p>L’opérateur <span class="mono blue">sizeof</span> donne, en octets :</p>
           <br>
           <div style="display: grid; grid-template-columns: 900px 500px; row-gap: 20px; align-items: center; padding-left: 200px;">
-            <p class="flush tight">La taille d’une variable <span class="mono">&lt;var&gt;</span></p>
-            <p class="flush tight"><span class="syntax"><span class="blue">sizeof</span> &lt;var&gt;</span></p>
-            <p class="flush tight">La taille d’une constante <span class="mono">&lt;const&gt;</span></p>
-            <p class="flush tight"><span class="syntax"><span class="blue">sizeof</span> &lt;const&gt;</span></p>
+            <p class="flush tight">La taille d’une expression <span class="mono">&lt;expr&gt;</span><br>(variable, constante, <span class="mono">tab[0]</span>, <span class="mono">*p</span>…)</p>
+            <p class="flush tight"><span class="syntax"><span class="blue">sizeof</span> &lt;expr&gt;</span></p>
             <p class="flush tight">La taille d’un type <span class="mono">&lt;type&gt;</span></p>
             <p class="flush tight"><span class="syntax"><span class="blue">sizeof(</span>&lt;type&gt;<span class="blue">)</span></span></p>
           </div>
           <br>
           <p class="tight">⚠ Les parenthèses sont obligatoires pour un type</p>
           <p class="tight indent-1"><span class="mono blue">sizeof(</span><span class="mono">int</span><span class="mono blue">)</span></p>
+          <p class="tight">Facultatives pour une expression : <span class="mono"><span class="blue">sizeof</span> x</span> ou <span class="mono"><span class="blue">sizeof(</span>x<span class="blue">)</span></span></p>
+          <br>
+          <p class="tight">Un opérateur, pas une fonction : la taille est calculée à la compilation</p>
         </section>
 
         <section>
-          <h2 class="long-title">10.1 L'opérateur unaire et fonction : <span class="mono blue">sizeof</span>()</h2>
+          <h2>10.1 L'opérateur <span class="mono blue">sizeof</span></h2>
           <pre style="width: 1100px; font-weight: bold;"><code
             class="nohighlight"
             data-trim
@@ -376,14 +366,13 @@
             short tabA[10];
             char  tabB[5][10];
 
-            sizeof tabA; // 20 bytes
-            sizeof tabB; // 50 bytes
-            sizeof 4.25; // 8 bytes
-            sizeof "Hello !"; // 8 bytes
-            sizeof(float); // 4 bytes
-            sizeof(double);   // 8 bytes
+            sizeof tabA        // <span class="blue">20</span>
+            sizeof tabB        // <span class="blue">50</span>
+            sizeof 4.25        // <span class="blue">8</span>   (double)
+            sizeof "Hello !"   // <span class="blue">8</span>   (7 caractères + '\0')
+            sizeof(int)        // <span class="blue">4</span>
+            sizeof(double)     // <span class="blue">8</span>
           </code></pre>
-          <aside class="notes"><b>sizeof tabA</b> 		-&gt; 20 octets<br><b>sizeof tabB</b> 		-&gt; 50 octets<br><b>sizeof 4.25</b> 		-&gt; 8 octets<br><b>sizeof "Hello !"</b> 	  	-&gt; 10 octets<br><b>sizeof(float)</b> 		-&gt; 4 octets<br><b>sizeof(double)</b> 		-&gt; 8 octets</aside>
         </section>
 
         <section>
@@ -428,11 +417,11 @@
             <line class="rule" x1="0" y1="80" x2="1500" y2="80" style="stroke: #1F3864;" /><line class="rule" x1="0" y1="130" x2="1500" y2="130" style="stroke: #1F3864;" />
             <rect class="memcell" x="60" y="80" width="45" height="50" /><rect class="memcell" x="105" y="80" width="45" height="50" /><rect class="memcell" x="150" y="80" width="45" height="50" /><rect class="memcell" x="195" y="80" width="45" height="50" />
             <circle cx="82" cy="105" r="9" /><circle cx="127" cy="105" r="9" /><circle cx="172" cy="105" r="9" /><circle cx="217" cy="105" r="9" />
-            <rect class="memcell" x="290" y="80" width="430" height="50" /><rect class="memcell" x="725" y="80" width="170" height="50" /><rect class="memcell" x="900" y="80" width="140" height="50" /><rect class="memcell" x="1045" y="80" width="220" height="50" />
+            <rect class="memcell" x="290" y="80" width="430" height="50" /><rect class="memcell" x="725" y="80" width="170" height="50" /><rect class="memcell" x="900" y="80" width="140" height="50" /><rect class="memcell" x="1045" y="80" width="240" height="50" />
             <text class="mono white" x="505" y="115" text-anchor="middle">"Bonjour Monsieur\0"</text>
             <text class="mono white" x="810" y="115" text-anchor="middle">"ABC\0"</text>
             <text class="mono white" x="970" y="115" text-anchor="middle">"x\0"</text>
-            <text class="mono white" x="1155" y="115" text-anchor="middle">" byby\0"</text>
+            <text class="mono white" x="1165" y="115" text-anchor="middle">"Bye bye\0"</text>
             <path class="arrow" d="M 82 105 V 10 H 1155 V 76" marker-end="url(#tip7)" />
             <path class="arrow" d="M 127 105 V 28 H 970 V 76" marker-end="url(#tip7)" />
             <path class="arrow" d="M 172 105 V 46 H 810 V 76" marker-end="url(#tip7)" />
@@ -443,16 +432,16 @@
         <section>
           <h2>10.1 La fonction <span class="mono blue">malloc()</span></h2>
           <p class="tight">La fonction <span class="mono blue">malloc</span> réserve/alloue <b>dynamiquement</b> de la mémoire lors de l’exécution du programme</p>
-          <p class="tight"><b>Syntaxe </b>&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax"><span class="blue">void* </span>malloc(int <span class="red">N</span>)</span></p>
-          <p class="tight"><b>Paramètre  </b><span class="mono red">N</span> le nombre de bytes à réserver</p>
+          <p class="tight"><b>Syntaxe </b>&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax"><span class="blue">void *</span>malloc(size_t <span class="red">N</span>)</span></p>
+          <p class="tight"><b>Paramètre  </b><span class="mono red">N</span> le nombre d'octets à réserver, de type <span class="mono">size_t</span> (entier non signé, le type du résultat de <span class="mono">sizeof</span>)</p>
           <p class="tight"><b>Retour </b></p>
-          <p class="tight indent-1"><span class="blue">l'adresse</span> de type <span class="mono blue">void*</span> d'un bloc en mémoire de <span class="mono red">N</span> octets</p>
+          <p class="tight indent-1"><span class="blue">l'adresse</span> de type <span class="mono blue">void *</span> d'un bloc en mémoire de <span class="mono red">N</span> octets</p>
           <p class="tight indent-1">ou <span class="mono blue">NULL</span> s'il n'y a pas assez de mémoire.</p>
           <br>
           <p class="tight"><b>Notes </b></p>
+          <p class="tight"><error>⚠ Le contenu du bloc n'est <b>pas initialisé</b> : valeurs indéterminées</error></p>
           <p class="tight">L’allocation dynamique se fait sur le tas</p>
           <p class="tight">Il faut ajouter <span class="mono blue">#include &lt;stdlib.h&gt;</span></p>
-          <aside class="notes">Puisque l’allocation est faite sur le tas, les données sont nulles? Apparemment pas  avec gcc sous Windows.<br>Notion de “dynamique” par rapport à statique ou automatique (autres classes d’allocation)</aside>
         </section>
 
         <section>
@@ -480,7 +469,28 @@
 
             ptr  = <span class="red">(char *) </span>malloc(4000);
           </code></pre>
-          <aside class="notes">[ Référence] http://c.developpez.com/faq/?page=bonnes_pratiques]*<br>Contrairement aux idées reçues, le cast du malloc / calloc / realloc n'est pas obligatoire en C.<br><br>Dans les premières versions du C, le pointeur générique (void *) n'existait pas. La fonction malloc renvoyait un pointeur de type char *, ce qui rendait le cast obligatoire lorsque le pointeur utilisé pour stocker cette valeur retournée est de type différent.<br><br>Le C ANSI a cependant introduit le type "pointeur générique" (void *) qui, au vu des conversions implicites, peut être assigné, sans cast, à un pointeur de n'importe quel type (de même, un pointeur de n'importe quel type peut être assigné, sans cast, à un pointeur générique). Depuis, il n'était donc plus nécessaire de caster malloc.<br><br>Si votre compilateur refuse de compiler votre code tant que vous ne castez pas malloc, alors :<br>soit vous utilisez un compilateur non conforme (ce qui est très peu probable de nos jours à moins que vous utilisiez un compilateur datant de l'avant-normalisation, c'est-à-dire un compilateur des années 70 ou 80 ...).<br><br>soit vous compilez en mode "C++", c'est-à-dire que votre compilateur (qui est donc apparemment capable de compiler aussi bien du code C que du code C++) pense que votre code est écrit en C++ (dans lequel le cast de void * vers un autre type pointeur est obligatoire) et non en C (dans lequel caster malloc est non seulement inutile mais aussi de mauvais style). Généralement les fichiers sources C++ portent l'extension .cpp et les fichiers sources C l'extension .c, mais cela peut changer d'un compilateur à un autre. Il faut donc faire bien attention sur ce point là.</aside>
+          <p class="tight">Inutile en C : <span class="mono">void *</span> se convertit seul en tout type de pointeur (obligatoire en C++)</p>
+        </section>
+
+        <section>
+          <h2>10.1 Tester le retour de <span class="mono blue">malloc()</span></h2>
+          <p class="tight">Toujours tester le retour de <span class="mono blue">malloc</span> avant d'utiliser le bloc</p>
+          <pre style="width: 1000px; font-weight: bold; margin-left: 500px;"><code
+            class="nohighlight"
+            data-trim
+            data-noescape
+            style="font-size: 1.6em;">
+
+            char *ptr2 = malloc(4000000000);
+            <span class="blue">if (ptr2 == NULL)</span>
+            <span class="blue">{</span>
+                printf("Pas assez de mémoire\n");
+                return EXIT_FAILURE;
+            <span class="blue">}</span>
+            ...
+            free(ptr2);
+          </code></pre>
+          <p class="tight"><error>⚠ Sans ce test, utiliser <span class="mono">ptr2</span> quand il vaut <span class="mono">NULL</span> : comportement indéfini (plantage)</error></p>
         </section>
 
         <section>
@@ -491,10 +501,10 @@
           <p class="tight">Libère le bloc de mémoire désigné par <span class="mono red">&lt;adresse&gt;</span></p>
           <p class="tight">N'a pas d'effet si le pointeur a la valeur <span class="mono blue">NULL</span></p>
           <br>
-          <p class="tight">La mémoire est <span class="blue">libérée automatiquement </span>à la fin du programme, même si <span class="mono blue">free</span> n’a pas été utilisée</p>
+          <p class="tight">À la fin du programme, le <span class="blue">système d'exploitation</span> récupère la mémoire du programme, même sans <span class="mono blue">free</span></p>
+          <p class="tight"><error>⚠ Il faut quand même libérer ce qu'on alloue : un programme qui tourne longtemps, ou une fonction appelée souvent, consommerait de plus en plus de mémoire (fuite mémoire, slide suivante)</error></p>
           <br>
           <p class="tight"><error>Ne pas oublier <span class="mono">#include &lt;stdlib.h&gt;</span></error></p>
-          <aside class="notes">https://stackoverflow.com/questions/1957099/how-do-free-and-malloc-work-in-c</aside>
         </section>
 
         <section>
@@ -502,9 +512,12 @@
           <p>Si on perd l'adresse d'un bloc de mémoire alloué avec <span class="mono blue">malloc</span>, sans au préalable l'avoir libéré avec <span class="mono blue">free</span> → <highlight>fuite mémoire</highlight></p>
           <br>
           <p>Attention à ne pas utiliser un bloc de mémoire déjà libéré par <span class="mono blue">free</span></p>
+          <p>Ne pas libérer deux fois le même bloc (double <span class="mono blue">free</span>) : <error>comportement indéfini</error></p>
           <br>
           <div style="border: 2px solid #92D050; border-radius: 16px; padding: 10px 20px; margin: 0 100px 0 200px;">
             <p class="flush tight"><b style="color: #00CC00;">Bonne pratique : affecter la valeur NULL au pointeur immédiatement après avoir libéré le bloc de mémoire concerné.</b></p>
+            <p class="flush tight mono" style="text-align: center;"><b>free(ptr);&nbsp;&nbsp;ptr = NULL;</b></p>
+            <p class="flush tight"><b style="color: #00CC00;">Un second <span class="mono">free(ptr)</span> n'a alors pas d'effet (<span class="mono">free(NULL)</span> ne fait rien).</b></p>
           </div>
           <br>
           <p><span class="mono blue">free</span> ne doit être utilisée que pour libérer de la mémoire allouée par <span class="mono blue">malloc</span></p>
@@ -516,37 +529,62 @@
       <section>
 
         <section>
-          <h2>6.3 Organisation mémoire</h2>
-          <p class="tight" style="text-align: right; padding: 0 60px 0 0; font-size: 0.8em; margin-top: -40px;"><i><b>Schéma théorique</b> : Dépend des OS et de la plateforme HW</i></p>
-          <div class="orgmap" style="grid-template-columns: 300px 330px 430px 230px 170px; grid-template-rows: 60px 80px 150px 52px 52px 52px 40px 90px;">
-            <div class="side" style="grid-column: 1; grid-row: 1; color: #000; justify-content: flex-start;"><b>haute</b></div>
-            <div class="side" style="grid-column: 1; grid-row: 2 / 7; flex-direction: column; gap: 20px;"><span>⇩ Adresses mémoire (Windows) ⇩</span><span>RAM</span><span>Mémoire du programme</span></div>
-            <div class="side" style="grid-column: 1; grid-row: 8; flex-direction: column; align-items: flex-start;"><span>kernel</span><b style="color: #000;">basse</b></div>
-            <div class="box" style="grid-column: 2; grid-row: 1; border-top: 4px solid #000;">…</div>
-            <div class="box" style="grid-column: 2; grid-row: 2; background: #00CC33; color: #0000FF; font-size: 44px;">⬇</div>
-            <div class="box" style="grid-column: 2; grid-row: 3; background: #00CC33; color: #FF0000; font-size: 44px; outline: 4px solid #FF0000; outline-offset: -4px; align-items: flex-end;">⬆</div>
-            <div class="box" style="grid-column: 2; grid-row: 4; background: #FFC000;">bss segment</div>
-            <div class="box" style="grid-column: 2; grid-row: 5; background: #FFFF00;">data segment</div>
-            <div class="box" style="grid-column: 2; grid-row: 6; background: #D7E4BD;">text segment</div>
-            <div class="box" style="grid-column: 2; grid-row: 7;">…</div>
-            <div class="box" style="grid-column: 2; grid-row: 8; background: #FFFF99; border-bottom: 4px solid #000; font-weight: bold;">OS kernel</div>
-            <div class="lbl" style="grid-column: 3; grid-row: 2; align-items: flex-start;">Pile (stack)</div>
-            <div class="lbl" style="grid-column: 3; grid-row: 3; align-items: flex-end;"><b class="red">Tas (heap)</b></div>
-            <div class="lbl" style="grid-column: 3; grid-row: 4;">Données non initialisées</div>
-            <div class="lbl" style="grid-column: 3; grid-row: 5;">Données initialisées</div>
-            <div class="lbl" style="grid-column: 3; grid-row: 6;">Instructions du   prog.</div>
-            <div class="side" style="grid-column: 4; grid-row: 2 / 4; border-left: 3px solid #0000FF;">Allocation<br>dynamique</div>
-            <div class="side" style="grid-column: 4; grid-row: 4 / 7; border-left: 3px solid #0000FF;">Allocation<br>statique</div>
-            <div class="side" style="grid-column: 5; grid-row: 2 / 6; border-left: 3px solid #0000FF;">Données</div>
-            <div class="side" style="grid-column: 5; grid-row: 6; border-left: 3px solid #0000FF;">Code</div>
-          </div>
-          <aside class="notes">https://stackoverflow.com/questions/79923/what-and-where-are-the-stack-and-heap</aside>
+          <h2>10.2 Organisation mémoire (rappel du 6.3)</h2>
+          <svg class="orgsvg" width="1700" height="800" viewBox="0 0 1700 800" style="display: block; margin: 0 auto;">
+            <defs>
+              <marker id="ar-mem" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0000FF"></path></marker>
+              <pattern id="hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#eeeeee"></rect><line x1="0" y1="0" x2="0" y2="16" stroke="#999" stroke-width="4"></line></pattern>
+            </defs>
+            <!-- column -->
+            <rect class="cell" x="560" y="20" width="300" height="80" fill="#d9d9d9"></rect>
+            <text x="710" y="70" text-anchor="middle" font-weight="bold">Noyau (kernel)</text>
+            <rect class="cell" x="560" y="100" width="300" height="40" fill="#FFFFFF"></rect>
+            <text x="710" y="128" text-anchor="middle">…</text>
+            <rect class="cell" x="560" y="140" width="300" height="300" fill="#00cc33"></rect>
+            <path d="M775,155 L815,155 L815,175 L835,175 L795,205 L755,175 L775,175 z" fill="#0000FF"></path>
+            <path d="M775,425 L815,425 L815,405 L835,405 L795,375 L755,405 L775,405 z" fill="#0000FF"></path>
+            <rect class="cell" x="560" y="440" width="300" height="55" fill="#ffc000"></rect>
+            <text x="710" y="478" text-anchor="middle" font-style="italic">bss</text>
+            <rect class="cell" x="560" y="495" width="300" height="55" fill="#ffff00"></rect>
+            <text x="710" y="533" text-anchor="middle" font-style="italic">data</text>
+            <rect class="cell" x="560" y="550" width="300" height="55" fill="#d8e4bc"></rect>
+            <text x="710" y="588" text-anchor="middle" font-style="italic">text</text>
+            <rect class="cell" x="560" y="605" width="300" height="40" fill="#FFFFFF"></rect>
+            <text x="710" y="633" text-anchor="middle">…</text>
+            <rect class="cell" x="560" y="645" width="300" height="60" fill="url(#hatch)"></rect>
+            <text x="710" y="686" text-anchor="middle" font-weight="bold">Réservé</text>
+
+            <!-- left side -->
+            <text x="40" y="45" font-weight="bold">haute</text>
+            <text x="40" y="725" font-weight="bold">basse</text>
+            <path d="M75,60 L115,60 L115,650 L140,650 L95,700 L50,650 L75,650 z" fill="none" stroke="#5b9bd5" stroke-width="3"></path>
+            <text transform="translate(105,380) rotate(-90)" text-anchor="middle" font-size="28">Adresses</text>
+            <line x1="460" y1="145" x2="460" y2="600" stroke="#0000FF" stroke-width="3" marker-start="url(#ar-mem)" marker-end="url(#ar-mem)"></line>
+            <text transform="translate(440,372) rotate(-90)" text-anchor="middle" fill="#0000FF">Mémoire du programme</text>
+            <line x1="430" y1="140" x2="560" y2="140" stroke="#000" stroke-width="1"></line>
+            <line x1="430" y1="605" x2="560" y2="605" stroke="#000" stroke-width="1"></line>
+
+            <!-- right side labels -->
+            <text x="880" y="70" fill="#666666">inaccessible au programme</text>
+            <text x="880" y="180" fill="#0000FF">Pile : <tspan font-style="italic">stack</tspan></text>
+            <text x="880" y="215" font-size="26">variables locales : allocation <tspan font-weight="bold">automatique</tspan></text>
+            <text x="880" y="395" fill="#0000FF">Tas : <tspan font-style="italic">heap</tspan></text>
+            <text x="880" y="430" font-size="26"><tspan font-family="'Courier New', monospace">malloc</tspan> / <tspan font-family="'Courier New', monospace">free</tspan> : allocation <tspan font-weight="bold">dynamique</tspan></text>
+            <text x="880" y="478">Données non initialisées</text>
+            <text x="880" y="533">Données initialisées</text>
+            <text x="880" y="588">Instructions du programme</text>
+            <path d="M1250,445 Q1265,445 1265,465 L1265,485 Q1265,495 1280,495 Q1265,495 1265,505 L1265,525 Q1265,545 1250,545" fill="none" stroke="#000" stroke-width="2"></path>
+            <text x="1295" y="505" font-size="26">allocation <tspan font-weight="bold">statique</tspan></text>
+            <text x="880" y="686" fill="#666666">adresse <tspan font-family="'Courier New', monospace">NULL</tspan> : accès interdit</text>
+
+            <text x="880" y="770" fill="#FF0000" font-size="26">⚠ Schéma simplifié : dépend de l’OS et du matériel</text>
+          </svg>
         </section>
 
         <section>
           <h2 class="long-title">10.2 Allocation mémoire<br>variable locale, globale</h2>
           <div style="display: flex; align-items: flex-start; justify-content: center; gap: 60px; margin-top: -20px;">
-            <pre style="width: 700px; margin: 0; flex: none;"><code
+            <pre style="width: 940px; margin: 0; flex: none;"><code
             class="nohighlight"
             data-trim
             data-noescape
@@ -558,7 +596,8 @@
             <span class="gutter"> </span>{
             <span class="gutter"> </span> int x=3;
             <span class="gutter"> </span> int i;
-            <span class="gutter"> </span> int *k=malloc(<span class="red">8</span>);
+            <span class="gutter"> </span> int *k=malloc(<span class="red">2*sizeof(int)</span>);
+            <span class="gutter"> </span> if (k==NULL) return EXIT_FAILURE;
             <span class="gutter"> </span> *(k+1)=20;
             <span class="gutter"> </span> free(k);
             <span class="gutter"> </span> k=NULL;
@@ -579,7 +618,7 @@
         <section>
           <h2 class="long-title">10.2 Allocation mémoire<br>variable locale, globale</h2>
           <div style="display: flex; align-items: flex-start; justify-content: center; gap: 60px; margin-top: -20px;">
-            <pre style="width: 700px; margin: 0; flex: none;"><code
+            <pre style="width: 940px; margin: 0; flex: none;"><code
             class="nohighlight"
             data-trim
             data-noescape
@@ -591,7 +630,8 @@
             <span class="gutter"> </span>{
             <span class="gutter here">➡</span> int x=3;
             <span class="gutter"> </span> int i;
-            <span class="gutter"> </span> int *k=malloc(8);
+            <span class="gutter"> </span> int *k=malloc(2*sizeof(int));
+            <span class="gutter"> </span> if (k==NULL) return EXIT_FAILURE;
             <span class="gutter"> </span> *(k+1)=20;
             <span class="gutter"> </span> free(k);
             <span class="gutter"> </span> k=NULL;
@@ -614,7 +654,7 @@
         <section>
           <h2 class="long-title">10.2 Allocation mémoire<br>variable locale, globale</h2>
           <div style="display: flex; align-items: flex-start; justify-content: center; gap: 60px; margin-top: -20px;">
-            <pre style="width: 700px; margin: 0; flex: none;"><code
+            <pre style="width: 940px; margin: 0; flex: none;"><code
             class="nohighlight"
             data-trim
             data-noescape
@@ -626,7 +666,8 @@
             <span class="gutter"> </span>{
             <span class="gutter"> </span> int x=3;
             <span class="gutter here">➡</span> int i;
-            <span class="gutter"> </span> int *k=malloc(8);
+            <span class="gutter"> </span> int *k=malloc(2*sizeof(int));
+            <span class="gutter"> </span> if (k==NULL) return EXIT_FAILURE;
             <span class="gutter"> </span> *(k+1)=20;
             <span class="gutter"> </span> free(k);
             <span class="gutter"> </span> k=NULL;
@@ -650,7 +691,7 @@
         <section>
           <h2 class="long-title">10.2 Allocation mémoire<br>variable locale, globale</h2>
           <div style="display: flex; align-items: flex-start; justify-content: center; gap: 60px; margin-top: -20px;">
-            <pre style="width: 700px; margin: 0; flex: none;"><code
+            <pre style="width: 940px; margin: 0; flex: none;"><code
             class="nohighlight"
             data-trim
             data-noescape
@@ -662,7 +703,8 @@
             <span class="gutter"> </span>{
             <span class="gutter"> </span> int x=3;
             <span class="gutter"> </span> int i;
-            <span class="gutter here">➡</span> int *k=malloc(8);
+            <span class="gutter here">➡</span> int *k=malloc(2*sizeof(int));
+            <span class="gutter"> </span> if (k==NULL) return EXIT_FAILURE;
             <span class="gutter"> </span> *(k+1)=20;
             <span class="gutter"> </span> free(k);
             <span class="gutter"> </span> k=NULL;
@@ -687,7 +729,7 @@
         <section>
           <h2 class="long-title">10.2 Allocation mémoire<br>variable locale, globale</h2>
           <div style="display: flex; align-items: flex-start; justify-content: center; gap: 60px; margin-top: -20px;">
-            <pre style="width: 700px; margin: 0; flex: none;"><code
+            <pre style="width: 940px; margin: 0; flex: none;"><code
             class="nohighlight"
             data-trim
             data-noescape
@@ -699,7 +741,8 @@
             <span class="gutter"> </span>{
             <span class="gutter"> </span> int x=3;
             <span class="gutter"> </span> int i;
-            <span class="gutter here">➡</span> int *k=malloc(8);
+            <span class="gutter here">➡</span> int *k=malloc(2*sizeof(int));
+            <span class="gutter"> </span> if (k==NULL) return EXIT_FAILURE;
             <span class="gutter"> </span> *(k+1)=20;
             <span class="gutter"> </span> free(k);
             <span class="gutter"> </span> k=NULL;
@@ -724,7 +767,7 @@
         <section>
           <h2 class="long-title">10.2 Allocation mémoire<br>variable locale, globale</h2>
           <div style="display: flex; align-items: flex-start; justify-content: center; gap: 60px; margin-top: -20px;">
-            <pre style="width: 700px; margin: 0; flex: none;"><code
+            <pre style="width: 940px; margin: 0; flex: none;"><code
             class="nohighlight"
             data-trim
             data-noescape
@@ -736,7 +779,8 @@
             <span class="gutter"> </span>{
             <span class="gutter"> </span> int x=3;
             <span class="gutter"> </span> int i;
-            <span class="gutter"> </span> int *k=malloc(8);
+            <span class="gutter"> </span> int *k=malloc(2*sizeof(int));
+            <span class="gutter"> </span> if (k==NULL) return EXIT_FAILURE;
             <span class="gutter here">➡</span> *(k+1)=20;
             <span class="gutter"> </span> free(k);
             <span class="gutter"> </span> k=NULL;
@@ -761,7 +805,7 @@
         <section>
           <h2 class="long-title">10.2 Allocation mémoire<br>variable locale, globale</h2>
           <div style="display: flex; align-items: flex-start; justify-content: center; gap: 60px; margin-top: -20px;">
-            <pre style="width: 700px; margin: 0; flex: none;"><code
+            <pre style="width: 940px; margin: 0; flex: none;"><code
             class="nohighlight"
             data-trim
             data-noescape
@@ -773,7 +817,8 @@
             <span class="gutter"> </span>{
             <span class="gutter"> </span> int x=3;
             <span class="gutter"> </span> int i;
-            <span class="gutter"> </span> int *k=malloc(8);
+            <span class="gutter"> </span> int *k=malloc(2*sizeof(int));
+            <span class="gutter"> </span> if (k==NULL) return EXIT_FAILURE;
             <span class="gutter"> </span> *(k+1)=20;
             <span class="gutter here">➡</span> free(k);
             <span class="gutter"> </span> k=NULL;
@@ -798,7 +843,7 @@
         <section>
           <h2 class="long-title">10.2 Allocation mémoire<br>variable locale, globale</h2>
           <div style="display: flex; align-items: flex-start; justify-content: center; gap: 60px; margin-top: -20px;">
-            <pre style="width: 700px; margin: 0; flex: none;"><code
+            <pre style="width: 940px; margin: 0; flex: none;"><code
             class="nohighlight"
             data-trim
             data-noescape
@@ -810,7 +855,8 @@
             <span class="gutter"> </span>{
             <span class="gutter"> </span> int x=3;
             <span class="gutter"> </span> int i;
-            <span class="gutter"> </span> int *k=malloc(8);
+            <span class="gutter"> </span> int *k=malloc(2*sizeof(int));
+            <span class="gutter"> </span> if (k==NULL) return EXIT_FAILURE;
             <span class="gutter"> </span> *(k+1)=20;
             <span class="gutter"> </span> free(k);
             <span class="gutter here">➡</span> k=NULL;
@@ -835,7 +881,7 @@
         <section>
           <h2 class="long-title">10.2 Allocation mémoire<br>variable locale, globale</h2>
           <div style="display: flex; align-items: flex-start; justify-content: center; gap: 60px; margin-top: -20px;">
-            <pre style="width: 700px; margin: 0; flex: none;"><code
+            <pre style="width: 940px; margin: 0; flex: none;"><code
             class="nohighlight"
             data-trim
             data-noescape
@@ -847,7 +893,8 @@
             <span class="gutter"> </span>{
             <span class="gutter"> </span> int x=3;
             <span class="gutter"> </span> int i;
-            <span class="gutter"> </span> int *k=malloc(8);
+            <span class="gutter"> </span> int *k=malloc(2*sizeof(int));
+            <span class="gutter"> </span> if (k==NULL) return EXIT_FAILURE;
             <span class="gutter"> </span> *(k+1)=20;
             <span class="gutter"> </span> free(k);
             <span class="gutter"> </span> k=NULL;
@@ -884,6 +931,7 @@
             style="font-size: 1.6em;">
 
             int *ptr_ti = <span class="blue">malloc(</span>3*sizeof(int)<span class="blue">)</span>;
+            if (ptr_ti == NULL) return EXIT_FAILURE;
 
             *(ptr_ti+1)= 19;
             ptr_ti[2]  = 18;
@@ -892,7 +940,7 @@
             ptr_ti = NULL;
           </code></pre>
           <div class="memblock" style="--cw: 180px; --ch: 70px;">
-            <div class="mem index" style="font-family: 'Roboto', Helvetica, sans-serif; font-weight: normal; font-size: 32px;"><span class="cell w2 blue" style="text-align: right; margin-left: -60px;">32/64 bits alloués statiquement</span><span class="cell"></span><span class="cell" style="width: calc(3 * var(--cw)); text-align: center;" class="blue"><span class="blue">12 bytes alloués dynamiquement</span></span></div>
+            <div class="mem index" style="font-family: 'Roboto', Helvetica, sans-serif; font-weight: normal; font-size: 32px;"><span class="cell w2 blue" style="text-align: right; margin-left: -60px;">4 / 8 octets sur la pile</span><span class="cell"></span><span class="cell" style="width: calc(3 * var(--cw)); text-align: center;"><span class="blue">12 octets alloués dynamiquement</span></span></div>
             <div class="mem index"><span class="cell"></span><span class="cell">ptr_ti</span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span></div>
             <div class="mem"><span class="cell"></span><span class="cell">0xF000</span><span class="cell"></span><span class="cell" style="outline: 4px solid #0000FF; outline-offset: -4px;"></span><span class="cell" style="font-family: 'Roboto', Helvetica, sans-serif; font-weight: normal;">19</span><span class="cell" style="font-family: 'Roboto', Helvetica, sans-serif; font-weight: normal;">18</span></div>
             <div class="mem addr" style="font-weight: normal;"><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell">0xF000</span><span class="cell">0xF004</span><span class="cell">0xF008</span></div>
@@ -902,7 +950,7 @@
 
         <section>
           <h2 class="long-title"><span style="font-size: 0.85em;">10.3 Allocation dynamique de tableau à plusieurs dimensions</span></h2>
-          <p class="tight">Déclaration de tableaux <span class="blue">statiques </span>à plusieurs dimensions</p>
+          <p class="tight">Déclaration de tableaux <span class="blue">de taille fixe </span>à plusieurs dimensions</p>
           <pre style="width: 400px; margin-left: 300px;"><code
             class="c"
             data-trim
@@ -922,12 +970,41 @@
 
             int **matrix;
           </code></pre>
-            <img src="./medias/ch10_matrix.png" alt="Tableau dynamique à deux dimensions" style="width: 760px;">
+            <svg class="diagram" width="760" viewBox="0 0 960 440" role="img" aria-label="Tableau dynamique à deux dimensions" style="display: block; flex: none;">
+              <defs>
+                <marker id="tipMatrix22" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" /></marker>
+              </defs>
+              <line class="zone" x1="240" y1="0" x2="240" y2="440" />
+              <text class="mono b" x="120" y="60" text-anchor="middle">matrix</text>
+              <rect class="memcell" x="80" y="80" width="80" height="60" /><circle cx="120" cy="110" r="9" />
+              <text class="b" x="340" y="60" text-anchor="middle">1)</text>
+              <rect class="memcell heap" x="300" y="80" width="80" height="60" /><rect class="memcell heap" x="300" y="140" width="80" height="60" /><rect class="memcell heap" x="300" y="200" width="80" height="60" />
+              <circle cx="340" cy="110" r="9" /><circle cx="340" cy="170" r="9" /><circle cx="340" cy="230" r="9" />
+              <rect class="memcell heap" x="500" y="50" width="70" height="60" /><rect class="memcell heap" x="570" y="50" width="70" height="60" /><rect class="memcell heap" x="640" y="50" width="70" height="60" /><rect class="memcell heap" x="710" y="50" width="70" height="60" /><rect class="memcell heap" x="780" y="50" width="70" height="60" />
+              <text class="mono" x="535" y="92" text-anchor="middle">0</text><text class="mono" x="605" y="92" text-anchor="middle">1</text><text class="mono" x="675" y="92" text-anchor="middle">2</text><text class="mono" x="745" y="92" text-anchor="middle">3</text><text class="mono" x="815" y="92" text-anchor="middle">4</text>
+              <text class="b" x="880" y="92">2)</text>
+              <rect class="memcell heap" x="500" y="140" width="70" height="60" /><rect class="memcell heap" x="570" y="140" width="70" height="60" /><rect class="memcell heap" x="640" y="140" width="70" height="60" /><rect class="memcell heap" x="710" y="140" width="70" height="60" /><rect class="memcell heap" x="780" y="140" width="70" height="60" />
+              <text class="mono" x="535" y="182" text-anchor="middle">10</text><text class="mono" x="605" y="182" text-anchor="middle">11</text><text class="mono" x="675" y="182" text-anchor="middle">12</text><text class="mono" x="745" y="182" text-anchor="middle">13</text><text class="mono" x="815" y="182" text-anchor="middle">14</text>
+              <text class="b" x="880" y="182">2)</text>
+              <rect class="memcell heap" x="500" y="230" width="70" height="60" /><rect class="memcell heap" x="570" y="230" width="70" height="60" /><rect class="memcell heap" x="640" y="230" width="70" height="60" /><rect class="memcell heap" x="710" y="230" width="70" height="60" /><rect class="memcell heap" x="780" y="230" width="70" height="60" />
+              <text class="mono" x="535" y="272" text-anchor="middle">20</text><text class="mono" x="605" y="272" text-anchor="middle">21</text><text class="mono" x="675" y="272" text-anchor="middle">22</text><text class="mono" x="745" y="272" text-anchor="middle">23</text><text class="mono" x="815" y="272" text-anchor="middle">24</text>
+              <text class="b" x="880" y="272">2)</text>
+              <path class="arrow" d="M 120 110 H 296" marker-end="url(#tipMatrix22)" />
+              <path class="arrow" d="M 340 110 L 496 80" marker-end="url(#tipMatrix22)" />
+              <path class="arrow" d="M 340 170 L 496 170" marker-end="url(#tipMatrix22)" />
+              <path class="arrow" d="M 340 230 L 496 260" marker-end="url(#tipMatrix22)" />
+              <line class="tie" x1="120" y1="335" x2="120" y2="140" /><line class="tie" x1="340" y1="335" x2="340" y2="260" /><line class="tie" x1="535" y1="335" x2="535" y2="290" />
+              <text class="mono b blue" x="120" y="370" text-anchor="middle">int **</text>
+              <text class="mono b blue" x="340" y="370" text-anchor="middle">int *</text>
+              <text class="mono b blue" x="535" y="370" text-anchor="middle">int</text>
+              <text class="zonelabel" x="120" y="428" text-anchor="middle">Stack</text>
+              <text class="zonelabel" x="600" y="428" text-anchor="middle">Heap</text>
+            </svg>
           </div>
         </section>
 
         <section>
-          <h2>10.3 Tableaux statiques à deux dimensions</h2>
+          <h2 class="long-title">10.3 Tableaux de taille fixe à deux dimensions</h2>
           <pre style="width: 1000px;"><code
             class="c"
             data-trim
@@ -942,43 +1019,43 @@
             <div class="memblock" style="margin: 0; --cw: 140px; --ch: 64px;">
               <div class="mem index"><span class="cell half"></span><span class="cell" style="font-size: 26px;">m[0][0]</span><span class="cell" style="font-size: 26px;">m[0][1]</span><span class="cell" style="font-size: 26px;">m[0][2]</span><span class="cell" style="font-size: 26px;">m[1][0]</span><span class="cell" style="font-size: 26px;">m[1][1]</span><span class="cell" style="font-size: 26px;">m[1][2]</span></div>
               <div class="mem"><span class="cell half"></span><span class="cell arr">0</span><span class="cell arr">1</span><span class="cell arr">2</span><span class="cell" style="background-color: #92D050;">10</span><span class="cell" style="background-color: #92D050;">11</span><span class="cell" style="background-color: #92D050;">12</span><span class="cell half"></span></div>
-              <div class="mem addr"><span class="cell half"></span><span class="cell red" style="font-size: 26px;">0xFF18</span><span class="cell" style="font-size: 26px;">0xFF1C</span><span class="cell" style="font-size: 26px;">0xFF20</span><span class="cell" style="font-size: 26px; color: #0070C0;">0xFF24</span><span class="cell" style="font-size: 26px;">0xFF28</span><span class="cell" style="font-size: 26px;">0xFF2C</span></div>
+              <div class="mem addr"><span class="cell half"></span><span class="cell red" style="font-size: 21px;">0x...FF18</span><span class="cell" style="font-size: 21px;">0x...FF1C</span><span class="cell" style="font-size: 21px;">0x...FF20</span><span class="cell" style="font-size: 21px; color: #0070C0;">0x...FF24</span><span class="cell" style="font-size: 21px;">0x...FF28</span><span class="cell" style="font-size: 21px;">0x...FF2C</span></div>
             </div>
-              <p class="centered tight" style="font-size: 0.8em;">↷ ↷ ↷ +4 bytes</p>
+              <p class="centered tight" style="font-size: 0.8em;">↷ ↷ ↷ +4 octets</p>
             </div>
             <table class="plain mono" style="margin: 0; font-size: 1em;">
               <tr><td>m[0][0]</td><td>→ 0</td></tr>
-              <tr><td>&amp;m[0][0]</td><td>→ <span class="red">0xFF18</span></td></tr>
-              <tr><td>m</td><td>→ <span class="red">0xFF18</span></td></tr>
-              <tr><td>m[0]</td><td>→ <span class="red">0xFF18</span></td></tr>
-              <tr><td>m[1]</td><td>→ <span style="color: #0070C0;">0xFF24</span></td></tr>
+              <tr><td>&amp;m[0][0]</td><td>→ <span class="red">0x...FF18</span></td></tr>
+              <tr><td>m</td><td>→ <span class="red">0x...FF18</span></td></tr>
+              <tr><td>m[0]</td><td>→ <span class="red">0x...FF18</span></td></tr>
+              <tr><td>m[1]</td><td>→ <span style="color: #0070C0;">0x...FF24</span></td></tr>
             </table>
           </div>
         </section>
 
         <section>
-          <h2 class="long-title">10.3 Tableaux statiques à deux dimensions (2)</h2>
+          <h2 class="long-title">10.3 Tableaux de taille fixe à deux dimensions (2)</h2>
           <div style="display: flex; align-items: center; justify-content: center; gap: 40px;">
             <pre style="width: 1150px; margin: 0; flex: none; font-weight: bold;"><code
             class="nohighlight"
             data-trim
             data-noescape
-            style="font-size: 1.6em;">
+            style="font-size: 1.4em;">
 
             int m[2][3] = {{0,1,2}, {10,11,12}};
-            int *ptr = (int*)m;
-            for (int i=0; i<2*3; i++)
+            int *ptr = (int *)m;
+            for (int i = 0; i &lt; 2 * 3; i++)
             {
-             printf("%p %d ",(ptr+i), *(ptr+i) );
+                printf("%p :: %2d\n", (void *)(ptr + i), *(ptr + i));
             }
           </code></pre>
-            <div class="callout" style="width: 480px;"><p>⬅ Transtypage, car m est de type int [2][3] ou int (*)[3]</p></div>
+            <div class="callout" style="width: 480px;"><p>⬅ Transtypage, car <span class="mono">m</span> est de type <span class="mono" style="white-space: nowrap;">int [2][3]</span>, converti en <span class="mono" style="white-space: nowrap;">int (*)[3]</span> (pas <span class="mono" style="white-space: nowrap;">int **</span>)</p></div>
           </div>
-          <aside class="notes">!! m n’est pas de type int** !!<br>Voir https://openclassrooms.com/courses/la-verite-sur-les-tableaux-et-pointeurs-en-c</aside>
+          <p class="tight">🌶️ Parcourir tout <span class="mono">m</span> avec un <span class="mono">int *</span> est toléré par les compilateurs, mais sort formellement des bornes de <span class="mono">m[0]</span></p>
         </section>
 
         <section>
-          <h2 class="long-title">10.3 Tableaux statiques à deux dimensions (3)</h2>
+          <h2 class="long-title">10.3 Tableaux de taille fixe à deux dimensions (3)</h2>
           <p class="tight"><b>Résultat</b></p>
           <pre class="terminal" style="width: 1500px;"><code
             class="nohighlight"
@@ -986,21 +1063,20 @@
             data-noescape
             style="font-size: 1.6em; font-weight: bold;">
 
-            0x23FF18 ::  0
-            0x23FF1C ::  1
-            0x23FF20 ::  2
-            0x23FF24 :: 10
-            0x23FF28 :: 11
-            0x23FF2C :: 12
+            0x...FF18 ::  0
+            0x...FF1C ::  1
+            0x...FF20 ::  2
+            0x...FF24 :: 10
+            0x...FF28 :: 11
+            0x...FF2C :: 12
           </code></pre>
           <div style="display: flex; justify-content: center;">
             <div class="memblock" style="margin: 0; --cw: 140px; --ch: 64px;">
               <div class="mem index"><span class="cell half"></span><span class="cell" style="font-size: 26px;">m[0][0]</span><span class="cell" style="font-size: 26px;">m[0][1]</span><span class="cell" style="font-size: 26px;">m[0][2]</span><span class="cell" style="font-size: 26px;">m[1][0]</span><span class="cell" style="font-size: 26px;">m[1][1]</span><span class="cell" style="font-size: 26px;">m[1][2]</span></div>
               <div class="mem"><span class="cell half"></span><span class="cell arr">0</span><span class="cell arr">1</span><span class="cell arr">2</span><span class="cell" style="background-color: #92D050;">10</span><span class="cell" style="background-color: #92D050;">11</span><span class="cell" style="background-color: #92D050;">12</span><span class="cell half"></span></div>
-              <div class="mem addr"><span class="cell half"></span><span class="cell red" style="font-size: 26px;">0xFF18</span><span class="cell" style="font-size: 26px;">0xFF1C</span><span class="cell" style="font-size: 26px;">0xFF20</span><span class="cell" style="font-size: 26px; color: #0070C0;">0xFF24</span><span class="cell" style="font-size: 26px;">0xFF28</span><span class="cell" style="font-size: 26px;">0xFF2C</span></div>
+              <div class="mem addr"><span class="cell half"></span><span class="cell red" style="font-size: 21px;">0x...FF18</span><span class="cell" style="font-size: 21px;">0x...FF1C</span><span class="cell" style="font-size: 21px;">0x...FF20</span><span class="cell" style="font-size: 21px; color: #0070C0;">0x...FF24</span><span class="cell" style="font-size: 21px;">0x...FF28</span><span class="cell" style="font-size: 21px;">0x...FF2C</span></div>
             </div>
           </div>
-          <aside class="notes">*(m[1]+0)   10<br>m[1][0]     10<br>*(m[1]+2)   12<br>m[1][2]     12<br>*(*(m+1)+2) 12</aside>
         </section>
 
         <section>
@@ -1032,13 +1108,36 @@
           <p class="tight">Allocation en <highlight>plusieurs étapes</highlight></p>
           <p class="tight indent-1">1)&nbsp; On alloue l'espace pour le tableau de pointeurs vers les lignes d’entiers</p>
           <p class="tight indent-1">2)&nbsp; On alloue pour chacun de ces pointeurs l'espace pour un tableau représentant une ligne d'entiers</p>
-          <div style="display: flex; justify-content: center; margin-top: 20px;">
-            <div style="position: relative;">
-              <img src="./medias/ch10_matrix.png" alt="Tableau dynamique à deux dimensions" style="width: 950px; max-width: none; max-height: none;">
-              <p class="flush tight" style="position: absolute; left: 110px; bottom: 10px; font-size: 0.8em;">Stack</p>
-              <p class="flush tight" style="position: absolute; left: 520px; bottom: 10px; font-size: 0.8em;">Heap</p>
-            </div>
-          </div>
+          <svg class="diagram" width="950" viewBox="0 0 960 440" role="img" aria-label="Tableau dynamique à deux dimensions" style="display: block; margin: 20px auto 0 auto;">
+            <defs>
+              <marker id="tipMatrix27" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" /></marker>
+            </defs>
+            <line class="zone" x1="240" y1="0" x2="240" y2="440" />
+            <text class="mono b" x="120" y="60" text-anchor="middle">matrix</text>
+            <rect class="memcell" x="80" y="80" width="80" height="60" /><circle cx="120" cy="110" r="9" />
+            <text class="b" x="340" y="60" text-anchor="middle">1)</text>
+            <rect class="memcell heap" x="300" y="80" width="80" height="60" /><rect class="memcell heap" x="300" y="140" width="80" height="60" /><rect class="memcell heap" x="300" y="200" width="80" height="60" />
+            <circle cx="340" cy="110" r="9" /><circle cx="340" cy="170" r="9" /><circle cx="340" cy="230" r="9" />
+            <rect class="memcell heap" x="500" y="50" width="70" height="60" /><rect class="memcell heap" x="570" y="50" width="70" height="60" /><rect class="memcell heap" x="640" y="50" width="70" height="60" /><rect class="memcell heap" x="710" y="50" width="70" height="60" /><rect class="memcell heap" x="780" y="50" width="70" height="60" />
+            <text class="mono" x="535" y="92" text-anchor="middle">0</text><text class="mono" x="605" y="92" text-anchor="middle">1</text><text class="mono" x="675" y="92" text-anchor="middle">2</text><text class="mono" x="745" y="92" text-anchor="middle">3</text><text class="mono" x="815" y="92" text-anchor="middle">4</text>
+            <text class="b" x="880" y="92">2)</text>
+            <rect class="memcell heap" x="500" y="140" width="70" height="60" /><rect class="memcell heap" x="570" y="140" width="70" height="60" /><rect class="memcell heap" x="640" y="140" width="70" height="60" /><rect class="memcell heap" x="710" y="140" width="70" height="60" /><rect class="memcell heap" x="780" y="140" width="70" height="60" />
+            <text class="mono" x="535" y="182" text-anchor="middle">10</text><text class="mono" x="605" y="182" text-anchor="middle">11</text><text class="mono" x="675" y="182" text-anchor="middle">12</text><text class="mono" x="745" y="182" text-anchor="middle">13</text><text class="mono" x="815" y="182" text-anchor="middle">14</text>
+            <text class="b" x="880" y="182">2)</text>
+            <rect class="memcell heap" x="500" y="230" width="70" height="60" /><rect class="memcell heap" x="570" y="230" width="70" height="60" /><rect class="memcell heap" x="640" y="230" width="70" height="60" /><rect class="memcell heap" x="710" y="230" width="70" height="60" /><rect class="memcell heap" x="780" y="230" width="70" height="60" />
+            <text class="mono" x="535" y="272" text-anchor="middle">20</text><text class="mono" x="605" y="272" text-anchor="middle">21</text><text class="mono" x="675" y="272" text-anchor="middle">22</text><text class="mono" x="745" y="272" text-anchor="middle">23</text><text class="mono" x="815" y="272" text-anchor="middle">24</text>
+            <text class="b" x="880" y="272">2)</text>
+            <path class="arrow" d="M 120 110 H 296" marker-end="url(#tipMatrix27)" />
+            <path class="arrow" d="M 340 110 L 496 80" marker-end="url(#tipMatrix27)" />
+            <path class="arrow" d="M 340 170 L 496 170" marker-end="url(#tipMatrix27)" />
+            <path class="arrow" d="M 340 230 L 496 260" marker-end="url(#tipMatrix27)" />
+            <line class="tie" x1="120" y1="335" x2="120" y2="140" /><line class="tie" x1="340" y1="335" x2="340" y2="260" /><line class="tie" x1="535" y1="335" x2="535" y2="290" />
+            <text class="mono b blue" x="120" y="370" text-anchor="middle">int **</text>
+            <text class="mono b blue" x="340" y="370" text-anchor="middle">int *</text>
+            <text class="mono b blue" x="535" y="370" text-anchor="middle">int</text>
+            <text class="zonelabel" x="120" y="428" text-anchor="middle">Stack</text>
+            <text class="zonelabel" x="600" y="428" text-anchor="middle">Heap</text>
+          </svg>
         </section>
 
         <section>
@@ -1055,17 +1154,48 @@
             int main(void)
             {
               <span class="blue">int **matrix = </span><span class="red">malloc</span>(LINES*sizeof(int*));
+              if (matrix == NULL) return EXIT_FAILURE;
 
               for(int i = 0; i &lt; LINES; i++)
               {
                 <span class="blue">matrix[i] </span>= <span class="red">malloc</span>(COLUMNS*sizeof(int));
+                if (matrix[i] == NULL) return EXIT_FAILURE;
               }
               return 0;
             }
           </code></pre>
             <div style="width: 520px;">
-              <img src="./medias/ch10_matrix.png" alt="Tableau dynamique à deux dimensions" style="width: 520px;">
-              <div class="callout" style="margin-top: 30px;"><p>1) Allocation du tableau de pointeur</p></div>
+              <svg class="diagram" width="520" viewBox="0 0 960 440" role="img" aria-label="Tableau dynamique à deux dimensions" style="display: block;">
+                <defs>
+                  <marker id="tipMatrix28" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" /></marker>
+                </defs>
+                <line class="zone" x1="240" y1="0" x2="240" y2="440" />
+                <text class="mono b" x="120" y="60" text-anchor="middle">matrix</text>
+                <rect class="memcell" x="80" y="80" width="80" height="60" /><circle cx="120" cy="110" r="9" />
+                <text class="b" x="340" y="60" text-anchor="middle">1)</text>
+                <rect class="memcell heap" x="300" y="80" width="80" height="60" /><rect class="memcell heap" x="300" y="140" width="80" height="60" /><rect class="memcell heap" x="300" y="200" width="80" height="60" />
+                <circle cx="340" cy="110" r="9" /><circle cx="340" cy="170" r="9" /><circle cx="340" cy="230" r="9" />
+                <rect class="memcell heap" x="500" y="50" width="70" height="60" /><rect class="memcell heap" x="570" y="50" width="70" height="60" /><rect class="memcell heap" x="640" y="50" width="70" height="60" /><rect class="memcell heap" x="710" y="50" width="70" height="60" /><rect class="memcell heap" x="780" y="50" width="70" height="60" />
+                <text class="mono" x="535" y="92" text-anchor="middle">0</text><text class="mono" x="605" y="92" text-anchor="middle">1</text><text class="mono" x="675" y="92" text-anchor="middle">2</text><text class="mono" x="745" y="92" text-anchor="middle">3</text><text class="mono" x="815" y="92" text-anchor="middle">4</text>
+                <text class="b" x="880" y="92">2)</text>
+                <rect class="memcell heap" x="500" y="140" width="70" height="60" /><rect class="memcell heap" x="570" y="140" width="70" height="60" /><rect class="memcell heap" x="640" y="140" width="70" height="60" /><rect class="memcell heap" x="710" y="140" width="70" height="60" /><rect class="memcell heap" x="780" y="140" width="70" height="60" />
+                <text class="mono" x="535" y="182" text-anchor="middle">10</text><text class="mono" x="605" y="182" text-anchor="middle">11</text><text class="mono" x="675" y="182" text-anchor="middle">12</text><text class="mono" x="745" y="182" text-anchor="middle">13</text><text class="mono" x="815" y="182" text-anchor="middle">14</text>
+                <text class="b" x="880" y="182">2)</text>
+                <rect class="memcell heap" x="500" y="230" width="70" height="60" /><rect class="memcell heap" x="570" y="230" width="70" height="60" /><rect class="memcell heap" x="640" y="230" width="70" height="60" /><rect class="memcell heap" x="710" y="230" width="70" height="60" /><rect class="memcell heap" x="780" y="230" width="70" height="60" />
+                <text class="mono" x="535" y="272" text-anchor="middle">20</text><text class="mono" x="605" y="272" text-anchor="middle">21</text><text class="mono" x="675" y="272" text-anchor="middle">22</text><text class="mono" x="745" y="272" text-anchor="middle">23</text><text class="mono" x="815" y="272" text-anchor="middle">24</text>
+                <text class="b" x="880" y="272">2)</text>
+                <path class="arrow" d="M 120 110 H 296" marker-end="url(#tipMatrix28)" />
+                <path class="arrow" d="M 340 110 L 496 80" marker-end="url(#tipMatrix28)" />
+                <path class="arrow" d="M 340 170 L 496 170" marker-end="url(#tipMatrix28)" />
+                <path class="arrow" d="M 340 230 L 496 260" marker-end="url(#tipMatrix28)" />
+                <line class="tie" x1="120" y1="335" x2="120" y2="140" /><line class="tie" x1="340" y1="335" x2="340" y2="260" /><line class="tie" x1="535" y1="335" x2="535" y2="290" />
+                <text class="mono b blue" x="120" y="370" text-anchor="middle">int **</text>
+                <text class="mono b blue" x="340" y="370" text-anchor="middle">int *</text>
+                <text class="mono b blue" x="535" y="370" text-anchor="middle">int</text>
+                <text class="zonelabel" x="120" y="428" text-anchor="middle">Stack</text>
+                <text class="zonelabel" x="600" y="428" text-anchor="middle">Heap</text>
+              </svg>
+              <div class="callout" style="margin-top: 30px;"><p>1) Allocation du tableau de pointeurs</p></div>
               <div class="callout" style="margin-top: 30px;"><p>2) Allocation des tableaux correspondant aux lignes</p></div>
             </div>
           </div>
@@ -1081,36 +1211,73 @@
             data-noescape
             style="font-size: 1.6em;">
 
-            for(i = 0; i &lt; LINES; i++)
+            for(int i = 0; i &lt; LINES; i++)
             {
                 <span class="blue">free</span>(matrix[i]);
             }
             <span class="blue">free</span>(matrix);
             matrix = NULL;
           </code></pre>
-            <img src="./medias/ch10_matrix.png" alt="Tableau dynamique à deux dimensions" style="width: 680px;">
+            <svg class="diagram" width="680" viewBox="0 0 960 440" role="img" aria-label="Tableau dynamique à deux dimensions" style="display: block; flex: none;">
+              <defs>
+                <marker id="tipMatrix29" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" /></marker>
+              </defs>
+              <line class="zone" x1="240" y1="0" x2="240" y2="440" />
+              <text class="mono b" x="120" y="60" text-anchor="middle">matrix</text>
+              <rect class="memcell" x="80" y="80" width="80" height="60" /><circle cx="120" cy="110" r="9" />
+              <text class="b" x="340" y="60" text-anchor="middle">1)</text>
+              <rect class="memcell heap" x="300" y="80" width="80" height="60" /><rect class="memcell heap" x="300" y="140" width="80" height="60" /><rect class="memcell heap" x="300" y="200" width="80" height="60" />
+              <circle cx="340" cy="110" r="9" /><circle cx="340" cy="170" r="9" /><circle cx="340" cy="230" r="9" />
+              <rect class="memcell heap" x="500" y="50" width="70" height="60" /><rect class="memcell heap" x="570" y="50" width="70" height="60" /><rect class="memcell heap" x="640" y="50" width="70" height="60" /><rect class="memcell heap" x="710" y="50" width="70" height="60" /><rect class="memcell heap" x="780" y="50" width="70" height="60" />
+              <text class="mono" x="535" y="92" text-anchor="middle">0</text><text class="mono" x="605" y="92" text-anchor="middle">1</text><text class="mono" x="675" y="92" text-anchor="middle">2</text><text class="mono" x="745" y="92" text-anchor="middle">3</text><text class="mono" x="815" y="92" text-anchor="middle">4</text>
+              <text class="b" x="880" y="92">2)</text>
+              <rect class="memcell heap" x="500" y="140" width="70" height="60" /><rect class="memcell heap" x="570" y="140" width="70" height="60" /><rect class="memcell heap" x="640" y="140" width="70" height="60" /><rect class="memcell heap" x="710" y="140" width="70" height="60" /><rect class="memcell heap" x="780" y="140" width="70" height="60" />
+              <text class="mono" x="535" y="182" text-anchor="middle">10</text><text class="mono" x="605" y="182" text-anchor="middle">11</text><text class="mono" x="675" y="182" text-anchor="middle">12</text><text class="mono" x="745" y="182" text-anchor="middle">13</text><text class="mono" x="815" y="182" text-anchor="middle">14</text>
+              <text class="b" x="880" y="182">2)</text>
+              <rect class="memcell heap" x="500" y="230" width="70" height="60" /><rect class="memcell heap" x="570" y="230" width="70" height="60" /><rect class="memcell heap" x="640" y="230" width="70" height="60" /><rect class="memcell heap" x="710" y="230" width="70" height="60" /><rect class="memcell heap" x="780" y="230" width="70" height="60" />
+              <text class="mono" x="535" y="272" text-anchor="middle">20</text><text class="mono" x="605" y="272" text-anchor="middle">21</text><text class="mono" x="675" y="272" text-anchor="middle">22</text><text class="mono" x="745" y="272" text-anchor="middle">23</text><text class="mono" x="815" y="272" text-anchor="middle">24</text>
+              <text class="b" x="880" y="272">2)</text>
+              <path class="arrow" d="M 120 110 H 296" marker-end="url(#tipMatrix29)" />
+              <path class="arrow" d="M 340 110 L 496 80" marker-end="url(#tipMatrix29)" />
+              <path class="arrow" d="M 340 170 L 496 170" marker-end="url(#tipMatrix29)" />
+              <path class="arrow" d="M 340 230 L 496 260" marker-end="url(#tipMatrix29)" />
+              <line class="tie" x1="120" y1="335" x2="120" y2="140" /><line class="tie" x1="340" y1="335" x2="340" y2="260" /><line class="tie" x1="535" y1="335" x2="535" y2="290" />
+              <text class="mono b blue" x="120" y="370" text-anchor="middle">int **</text>
+              <text class="mono b blue" x="340" y="370" text-anchor="middle">int *</text>
+              <text class="mono b blue" x="535" y="370" text-anchor="middle">int</text>
+              <text class="zonelabel" x="120" y="428" text-anchor="middle">Stack</text>
+              <text class="zonelabel" x="600" y="428" text-anchor="middle">Heap</text>
+            </svg>
           </div>
         </section>
 
         <section>
           <h2>10.3 En cas de problème : <span class="mono blue">exit()</span></h2>
-          <pre style="width: 1200px; font-weight: bold;"><code
+          <div style="display: flex; align-items: center; justify-content: center; gap: 40px;">
+            <pre style="width: 1000px; margin: 0; flex: none; font-weight: bold;"><code
             class="nohighlight"
             data-trim
             data-noescape
-            style="font-size: 1.6em;">
+            style="font-size: 1.4em;">
 
-            for(i = 0; i &lt; LINES; i++)
+            for(int i = 0; i &lt; LINES; i++)
             {
-              matrice[i] = <span class="blue">malloc</span>(COLUMNS * sizeof(int));
+              matrix[i] = <span class="blue">malloc</span>(COLUMNS * sizeof(int));
 
-              if (matrice[i] == NULL)
+              if (matrix[i] == NULL)
               {
                 printf("Pas assez de mémoire\n");
-            <span class="blue">    exit(-1);</span>
+                for(int k = 0; k &lt; i; k++)
+                {
+                  <span class="blue">free</span>(matrix[k]);
+                }
+                <span class="blue">free</span>(matrix);
+                <span class="blue">exit(EXIT_FAILURE);</span>
               }
             }
           </code></pre>
+            <div class="callout" style="width: 480px;"><p>⬅ Libérer d'abord ce qui est déjà alloué : les lignes <span class="mono">0</span> à <span class="mono">i-1</span>, puis <span class="mono">matrix</span>. Indispensable dans une fonction qui retourne au lieu de quitter.</p></div>
+          </div>
         </section>
 
       </section>
@@ -1132,33 +1299,34 @@
             data-noescape
             style="font-size: 1.6em;">
 
+            #define N 10
+
             double <span class="blue">*</span>pReels<span class="blue">[10]</span>;
-            int    n=10, <span class="blue">*</span>pEntiers<span class="blue">[n]</span>;
+            int    <span class="blue">*</span>pEntiers<span class="blue">[N]</span>;
           </code></pre>
-          <aside class="notes">déclare un tableau de 10 pointeurs sur des rationnels du type <b>double</b> dont les adresses et les valeurs ne sont pas encore définies.</aside>
         </section>
 
         <section>
           <h2>10.4 Tableau de pointeurs</h2>
           <p class="tight"><b>Initialisation</b></p>
-          <p class="tight">Nous pouvons initialiser les pointeurs d'un tableau sur <b>char</b> par les adresses de chaînes de caractères constantes.</p>
+          <p class="tight">Nous pouvons initialiser les pointeurs d'un tableau sur <b>char</b> par les adresses de chaînes littérales.</p>
           <br>
           <p class="tight"><b>Exemple  </b></p>
-          <pre style="width: 900px; font-weight: bold;"><code
+          <pre style="width: 1000px; font-weight: bold;"><code
             class="nohighlight"
             data-trim
             data-noescape
             style="font-size: 1.6em;">
 
-            char *weekDay[ ] = {"Sunday",
-                                "Monday",
-                                "Tuesday",
-                                "Wednesday",
-                                "Thursday",
-                                "Friday",
-                                "Saturday"  };
+            <span class="blue">const</span> char *weekDay[ ] = {"Sunday",
+                                      "Monday",
+                                      "Tuesday",
+                                      "Wednesday",
+                                      "Thursday",
+                                      "Friday",
+                                      "Saturday"  };
           </code></pre>
-          <aside class="notes">déclare un tableau <b>jour[]</b> de 7 pointeurs sur <b>char</b>. Chacun des pointeurs est initialisé avec l'adresse de l'une des 7 chaînes de caractères.</aside>
+          <p class="tight">Chaînes littérales non modifiables ➔ <span class="mono blue">const</span> (voir 9.4 Pointeur et <span class="mono">const</span>)</p>
         </section>
 
         <section>
@@ -1177,9 +1345,20 @@
 
         <section>
           <h2>10.4 Tableau de pointeurs</h2>
-          <div style="padding-left: 220px; margin-top: -20px;">
-            <div class="chars" style="height: 64px; font-size: 22px;"><span class="addr"></span><span style="width: 142px;"></span><span style="width: 156px; text-align: center; line-height: 1.1;">0x40427B<br>0x40427C<br>0x40427D</span><span style="width: 60px;"></span><span style="width: 156px; text-align: center; line-height: 1.1;">0x404282<br>0x404283<br>0x404284</span></div>
-            <div class="chars" style="height: 26px; font-size: 22px;"><span class="addr"></span><span style="width: 142px;"></span><span style="width: 156px; text-align: center;">S u n ↓</span><span style="width: 60px;"></span><span style="width: 156px; text-align: center;">M o n ↓↓</span></div>
+          <div style="position: relative; padding-left: 220px; margin-top: -20px;">
+            <svg width="1920" height="586" viewBox="0 0 1920 586" style="position: absolute; left: 0; top: 0; pointer-events: none;">
+              <defs><marker id="tip-wd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" /></marker></defs>
+              <text font-family="Roboto, Helvetica, sans-serif" font-size="28" transform="translate(607,260) rotate(-90)">0x40427B</text>
+              <text font-family="Roboto, Helvetica, sans-serif" font-size="28" transform="translate(657,260) rotate(-90)">0x40427C</text>
+              <text font-family="Roboto, Helvetica, sans-serif" font-size="28" transform="translate(707,260) rotate(-90)">0x40427D</text>
+              <text font-family="Roboto, Helvetica, sans-serif" font-size="28" transform="translate(849,196) rotate(-90)">0x404282</text>
+              <line x1="840" y1="204" x2="598" y2="322" stroke="#000" stroke-width="2" marker-end="url(#tip-wd)" />
+              <text font-family="Roboto, Helvetica, sans-serif" font-size="28" transform="translate(899,196) rotate(-90)">0x404283</text>
+              <line x1="890" y1="204" x2="648" y2="322" stroke="#000" stroke-width="2" marker-end="url(#tip-wd)" />
+              <text font-family="Roboto, Helvetica, sans-serif" font-size="28" transform="translate(949,196) rotate(-90)">0x404284</text>
+              <line x1="940" y1="204" x2="698" y2="322" stroke="#000" stroke-width="2" marker-end="url(#tip-wd)" />
+            </svg>
+            <div style="height: 200px;"></div>
             <p class="mono flush tight" style="padding-left: 60px;">weekDay</p>
             <div class="chars"><span class="addr">0x22FF20</span><span class="ptr"></span><span class="arrow">⟶</span><span class="c">S</span><span class="c">u</span><span class="c">n</span><span class="c">d</span><span class="c">a</span><span class="c">y</span><span class="c">\0</span></div>
             <div class="chars"><span class="addr">0x22FF28</span><span class="ptr"></span><span class="arrow">⟶</span><span class="c">M</span><span class="c">o</span><span class="c">n</span><span class="c">d</span><span class="c">a</span><span class="c">y</span><span class="c">\0</span></div>
@@ -1200,7 +1379,7 @@
             data-noescape
             style="font-size: 1.6em;">
 
-            char *weekDay [] = {"Sunday","Mon...};
+            const char *weekDay[] = {"Sunday", "Monday", ...};
             for (int i = 0; i &lt; 7; i++)
                  printf("%s\n", <span class="blue">weekDay[i]</span>);
           </code></pre>
@@ -1216,20 +1395,19 @@
             Tuesday
             ...
           </code></pre>
-          <aside class="notes">char *chaine=« bdebdb »<br>printf("%s ",chaine);<br>Chaine est un pointeur char, tout comme jour de [i] est un pointeur sur un char</aside>
         </section>
 
         <section>
           <h2>10.4 Tableau de pointeurs – Exemple</h2>
-          <p class="tight">Comme <span class="mono">jour[i]</span> est un pointeur sur <span class="mono">char</span>, on peut afficher <b><u>la première lettre</u></b> des jours de la semaine en utilisant l'opérateur 'contenu de' :</p>
+          <p class="tight">Comme <span class="mono">weekDay[i]</span> est un pointeur sur <span class="mono">char</span>, on peut afficher <b><u>la première lettre</u></b> des jours de la semaine en utilisant l'opérateur 'contenu de' :</p>
           <pre style="width: 1100px; font-weight: bold;"><code
             class="nohighlight"
             data-trim
             data-noescape
             style="font-size: 1.6em;">
 
-            char *weekDay[] = {"Sunday","Mon...};
-            for (i=0; i&lt;7; i++)
+            const char *weekDay[] = {"Sunday", "Monday", ...};
+            for (int i = 0; i &lt; 7; i++)
                  printf("<span class="blue">%c</span>\n", <span class="blue">*weekDay[i]</span>);
           </code></pre>
           <div style="display: flex; align-items: flex-start; gap: 40px; padding-left: 200px;">
@@ -1251,16 +1429,19 @@
 
         <section>
           <h2>10.4 Tableau de pointeurs – Exemple</h2>
-          <p class="tight">L'expression <span class="mono">jour[i]+j </span>désigne la (j+1)<sup>ème</sup> lettre de la i<sup>ème</sup> chaîne. On peut afficher la 2<sup>ème</sup> lettre de chaque jour de la semaine par :</p>
+          <p class="tight"><span class="mono">weekDay[i]+j</span> est l'adresse de la lettre d'indice <span class="mono">j</span> de la chaîne d'indice <span class="mono">i</span>
+            
+          <p><span class="mono">*(weekDay[i]+j)</span> est cette lettre.</p>
+          <p>On peut afficher la 2<sup>ème</sup> lettre (indice 1) de chaque jour de la semaine par :</p>
           <pre style="width: 1100px; font-weight: bold;"><code
             class="nohighlight"
             data-trim
             data-noescape
             style="font-size: 1.6em;">
 
-            char *weekDay[] = {"Sunday","Mon...};
-            for (i=0; i&lt;7; i++)
-                 printf("%c\n<span class="blue">",*(weekDay[i]</span><span class="red">+1</span><span class="blue">)</span>);
+            const char *weekDay[] = {"Sunday", "Monday", ...};
+            for (int i = 0; i &lt; 7; i++)
+                 printf("%c\n", <span class="blue">*(weekDay[i]</span><span class="red">+1</span><span class="blue">)</span>);
           </code></pre>
           <div style="display: flex; align-items: flex-start; gap: 40px; padding-left: 200px;">
             <p class="flush"><b>Résultat</b></p>
@@ -1281,11 +1462,27 @@
 
         <section>
           <h2>📝 10.4 Tableau de pointeurs – Exemple</h2>
-          <p>Que signifient les expressions suivantes et les écrire sous format pointeur ?</p>
+          <p>Que signifient les expressions suivantes ? Les écrire en notation pointeur.</p>
           <br>
           <p class="indent-1 mono">*weekDay[5]</p>
           <p class="indent-2 mono">*(weekDay[5]+2)</p>
-          <aside class="notes">a[i] = * (a+i)<br>*weekDay[5] -&gt; weekDay [5][0]                    OK<br>*(weekDay[5]+2) -&gt; weekDay [5][2]            OK<br>*(weekDay[5]+2)-&gt; *(*(weekDay+5) +2)  OK<br>*(weekDay[5]+2)-&gt; *(weekDay+ 5 +2)  NOT OK<br>5 et 2 n’ont pas la même signification!!!<br>5*sizeof(weekDay) et 2 *sizeof(char) pas possible de les mélanger</aside>
+        </section>
+
+        <section>
+          <h2>10.4 Tableau de pointeurs : solution</h2>
+          <p class="tight">Rappel &nbsp; <span class="mono">a[i] = *(a+i)</span> &nbsp;&nbsp; et &nbsp; <span class="mono">weekDay[5]</span> pointe sur <span class="mono">"Friday"</span></p>
+          <pre style="width: 1500px; font-weight: bold;"><code
+            class="nohighlight"
+            data-trim
+            data-noescape
+            style="font-size: 1.5em;">
+
+            *weekDay[5]      →  weekDay[5][0]  →  *(*(weekDay+5))     // <span class="blue">'F'</span>
+            *(weekDay[5]+2)  →  weekDay[5][2]  →  *(*(weekDay+5)+2)   // <span class="blue">'i'</span>
+          </code></pre>
+          <p class="tight"><error>⚠ <span class="mono">*(weekDay+5+2)</span> est faux : 5 et 2 n'ont pas la même signification</error></p>
+          <p class="tight indent-1"><span class="mono">+5</span> : 5 pointeurs (<span class="mono">5*sizeof(const char *)</span>)</p>
+          <p class="tight indent-1"><span class="mono">+2</span> : 2 caractères (<span class="mono">2*sizeof(char)</span>)</p>
         </section>
 
         <section>
@@ -1296,9 +1493,9 @@
           <p class="tight"><span class="mono blue">*D[i]</span> désigne le contenu de la mémoire pointée par <span class="mono blue">D[i]</span></p>
           <br>
           <p class="tight">Si <span class="mono blue">D[i]</span> pointe dans un tableau :</p>
-          <p class="tight indent-1"><span class="mono blue">D[i]</span> désigne l'adresse de sa première composante</p>
-          <p class="tight indent-1"><span class="mono blue">D[i]+j</span> désigne l'adresse de sa j-ième composante</p>
-          <p class="tight indent-1"><span class="mono blue">*(D[i]+j)</span> désigne le contenu de sa j-ième composante</p>
+          <p class="tight indent-1"><span class="mono blue">D[i]</span> désigne l'adresse de sa première composante (indice 0)</p>
+          <p class="tight indent-1"><span class="mono blue">D[i]+j</span> désigne l'adresse de sa composante d'indice <span class="mono blue">j</span></p>
+          <p class="tight indent-1"><span class="mono blue">*(D[i]+j)</span> désigne le contenu de sa composante d'indice <span class="mono blue">j</span></p>
         </section>
 
       </section>
