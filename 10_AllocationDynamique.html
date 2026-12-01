@@ -207,8 +207,6 @@
       white-space: nowrap;
     }
     .reveal .bar-count { width: 210px; font-family: 'Courier New', Courier, monospace; font-weight: bold; font-size: 38px; text-align: left; white-space: nowrap; }
-    .reveal .scale { display: flex; justify-content: flex-end; padding-right: 226px; font-size: 24px; color: #1F3864; }
-    .reveal .scale span { width: 55px; text-align: left; border-left: 2px solid #1F3864; padding-left: 2px; }
 
     .reveal .seg { display: flex; align-items: stretch; }
     .reveal .seg .left { width: 230px; padding-right: 14px; box-sizing: border-box; text-align: right; font-size: 28px; align-self: center; }
@@ -329,7 +327,6 @@
               <div class="bar-row fragment"><div class="bar" style="width: 110px;">short</div><div class="bar-count">x90 = <span class="blue">180</span></div></div>
               <div class="bar-row fragment"><div class="bar" style="width: 220px;">int</div><div class="bar-count">x5 = <span class="blue">20</span></div></div>
               <div class="bar-row fragment"><div class="bar" style="width: 440px;">double</div><div class="bar-count">x3 = <span class="blue">24</span></div></div>
-              <div class="scale"><span>8</span><span></span><span></span><span></span><span>4</span><span></span><span>2</span><span>1</span></div>
               <div class="bar-row fragment"><div class="bar" style="width: 440px;">Pointeur (64 bits)</div><div class="bar-count">x1 = <span class="blue">8</span></div></div>
               <div class="bar-row fragment"><div class="bar" style="width: 440px;">Pointeur (64 bits)</div><div class="bar-count">x1 = <span class="blue">8</span></div></div>
               <div class="bar-row fragment"><div class="bar" style="width: 440px;">Pointeur (64 bits)</div><div class="bar-count">x10 = <span class="blue">80</span></div></div>
@@ -357,8 +354,8 @@
 
         <section>
           <h2>10.1 L'opérateur <span class="mono blue">sizeof</span></h2>
-          <pre style="width: 1100px; font-weight: bold;"><code
-            class="nohighlight"
+          <pre style="width: 1100px;"><code
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.7em;">
@@ -382,7 +379,7 @@
           <br>
           <p class="tight indent-1">Par exemple, mémoriser 4 phrases de longueurs inconnues</p>
           <pre style="width: 640px;"><code
-            class="nohighlight"
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.6em;">
@@ -448,8 +445,8 @@
           <h2>10.1 La fonction <span class="mono blue">malloc()</span></h2>
           <p class="tight"><b>Exemple</b></p>
           <p class="tight">Allocation d’un bloc en mémoire pour un texte</p>
-          <pre style="width: 1000px; font-weight: bold; margin-left: 500px;"><code
-            class="nohighlight"
+          <pre style="width: 1000px; margin-left: 500px;"><code
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.6em;">
@@ -461,8 +458,8 @@
           <p class="tight">Si plus assez de mémoire, <span class="mono">malloc</span> retourne la valeur <span class="mono">NULL</span></p>
           <br>
           <p class="tight red">À éviter : transtyper / caster le retour de <span class="mono">malloc</span></p>
-          <pre style="width: 800px; font-weight: bold; margin-left: 500px;"><code
-            class="nohighlight"
+          <pre style="width: 800px; margin-left: 500px;"><code
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.6em;">
@@ -475,8 +472,8 @@
         <section>
           <h2>10.1 Tester le retour de <span class="mono blue">malloc()</span></h2>
           <p class="tight">Toujours tester le retour de <span class="mono blue">malloc</span> avant d'utiliser le bloc</p>
-          <pre style="width: 1000px; font-weight: bold; margin-left: 500px;"><code
-            class="nohighlight"
+          <pre style="width: 1000px; margin-left: 500px;"><code
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.6em;">
@@ -502,7 +499,7 @@
           <p class="tight">N'a pas d'effet si le pointeur a la valeur <span class="mono blue">NULL</span></p>
           <br>
           <p class="tight">À la fin du programme, le <span class="blue">système d'exploitation</span> récupère la mémoire du programme, même sans <span class="mono blue">free</span></p>
-          <p class="tight"><error>⚠ Il faut quand même libérer ce qu'on alloue : un programme qui tourne longtemps, ou une fonction appelée souvent, consommerait de plus en plus de mémoire (fuite mémoire, slide suivante)</error></p>
+          <p class="tight"><error>⚠ Il faut quand même libérer ce qu'on alloue : un programme qui tourne longtemps, ou une fonction appelée souvent, consommerait de plus en plus de mémoire (fuite mémoire)</error></p>
           <br>
           <p class="tight"><error>Ne pas oublier <span class="mono">#include &lt;stdlib.h&gt;</span></error></p>
         </section>
@@ -585,7 +582,7 @@
           <h2 class="long-title">10.2 Allocation mémoire<br>variable locale, globale</h2>
           <div style="display: flex; align-items: flex-start; justify-content: center; gap: 60px; margin-top: -20px;">
             <pre style="width: 940px; margin: 0; flex: none;"><code
-            class="nohighlight"
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.9em;">
@@ -619,7 +616,7 @@
           <h2 class="long-title">10.2 Allocation mémoire<br>variable locale, globale</h2>
           <div style="display: flex; align-items: flex-start; justify-content: center; gap: 60px; margin-top: -20px;">
             <pre style="width: 940px; margin: 0; flex: none;"><code
-            class="nohighlight"
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.9em;">
@@ -655,7 +652,7 @@
           <h2 class="long-title">10.2 Allocation mémoire<br>variable locale, globale</h2>
           <div style="display: flex; align-items: flex-start; justify-content: center; gap: 60px; margin-top: -20px;">
             <pre style="width: 940px; margin: 0; flex: none;"><code
-            class="nohighlight"
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.9em;">
@@ -692,7 +689,7 @@
           <h2 class="long-title">10.2 Allocation mémoire<br>variable locale, globale</h2>
           <div style="display: flex; align-items: flex-start; justify-content: center; gap: 60px; margin-top: -20px;">
             <pre style="width: 940px; margin: 0; flex: none;"><code
-            class="nohighlight"
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.9em;">
@@ -730,7 +727,7 @@
           <h2 class="long-title">10.2 Allocation mémoire<br>variable locale, globale</h2>
           <div style="display: flex; align-items: flex-start; justify-content: center; gap: 60px; margin-top: -20px;">
             <pre style="width: 940px; margin: 0; flex: none;"><code
-            class="nohighlight"
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.9em;">
@@ -768,7 +765,7 @@
           <h2 class="long-title">10.2 Allocation mémoire<br>variable locale, globale</h2>
           <div style="display: flex; align-items: flex-start; justify-content: center; gap: 60px; margin-top: -20px;">
             <pre style="width: 940px; margin: 0; flex: none;"><code
-            class="nohighlight"
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.9em;">
@@ -806,7 +803,7 @@
           <h2 class="long-title">10.2 Allocation mémoire<br>variable locale, globale</h2>
           <div style="display: flex; align-items: flex-start; justify-content: center; gap: 60px; margin-top: -20px;">
             <pre style="width: 940px; margin: 0; flex: none;"><code
-            class="nohighlight"
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.9em;">
@@ -844,7 +841,7 @@
           <h2 class="long-title">10.2 Allocation mémoire<br>variable locale, globale</h2>
           <div style="display: flex; align-items: flex-start; justify-content: center; gap: 60px; margin-top: -20px;">
             <pre style="width: 940px; margin: 0; flex: none;"><code
-            class="nohighlight"
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.9em;">
@@ -882,7 +879,7 @@
           <h2 class="long-title">10.2 Allocation mémoire<br>variable locale, globale</h2>
           <div style="display: flex; align-items: flex-start; justify-content: center; gap: 60px; margin-top: -20px;">
             <pre style="width: 940px; margin: 0; flex: none;"><code
-            class="nohighlight"
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.9em;">
@@ -924,8 +921,8 @@
         <section>
           <h2>10.3 Allocation dynamique d’un tableau</h2>
           <p class="tight">Allocation dynamique d’un tableau de 3 entiers</p>
-          <pre style="width: 1100px; font-weight: bold;"><code
-            class="nohighlight"
+          <pre style="width: 1100px;"><code
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.6em;">
@@ -1021,7 +1018,7 @@
               <div class="mem"><span class="cell half"></span><span class="cell arr">0</span><span class="cell arr">1</span><span class="cell arr">2</span><span class="cell" style="background-color: #92D050;">10</span><span class="cell" style="background-color: #92D050;">11</span><span class="cell" style="background-color: #92D050;">12</span><span class="cell half"></span></div>
               <div class="mem addr"><span class="cell half"></span><span class="cell red" style="font-size: 21px;">0x...FF18</span><span class="cell" style="font-size: 21px;">0x...FF1C</span><span class="cell" style="font-size: 21px;">0x...FF20</span><span class="cell" style="font-size: 21px; color: #0070C0;">0x...FF24</span><span class="cell" style="font-size: 21px;">0x...FF28</span><span class="cell" style="font-size: 21px;">0x...FF2C</span></div>
             </div>
-              <p class="centered tight" style="font-size: 0.8em;">↷ ↷ ↷ +4 octets</p>
+              <p class="centered tight" style="font-size: 0.8em;">↷ +4 octets</p>
             </div>
             <table class="plain mono" style="margin: 0; font-size: 1em;">
               <tr><td>m[0][0]</td><td>→ 0</td></tr>
@@ -1036,8 +1033,8 @@
         <section>
           <h2 class="long-title">10.3 Tableaux de taille fixe à deux dimensions (2)</h2>
           <div style="display: flex; align-items: center; justify-content: center; gap: 40px;">
-            <pre style="width: 1150px; margin: 0; flex: none; font-weight: bold;"><code
-            class="nohighlight"
+            <pre style="width: 1150px; margin: 0; flex: none;"><code
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.4em;">
@@ -1082,8 +1079,8 @@
         <section>
           <h2>10.3 Quatre écritures équivalentes</h2>
           <div style="display: flex; align-items: flex-start; justify-content: center; gap: 100px;">
-            <pre style="width: 640px; margin: 0; flex: none; font-weight: bold;"><code
-            class="nohighlight"
+            <pre style="width: 640px; margin: 0; flex: none;"><code
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.7em;">
@@ -1143,8 +1140,8 @@
         <section>
           <h2>10.3 Allocation dynamique tableau 2D</h2>
           <div style="display: flex; align-items: flex-start; justify-content: center; gap: 30px;">
-            <pre style="width: 1150px; margin: 0; flex: none; font-weight: bold;"><code
-            class="nohighlight"
+            <pre style="width: 1150px; margin: 0; flex: none;"><code
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.6em;">
@@ -1205,8 +1202,8 @@
           <h2>10.3 Libération dynamique tableau 2D</h2>
           <p>Pour libérer l'espace alloué pour une telle structure, on procède de manière <highlight>inverse.</highlight> On commence par libérer chacune des lignes du tableau, puis le tableau lui-même :</p>
           <div style="display: flex; align-items: center; justify-content: center; gap: 80px;">
-            <pre style="width: 700px; margin: 0; flex: none; font-weight: bold;"><code
-            class="nohighlight"
+            <pre style="width: 700px; margin: 0; flex: none;"><code
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.6em;">
@@ -1254,8 +1251,8 @@
         <section>
           <h2>10.3 En cas de problème : <span class="mono blue">exit()</span></h2>
           <div style="display: flex; align-items: center; justify-content: center; gap: 40px;">
-            <pre style="width: 1000px; margin: 0; flex: none; font-weight: bold;"><code
-            class="nohighlight"
+            <pre style="width: 1000px; margin: 0; flex: none;"><code
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.4em;">
@@ -1293,8 +1290,8 @@
           <p class="tight indent-1">déclare un tableau <span class="mono blue">&lt;NomTableau&gt;</span> de <span class="mono blue">&lt;N&gt;</span> pointeurs sur des données du type <span class="mono blue">&lt;Type&gt;</span></p>
           <br>
           <p class="tight"><b>Exemples </b></p>
-          <pre style="width: 800px; font-weight: bold;"><code
-            class="nohighlight"
+          <pre style="width: 800px;"><code
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.6em;">
@@ -1312,8 +1309,8 @@
           <p class="tight">Nous pouvons initialiser les pointeurs d'un tableau sur <b>char</b> par les adresses de chaînes littérales.</p>
           <br>
           <p class="tight"><b>Exemple  </b></p>
-          <pre style="width: 1000px; font-weight: bold;"><code
-            class="nohighlight"
+          <pre style="width: 1000px;"><code
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.6em;">
@@ -1373,8 +1370,8 @@
         <section>
           <h2>10.4 Tableau de pointeurs – Exemple</h2>
           <p class="tight">On peut afficher les 7 chaînes de caractères en fournissant les adresses contenues dans le tableau <span class="mono blue">weekDay</span> à <span class="mono blue">printf</span> ou <span class="mono blue">puts</span> :</p>
-          <pre style="width: 1100px; font-weight: bold;"><code
-            class="nohighlight"
+          <pre style="width: 1100px;"><code
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.6em;">
@@ -1400,8 +1397,8 @@
         <section>
           <h2>10.4 Tableau de pointeurs – Exemple</h2>
           <p class="tight">Comme <span class="mono">weekDay[i]</span> est un pointeur sur <span class="mono">char</span>, on peut afficher <b><u>la première lettre</u></b> des jours de la semaine en utilisant l'opérateur 'contenu de' :</p>
-          <pre style="width: 1100px; font-weight: bold;"><code
-            class="nohighlight"
+          <pre style="width: 1100px;"><code
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.6em;">
@@ -1433,8 +1430,8 @@
             
           <p><span class="mono">*(weekDay[i]+j)</span> est cette lettre.</p>
           <p>On peut afficher la 2<sup>ème</sup> lettre (indice 1) de chaque jour de la semaine par :</p>
-          <pre style="width: 1100px; font-weight: bold;"><code
-            class="nohighlight"
+          <pre style="width: 1100px;"><code
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.6em;">
@@ -1471,8 +1468,8 @@
         <section>
           <h2>10.4 Tableau de pointeurs : solution</h2>
           <p class="tight">Rappel &nbsp; <span class="mono">a[i] = *(a+i)</span> &nbsp;&nbsp; et &nbsp; <span class="mono">weekDay[5]</span> pointe sur <span class="mono">"Friday"</span></p>
-          <pre style="width: 1500px; font-weight: bold;"><code
-            class="nohighlight"
+          <pre style="width: 1500px;"><code
+            class="c"
             data-trim
             data-noescape
             style="font-size: 1.5em;">
