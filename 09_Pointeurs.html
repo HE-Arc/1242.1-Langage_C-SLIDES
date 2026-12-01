@@ -215,7 +215,6 @@
         <p class="tight indent-1">3. Opérateur de déréférencement</p>
         <p class="tight">3. Paramètres formels d’une fonction</p>
         <p class="tight">4. Tableaux et pointeurs</p>
-        <aside class="notes">Référence:<br>http://fr.wikibooks.org/wiki/Programmation_C/Tableaux<br>intéressant  . P.ex. la possibilité d'écrire   T[i]    ou i[T]   (à éviter!!)</aside>
       </section>
 
       <!----------          INTRODUCTION          ---------->
@@ -271,7 +270,7 @@
               <span class="cell blue" style="font-size: 24px;">0x...3F06</span><span class="cell lightblue" style="font-size: 24px;">0x...3F07</span><span class="cell lightblue" style="font-size: 24px;">0x...3F08</span><span class="cell lightblue" style="font-size: 24px;">0x...3F09</span><span class="cell"></span><span class="cell blue" style="font-size: 24px;">0x...5C26</span><span class="cell lightblue" style="font-size: 24px;">0x...5C27</span>
             </div>
           </div>
-          <aside class="notes">Note importante : dans ce cours on considère les adresses sur 64 bits (donc 8 octets, "<i>bytes</i>" en anglais).<br>Cela devrait par exemple être <b>0x00FAE20102235C26</b>. Comme c'est un peu long, on préfère juste écrire "0x...5C26" ou même "...5C26".</aside>
+          <p class="tight">Dans ce cours : adresses sur 64 bits (8 octets), abrégées <span class="mono">0x...5C26</span> pour <span class="mono">0x00FAE20102235C26</span></p>
         </section>
 
         <section>
@@ -284,7 +283,7 @@
             style="font-size: 1.6em;">
 
             <span class="green">x</span> = 40;
-            printf("%d",<span class="green">x</span>);
+            printf("%d", <span class="green">x</span>);
           </code></pre>
           <p class="tight"><highlight>Adressage indirect par *</highlight>, opérateur d’indirection ou de déréférencement (<i>contenu de</i>)</p>
           <div style="display: flex; align-items: center; gap: 50px; padding-left: 400px;">
@@ -295,7 +294,7 @@
               style="font-size: 1.6em;">
 
               <span class="blue">*address64</span> = 40;
-              printf("%d",<span class="blue">*address64</span>);
+              printf("%d", <span class="blue">*address64</span>);
             </code></pre>
             <p class="flush">Avec <span class="mono blue">address64</span>, un pointeur (voir 9.2) qui contient l’adresse <span class="mono blue">0x...3F06</span></p>
           </div>
@@ -313,7 +312,6 @@
               <span class="cell w4 blue">0x...3F06</span>
             </div>
           </div>
-          <aside class="notes">Adressage indirect : on accède à x par son adresse, contenue dans le pointeur address64 (voir 9.2), et non par son nom.</aside>
         </section>
 
       </section>
@@ -495,7 +493,7 @@
             <div class="mem"><span class="cell"></span><span class="cell w4 mark"><span class="red">0x00FAE20102235C26</span></span><span class="cell brk"></span><span class="cell var">15</span><span class="cell"></span></div>
             <div class="mem addr"><span class="cell">...3F04</span><span class="cell">...3F06</span><span class="cell">...3F08</span><span class="cell">...3F0A</span><span class="cell">...3F0C</span><span class="cell"></span><span class="cell">...5C26</span><span class="cell">...5C28</span></div>
           </div>
-          <aside class="notes">Dans l'exemple précédent vous avez dû remarquer que nous avons donné un type au pointeur (short *) : même <b>si dans un système donné un pointeur a toujours la même taille (8 octets avec l'adressage sur 64 bits du cours</b>), le langage impose de lui donner un type. Si vous ne savez pas à l'avance sur quel type de données il va pointer vous pouvez lui donner le type <b>void *</b> (voir la slide « Pointeurs particuliers »).<br><br>Dans ce cours, le nom des pointeurs est préfixé par "ptr" (ex. ptrX), pour une meilleure lisibilité du code.</aside>
+          <p class="tight">Dans ce cours, le nom des pointeurs commence par <span class="mono">ptr</span> (ex. <span class="mono">ptrX</span>)</p>
         </section>
 
         <section>
@@ -513,7 +511,6 @@
             <div class="mem"><span class="cell"></span><span class="cell w4 mark"><span class="red">0x00FAE20102235C26</span></span><span class="cell brk"></span><span class="cell var"><span class="red">20</span></span><span class="cell"></span></div>
             <div class="mem addr"><span class="cell">...3F04</span><span class="cell">...3F06</span><span class="cell">...3F08</span><span class="cell">...3F0A</span><span class="cell">...3F0C</span><span class="cell"></span><span class="cell">...5C26</span><span class="cell">...5C28</span></div>
           </div>
-          <aside class="notes">On se rend vite compte qu'un pointeur doit être <b>initialisé avec une adresse valide</b>, c'est à dire qui a été réservée en mémoire (allouée) par le programme pour être utilisée.<br><br>Imaginez-vous cette instruction, si nous n'avions pas initialisé le pointeur avec l'adresse de x : <b>l'écriture se ferait en un lieu indéterminé</b> de la mémoire.</aside>
         </section>
 
         <section>
@@ -635,7 +632,6 @@
           </table>
           <p class="tight centered">⚠ Sans les parenthèses : <span class="mono red">*ptrX++</span> ≡ <span class="mono">*(ptrX++)</span>, c'est le <b>pointeur</b> qui est incrémenté, pas <span class="mono">x</span></p>
           <p class="tight centered">➔ <span class="mono">ptrX</span> ne pointe plus sur <span class="mono">x</span> : lire <span class="mono">*ptrX</span> ensuite est un <error>comportement indéfini</error></p>
-          <aside class="notes">Dans le dernier cas, les parenthèses sont nécessaires :<br>Le <b>++</b> postfixé est prioritaire sur l'opérateur <b>*</b> (voir le tableau de la slide précédente) : sans les parenthèses, c'est le <i>pointeur</i> ptrX qui serait incrémenté, <i>et non pas l'objet</i> sur lequel ptrX pointe.</aside>
         </section>
 
         <section>
@@ -649,13 +645,12 @@
             int *ptrP = NULL;
           </code></pre>
           <p><b>La constante </b><span class="mono blue">NULL </span>est utilisée pour indiquer que <span class="mono">ptrP</span> <b>ne contient pas encore d'adresse valide</b>.</p>
+          <p class="tight indent-1"><span class="mono">NULL</span> est défini dans <span class="mono blue">&lt;stddef.h&gt;</span> au minimum, ou <span class="mono blue">&lt;stdio.h&gt;</span> : l'un des deux doit être inclus</p>
           <p class="tight indent-1">Déréférencer <span class="mono">NULL</span> : <error>comportement indéfini</error>, en pratique un plantage immédiat → l'erreur se voit tout de suite</p>
           <p class="centered"><b style="color: #00CC00;">Bonne pratique : initialiser tous les pointeurs à <span class="mono">NULL</span></b></p>
           <p class="tight indent-1">C23 : <span class="mono blue">nullptr</span> joue le même rôle ; le cours garde <span class="mono">NULL</span>, présent dans tout le code existant et les bibliothèques</p>
-          <br>
           <p><b>Le type </b><span class="mono blue">void* </span>est utilisé quand on ne sait pas encore le type sur lequel va pointer le pointeur → type retourné par <span class="mono">malloc</span> (chapitre 10)</p>
-          <p class="indent-1 mono">void *ptrP;</p>
-          <aside class="notes">Déréférencer NULL est un comportement indéfini ; sur un PC, le système arrête le programme (segmentation fault). C'est la raison de la bonne pratique : un pointeur non initialisé écrit à un endroit quelconque, parfois sans rien de visible, alors qu'avec NULL l'erreur se voit à coup sûr et tout de suite. On peut aussi tester un pointeur avant de s'en servir : if (ptrP != NULL).<br><br>C23 ajoute le mot-clé nullptr (int *ptrP = nullptr; compile avec la commande du cours). Le cours garde NULL : c'est ce qu'on trouve dans le code existant, les bibliothèques et la documentation.<br><br>Attention, un pointeur <span class="mono">void *</span> ne peut pas être déréférencé sans un casting sur le type souhaité !<br>void *ptr;<br>int a = *ptr;	     // Erreur de compilation<br>int a = *(int*)ptr;  // Est possible</aside>
+          <p class="indent-1"><span class="mono">void *ptrP;</span> &nbsp; <warning>⚠</warning> pas de <span class="mono">*ptrP</span> sans cast : <span class="mono">*(int *)ptrP</span></p>
         </section>
 
         <section>
@@ -719,7 +714,6 @@
           <p class="tight indent-1">→ la fonction peut lire et modifier la valeur de la variable</p>
           <br>
           <p><highlight>En C, le passage de paramètres ne se fait que par valeur !</highlight></p>
-          <aside class="notes">la fonction appelante fait une copie des valeurs passées en paramètre dans la pile d'exécution et la fonction appelée utilisera ces copies pour ses paramètres. Ces copies disparaîtront lors du retour à la fonction appelante. Donc toute modification de ces copies dans la fonction appelée n'a aucun effet sur les valeurs des variables de la fonction appelante.</aside>
         </section>
 
         <section>
@@ -730,7 +724,6 @@
           <p class="indent-1">1.&nbsp; La fonction appelante fait une <highlight>copie des valeurs passées en paramètre</highlight> dans la pile («<i>stack»</i>)</p>
           <p class="indent-1">2.&nbsp; La fonction appelée utilisera ces copies comme paramètres</p>
           <p class="indent-1">3.&nbsp; Ces copies disparaîtront lors du retour à la fonction appelante</p>
-          <aside class="notes">la fonction appelante fait une copie des valeurs passées en paramètre dans la pile d'exécution et la fonction appelée utilisera ces copies pour ses paramètres. Ces copies disparaîtront lors du retour à la fonction appelante. Donc toute modification de ces copies dans la fonction appelée n'a aucun effet sur les valeurs des variables de la fonction appelante.</aside>
         </section>
 
         <section>
@@ -748,8 +741,7 @@
               <span class="bar callee"> </span><span class="step">❶</span><b>  a = b;</b>
               <span class="bar callee"> </span><span class="step"> </span><b>  b = tmp;</b>
               <span class="bar callee"> </span><span class="step">❷</span><b>}</b>
-              <span class="bar"> </span><span class="step"> </span>                  <span class="red">↑     ↑</span>
-              <span class="bar"> </span><span class="step"> </span>                  <span class="red">20    40</span>
+              <span class="bar"> </span><span class="step"> </span>
               <span class="bar main"> </span><span class="step"> </span>int main(void)
               <span class="bar main"> </span><span class="step"> </span>{
               <span class="bar main"> </span><span class="step"> </span>  int u = 20, v = 40;
@@ -831,8 +823,7 @@
               <span class="bar callee"> </span><span class="step">❶</span><b>  <span class="red">*</span>ptrA = <span class="red">*</span>ptrB;</b>
               <span class="bar callee"> </span><span class="step"> </span><b>  <span class="red">*</span>ptrB = tmpValue;</b>
               <span class="bar callee"> </span><span class="step">❷</span><b>}</b>
-              <span class="bar"> </span><span class="step"> </span>                    <span class="red">↑          ↑</span>
-              <span class="bar"> </span><span class="step"> </span>                <span class="red">0x...FF32  0x...FF36</span>
+              <span class="bar"> </span><span class="step"> </span>
               <span class="bar main"> </span><span class="step"> </span>int main(void)
               <span class="bar main"> </span><span class="step"> </span>{
               <span class="bar main"> </span><span class="step"> </span>  int u = 20, v = 40;
@@ -946,7 +937,6 @@
               <p class="flush tight">➔ <error>comportement indéfini</error> (gcc : <span class="mono red" style="white-space: nowrap;">-Wreturn-local-addr</span>)</p>
             </div>
           </div>
-          <aside class="notes">Déclaration multiple : l'étoile appartient au nom, pas au type. D'où l'écriture « int *a » du cours plutôt que « int* a ». gcc ne dit rien.<br><br>Pointeur non initialisé : comme toute variable locale, p contient ce qui traînait en mémoire. L'écriture se fait à un endroit quelconque : plantage, ou pire, rien de visible. Avec NULL, le déréférencement plante aussi, mais à coup sûr et tout de suite.<br><br>Pointeur pendant : même mécanisme que les copies de 9.3, les variables locales disparaissent au retour de la fonction. Avec gcc 15.2, f() renvoie même un pointeur nul. Le chapitre 11 (11.4, types de retour) y revient avec une chaîne.<br><br>Avec -Werror, les deux derniers pièges ne compilent pas (vérifié avec gcc 15.2).</aside>
         </section>
 
       </section>
@@ -981,7 +971,6 @@
             <tr><td><span class="mono">ptrX</span></td><td>contient <span class="blue">l’adresse</span> de <span class="mono">x</span></td><td style="padding-left: 80px;">→ <span class="mono">ptrX</span> pointe sur <span class="mono">x</span></td></tr>
             <tr><td><span class="mono"><span class="blue">*</span>ptrX</span></td><td>désigne le <span class="blue">contenu</span> de <span class="mono">x</span></td><td></td></tr>
           </table>
-          <aside class="notes">ptrX pointe sur x : il contient son adresse, &amp;x.<br>*ptrX : opérateur de déréférencement, désigne le contenu de x.</aside>
         </section>
 
         <section>
@@ -1119,7 +1108,7 @@
         </section>
 
         <section>
-          <h2>9.4 Différence entre tableau et pointeur</h2>
+          <h2>⚠ 9.4 Différence entre tableau et pointeur</h2>
           <p class="mono" style="font-size: 1.3em;">int t[10];&nbsp;&nbsp; // sizeof(t) → 40</p>
           <p class="tight">Un tableau <highlight>est</highlight> une <highlight>zone mémoire</highlight> (ici 10 <span class="mono">int</span> de 4 octets).</p>
           <p class="tight">Aucun pointeur n'est stocké : son nom est converti en l'adresse du premier élément.</p>
@@ -1129,7 +1118,7 @@
           <br>
           <p class="tight"><warning>⚠</warning> Un tableau passé en paramètre à une fonction est <error>converti en pointeur</error><br>(chapitre 8 : «&nbsp;dégénéré en pointeur&nbsp;»)&nbsp;:</p>
           <p class="mono" style="font-size: 1.3em;">void f(int tab[])&nbsp;&nbsp; // sizeof(tab) → 8</p>
-          <aside class="notes">sizeof(ptr) vaut 8 sur une machine 64 bits (hypothèse du cours), 4 sur une machine 32 bits.<br>Dans f, tab est un int * : sizeof(tab) ne donne plus la taille du tableau, il faut passer la taille en paramètre.</aside>
+          <p class="tight">➔ <span class="mono">f</span> ne connaît pas la taille du tableau : la passer en paramètre</p>
         </section>
 
         <section>
@@ -1155,6 +1144,7 @@
                     j++;
                   }
                 }
+                
                 return 0;
               }
             </code></pre>
@@ -1178,6 +1168,7 @@
                     j++;
                   }
                 }
+
                 return 0;
               }
             </code></pre>
@@ -1231,8 +1222,20 @@
               <p class="flush tight">🌶️ <span class="mono blue">const</span> après l’<span class="mono">*</span> : c’est <span class="mono">q</span> qui n’est pas modifiable</p>
               <p class="flush tight">➔ <span class="mono">*q = 'X';</span> permis, <span class="mono red">q++</span> interdit</p>
             </div>
+
+            <pre style="width: 100%; margin: 0;"><code
+              class="nohighlight"
+              data-trim
+              data-noescape
+              style="font-size: 1.5em; font-weight: bold;">
+
+              <span class="blue">const</span> char *<span class="blue">const</span> r = "abc";
+            </code></pre>
+            <div>
+              <p class="flush tight">🌶️ Les deux : ni <span class="mono">r</span> ni les <span class="mono">char</span> pointés ne sont modifiables</p>
+              <p class="flush tight">➔ <span class="mono red">*r = 'X';</span> et <span class="mono red">r++</span> interdits</p>
+            </div>
           </div>
-          <aside class="notes">Lecture de droite à gauche : « p est un pointeur sur des char const ». Le const protège ce qui est pointé, pas le pointeur.<br>gcc 15.2 : error: assignment of read-only location '*p'.<br><br>Chapitre 8 : char greeting[6] = "salut"; copie la chaîne dans un tableau, modifiable. Avec un pointeur, on pointe sur la chaîne littérale elle-même : la modifier est un comportement indéfini, d'où const char *. Même mot-clé que le tableau de valeurs constantes de 8.1.<br><br>Contrat : l'appelant sait que sa chaîne ne sera pas touchée ; la destination, elle, n'est pas const puisqu'on y écrit. C'est le prototype du vrai strcpy().<br><br>🌶️ char *const q : gcc 15.2 : error: increment of read-only variable 'q'. Les deux se combinent : const char *const.</aside>
         </section>
 
         <section>
@@ -1318,7 +1321,7 @@
           </code></pre>
           <p class="tight centered">Forme courte <span class="mono red"><s>while (*ptrCh1++ = *ptrCh2++);</s></span> : avertissement de gcc (<span class="mono red">-Wparentheses</span>)</p>
           <p class="tight centered">➔ un <span class="mono">=</span> dans une condition ressemble à une faute de frappe pour <span class="mono">==</span></p>
-          <aside class="notes">Ordre : copie du caractère, avance des deux pointeurs (post-incrément), puis comparaison du caractère copié à '\0' : le '\0' final est copié avant l'arrêt. Le corps de la boucle est vide (le ; seul).<br>gcc 15.2, forme courte : warning: suggest parentheses around assignment used as truth value [-Wparentheses], en erreur avec -Werror (commande de la page).<br>Les doubles parenthèses while ((*ptrCh1++ = *ptrCh2++)); font aussi taire gcc, mais la comparaison explicite se lit mieux. Même forme que l'exemple 09.05.</aside>
+          <p class="tight centered">Ordre : copie du caractère, avance des deux pointeurs, puis test : le <span class="mono">'\0'</span> est copié avant l'arrêt</p>
         </section>
 
         <section>
@@ -1345,7 +1348,6 @@
             <tr><td style="width: 420px;"><span class="mono blue">p &lt; t + SIZE</span></td><td>comparaison de deux <highlight>adresses</highlight> du même tableau</td></tr>
             <tr><td><span class="mono red">t + SIZE</span></td><td>un élément après la fin : à comparer, <error>jamais à déréférencer</error></td></tr>
           </table>
-          <aside class="notes">Les opérateurs &lt;, &lt;=, &gt;, &gt;=, == et != fonctionnent sur deux pointeurs du même tableau.<br>p++, p--, p += n, p -= n : toujours en nombre d'éléments, le compilateur multiplie par sizeof(int).</aside>
         </section>
 
         <section>
@@ -1382,7 +1384,6 @@
           <p class="tight">⚠ Un pointeur doit rester dans <highlight>son tableau</highlight>, ou juste après le dernier élément (<span class="mono">t + 4</span>)</p>
           <p class="tight indent-1">au-delà : <error>comportement indéfini</error></p>
           <p>📚 Référence : <a href="https://en.cppreference.com/w/c/language/operator_arithmetic#Pointer_arithmetic">cppreference → arithmétique des pointeurs</a></p>
-          <aside class="notes">Le résultat peut être négatif (p - &amp;t[3] vaut -3).<br>Soustraire deux pointeurs qui ne pointent pas dans le même tableau : comportement indéfini.<br>Le chapitre 11 (11.1) revient sur l'arithmétique des pointeurs.</aside>
         </section>
 
       </section>
@@ -1437,6 +1438,7 @@
               style="font-size: 1.6em;">
 
               void foo(<span class="blue">int *</span>ptr);
+              void foo(int ptr[]);  // idem
             </code></pre>
             <p class="flush tight" style="text-align: right;">appel</p>
             <pre style="width: 100%; margin: 0;"><code
@@ -1449,7 +1451,6 @@
               foo(<span class="blue">&amp;</span>var);
             </code></pre>
           </div>
-          <aside class="notes">Note : on peut aussi écrire foo(int ptr[]), qui montre qu'on attend un tableau. Pour un paramètre, int [] est exactement int * : le tableau passé en paramètre est converti en pointeur (voir la slide « 9.4 Différence entre tableau et pointeur », sizeof(tab) → 8).</aside>
         </section>
 
         <section>

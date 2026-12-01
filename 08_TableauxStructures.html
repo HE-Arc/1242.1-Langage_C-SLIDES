@@ -310,7 +310,6 @@
               <div class="mem"><span class="cell">1.3</span><span class="cell">2.6</span><span class="cell">-8.4</span><span class="cell">0.1</span></div>
             </div>
           </div>
-          <aside class="notes">Note: les éléments de tab non définis valent 0, si la classe d'allocation est statique (variable globale p.ex).</aside>
         </section>
 
         <section>
@@ -354,7 +353,6 @@
               </div>
             </div>
           </div>
-          <aside class="notes">-981468704 21 -981468696 21<br>99 0 0 0<br>0 99 0 99<br>0 0 0 0</aside>
         </section>
 
         <section>
@@ -440,7 +438,6 @@
             </div>
           </div>
           <p class="tight">⇒ Copier <highlight>élément par élément</highlight>, avec une boucle (voir « Parcourir un tableau »)</p>
-          <aside class="notes">(constante avant C99)</aside>
         </section>
 
         <section>
@@ -473,7 +470,6 @@
               int daysNb = monthLength<span class="red">[12]</span>;
             </code></pre>
           </div>
-          <aside class="notes">Il n’y a pas de contrôle d’indice en C car cela impliquerait l’ajout d’instructions de contrôles vérifiant la validité à l’exécution (calcul des expressions, notation pointeur, …)</aside>
         </section>
 
         <section>
@@ -533,7 +529,6 @@
           <p class="tight">Indice : <inline-code>sizeof</inline-code> donne la taille en bytes du tableau entier, et celle d'un seul élément</p>
           <br>
           <p class="tight">La solution doit rester correcte si le type des éléments change</p>
-          <aside class="notes">sizeof(data) / sizeof(data[0]) : 100, 4 et 6. Plutôt que sizeof(data) / sizeof(int), qui devient faux si le type change. Ne fonctionne pas dans une fonction qui reçoit le tableau en paramètre (voir les slides suivantes).</aside>
         </section>
 
         <section>
@@ -870,7 +865,6 @@
               <div class="mem index"><span class="cell"></span><span class="cell"><b>H</b></span><span class="cell"><b>E</b></span><span class="cell"><b>-</b></span><span class="cell"><b>A</b></span><span class="cell"><b>r</b></span><span class="cell"><b>c</b></span><span class="cell red"><b>\0</b></span></div>
             </div>
           </div>
-          <aside class="notes"><b>Remarques </b><br>Il n'y a pas de symbole &amp; devant le nom de la variable chaine du scanf<br>La spécification de format %s ajoute automatiquement un caractère nul (fin de chaine) dans le tableau de char pour en faire une chaine de caractères ;<br>Les caractères mémorisés dans le tableau chaine ne sont que ceux du premier mot ;<br>Il vaut mieux utiliser fgets(chaine,256,stdin) pour ce genre de saisie de plusieurs mots.</aside>
         </section>
 
         <section>
@@ -911,7 +905,6 @@
             fgets(chaine, sizeof(chaine), stdin);
           </code></pre>
           <p class="tight"><warning>⚠</warning> <inline-code>fgets</inline-code> garde le <inline-code>'\n'</inline-code> de fin de ligne dans la chaîne</p>
-          <aside class="notes">Les retours de lignes sont aussi saisis dans la chaîne !</aside>
         </section>
 
         <section>
@@ -1027,7 +1020,6 @@
             for (  ; i&lt; strlen(text)+1 ; i++)
                 temp[i] = text[i];
           </code></pre>
-          <aside class="notes">1)   character only has 0x61 (97) in memory; string[] has {0x61, 0x0} in memory<br><br>2) No complaint, but temp was declared with size  1; it will not be big enough to accept the values from text[]. Some memory will be overwritten</aside>
         </section>
 
         <section>
@@ -1048,7 +1040,7 @@
             </div>
           </div>
           <br>
-          <p class="tight">Le compilateur <error>ne signale pas</error> le débordement</p>
+          <p class="tight">Le compilateur <error>ne signale pas</error> le débordement (gcc signale seulement la comparaison <inline-code>int</inline-code> / <inline-code>size_t</inline-code>, <inline-code>-Wsign-compare</inline-code>)</p>
           <p class="tight"><inline-code>temp</inline-code> ne contient qu'<highlight>un seul</highlight> caractère : le <inline-code>'\0'</inline-code></p>
           <p class="tight">La boucle écrit 10 caractères, dont <error>9 hors du tableau</error></p>
           <div class="memblock" style="margin-top: 25px; --cw: 96px; --ch: 76px;">
@@ -1057,7 +1049,6 @@
             <div class="mem index"><span class="cell">0</span><span class="cell red">1</span><span class="cell red">2</span><span class="cell red">3</span><span class="cell red">4</span><span class="cell red">5</span><span class="cell red">6</span><span class="cell red">7</span><span class="cell red">8</span><span class="cell red">9</span></div>
           </div>
           <p class="centered tight"><error>⚠ Comportement indéfini (UB)</error> : la mémoire voisine est écrasée</p>
-          <aside class="notes">Avec la commande du cours, gcc s'arrête sur autre chose : comparaison entre int et size_t (-Wsign-compare) dans la condition de la boucle. Il ne dit rien du débordement.</aside>
         </section>
 
       </section>
@@ -1164,7 +1155,7 @@
                 typeN     membreN;      │
             <span class="blue">}</span><span class="gray">[var1, ...]</span><span class="blue">;</span>  ◄────────────┴─ <span class="note">L'un des deux est optionnel</span>
           </code></pre>
-          <aside class="notes"><b>* ~Généralisation du tableau =&gt; ensemble de valeurs du même type</b><br><br><b>Déclaration de structures</b><br>Pour pouvoir manipuler une donnée de type structure, il faut construire d'abord un <b>nouveau type</b> de données, auquel on donne un nom, puis déclarer une variable de ce type.<br>Les différents éléments composant la structure sont appelés les <b>membres</b> de la structure.</aside>
+          <p class="tight" style="font-size: 0.8em;">* Généralisation du tableau, dont les valeurs sont toutes du même type</p>
         </section>
 
         <section>
@@ -1221,7 +1212,7 @@
             <div class="memblock struct mini" style="margin: 0;"><p class="mem-label" style="font-family: 'Roboto', Helvetica, sans-serif; font-weight: normal;">c2</p><div class="mem frame"><span class="cell name"></span><span class="cell short"></span><span class="cell float"></span><span class="cell float2"></span></div></div>
             <div class="memblock struct mini" style="margin: 0;"><p class="mem-label" style="font-family: 'Roboto', Helvetica, sans-serif; font-weight: normal;">c3</p><div class="mem frame"><span class="cell name"></span><span class="cell short"></span><span class="cell float"></span><span class="cell float2"></span></div></div>
           </div>
-          <aside class="notes">Avec C99, il est possible de nommer des champs que l'on souhaite initialiser à la déclaration (entre accolades). Les éventuelles valeurs suivantes seront les champs suivants (selon l'ordre de déclaration de la structure).</aside>
+          <p class="tight"><span class="mono red">.height=</span> (≥C99) initialise un membre par son nom ; les valeurs qui suivent vont aux membres suivants</p>
         </section>
 
         <section>
@@ -1240,7 +1231,6 @@
           </code></pre>
           <br>
           <p><span class="mono blue">point1</span> et <span class="mono blue">point2</span> sont des variables de type structure</p>
-          <aside class="notes">On parle alors d'un type anonyme (utilisable une seule fois)<br>Note: il est permis d'initialiser point à sa déclaration</aside>
         </section>
 
         <section>
@@ -1521,7 +1511,6 @@
               <span class="purple">PatientTy</span> v4;
             </code></pre>
           </div>
-          <aside class="notes">Structure anonyme afin de ne pas confondre avec le nom du typedef</aside>
         </section>
 
         <section>
@@ -1550,7 +1539,6 @@
             <span class="blue">struct</span> <span class="purple">t1</span> v1; <span class="red">// struct traîne</span>
             <span class="purple">T2</span> v2;        <span class="green">// Abstraction</span>
           </code></pre>
-          <aside class="notes">Voir exemple du cours avec tableau de pointeurs sur de structures!!</aside>
         </section>
 
       </section>

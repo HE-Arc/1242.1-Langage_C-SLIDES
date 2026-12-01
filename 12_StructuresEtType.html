@@ -160,7 +160,6 @@
         <p class="tight">3. <span class="mono">"union"</span></p>
         <p class="tight">4. <span class="mono">"enum"</span></p>
         <p class="tight">5. <span class="mono">"typedef"</span></p>
-        <aside class="notes">Référence:<br>http://fr.wikibooks.org/wiki/Programmation_C/Tableaux<br>intéressant  . P.ex. la possibilité d'écrire   T[i]    ou i[T]   (à éviter!!)</aside>
       </section>
 
       <!----------          TYPES          ---------->
@@ -216,7 +215,6 @@
             </code></pre>
             <p class="flush tight gray"><i>1x optionnel</i></p>
           </div>
-          <aside class="notes"><b><i>* ~Généralisation du tableau  (ensemble de valeurs du même type)</i></b><br><b><i>Déclaration de structures</i></b><br>Pour pouvoir manipuler une donnée de type structure, il faut construire d'abord un <b>nouveau type</b> de données, auquel on donne un nom, puis déclarer une variable de ce type.<br>Les différents éléments composant la structure sont appelés les <b>membres</b> de la structure.</aside>
         </section>
 
         <section>
@@ -274,7 +272,7 @@
             <div><p class="flush tight">c2</p><div class="bytes" style="--b: 7px; height: 44px;"><span class="c" style="width: calc(32 * var(--b));"></span><span class="c sh"></span><span class="c fl"></span><span class="c fl2"></span></div></div>
             <div><p class="flush tight">c3</p><div class="bytes" style="--b: 7px; height: 44px;"><span class="c" style="width: calc(32 * var(--b));"></span><span class="c sh"></span><span class="c fl"></span><span class="c fl2"></span></div></div>
           </div>
-          <aside class="notes">Avec C99, il est possible de nommer des champs que l'on souhaite initialiser à la déclaration (entre accolades). Les éventuelles valeurs suivantes seront les champs suivants (selon l'ordre de déclaration de la structure).</aside>
+          <p class="tight"><span class="mono red">.height=</span> (≥C99) initialise un membre par son nom ; les valeurs qui suivent vont aux membres suivants</p>
         </section>
 
         <section>
@@ -296,7 +294,6 @@
             <p class="flush tight purple" style="margin-top: 10px;"><i>⟵ type anonyme</i></p>
           </div>
           <p><span class="mono blue">point1 </span>et <span class="mono blue">point2</span> sont <span class="red">des variables</span> de type structure</p>
-          <aside class="notes">On parle alors d'un type anonyme (utilisable une seule fois)<br>Note: il est permis d'initialiser point à sa déclaration</aside>
         </section>
 
         <section>
@@ -414,7 +411,7 @@
               <div class="bytes frame" style="--b: 22px;"><span class="c r" style="width: calc(25 * var(--b));"></span><span class="c sh" style="width: calc(2 * var(--b));"></span><span class="c date" style="background-color: #33CC33;"><span></span><span></span><span style="writing-mode: vertical-rl; font-size: 22px; line-height: 1;">1976</span></span><span class="c fl2" style="width: calc(5 * var(--b));">190</span></div>
             </div>
           </div>
-          <aside class="notes">Note: on  peut aussi d'abord accéder à la variable et utiliser l'opérateur d'accès standard<br><span class="mono">(*ptPatient).height = 190.0;</span><br><i><span class="mono">(*ptrClient).dateNaiss.an = 1976;</span></i></aside>
+          <p class="tight">Équivalent : <span class="mono">(*ptrPatient).height = 190.0;</span></p>
         </section>
 
         <section>
@@ -454,10 +451,9 @@
           <p class="tight indent-1 mono"><span class="purple">struct MyStruct</span> <span class="red">function1(</span>…<span class="red">)</span>;</p>
           <p class="tight indent-1 mono"><span class="purple">struct MyStruct</span><span class="red">* function2(</span>…<span class="red">)</span>;</p>
           <p class="tight">Une structure peut être passée comme paramètre à une fonction</p>
-          <p class="tight indent-1 mono">… <span class="red">function3(</span><span class="purple">struct MyStruct</span><span class="red">  s)</span>;</p>
-          <p class="tight indent-1 mono">… <span class="red">function4(</span><span class="purple">struct MyStruct</span><span class="red">* ptr_s);</span></p>
+          <p class="tight indent-1 mono">… <span class="red">function3(</span><span class="purple">struct MyStruct</span><span class="red">  s)</span>;  // par valeur (copie)</p>
+          <p class="tight indent-1 mono">… <span class="red">function4(</span><span class="purple">struct MyStruct</span><span class="red">* ptr_s);</span>  // par adresse</p>
           <p style="text-align: right; padding-right: 200px;"><span class="button">Exemple</span></p>
-          <aside class="notes">funct1 retourne une structure<br>funct 2 retourne un pointeur sur une structure<br>funct 3 passage de paramètre par valeur<br>funct4 passage de paramètre par adresse</aside>
         </section>
 
       </section>
@@ -471,7 +467,6 @@
           <p class="indent-1">Compacter des données</p>
           <p class="indent-1">Aligner des données</p>
           <p class="indent-1">Chaque membre est défini comme un <highlight>champ</highlight> en précisant à la fin de sa déclaration le nombre de bits qu'il occupe</p>
-          <aside class="notes">Dans une structure, chaque membre est défini comme un <b>champ </b>en précisant à la fin de sa déclaration le nombre de bits qu'il occupe.</aside>
         </section>
 
         <section>
@@ -526,7 +521,7 @@
             <tr><td class="lbl">mot</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="k green">1</td><td class="u unused"></td><td class="u unused"></td><td class="u unused"></td><td class="u unused"></td><td class="j orange">0</td><td class="j orange">1</td><td class="j orange">0</td><td class="j orange">1</td><td class="j orange">0</td><td class="i">1</td><td class="i">1</td></tr>
             <tr class="idx"><td class="lbl"></td><td colspan="4">⟵ m ⟶</td><td>k</td><td colspan="4">⟵ inutilisé ⟶</td><td colspan="5">⟵ j ⟶</td><td colspan="2">⟵ i ⟶</td></tr>
           </table>
-          <aside class="notes">Remarques:<br>la valeur de k est de -1 car un signed int de 1 bit vaut 0 -&gt; 0   1 -&gt; -1</aside>
+          <p class="tight"><span class="mono">k</span> vaut -1 : <span class="mono">char</span> est signé avec gcc, et un champ signé de 1 bit ne vaut que 0 ou -1</p>
         </section>
 
         <section>
@@ -534,7 +529,6 @@
           <p>Une variable «champs de bits» est utilisée comme une structure. L'accès aux différents champs se fait de la même manière que l'accès aux membres.</p>
           <p>Le nombre de bits d'un champ doit être une valeur entre 1 et la taille du type du champs. Par ex. entre 1 et 8 pour <span class="mono blue">char</span>, ...,  entre 1 et 64 pour <span class="mono blue">long long</span>.</p>
           <p>Des champs sans nom sont autorisés, cela dépend de l'environnement</p>
-          <aside class="notes"><b><i>Utilisation de champs de bits</i></b><br>Une variable champs de bits est utilisée comme une structure.<br> L'accès aux différents champs se fait de la même manière que l'accès aux membres, <br><b>pas possible de prendre l'adresse d'un champ.</b><br>Les opérations courantes sur les entiers ne sont pas applicables à une variable champs de bits. Lorsque la valeur que l'on veut stocker dans un champ est trop grande par rapport au nombre de bits réservés, la valeur est tronquée, les bits de poids fort sont perdus.<br><b><i>Remarque :</i></b><br><b>Les applications comportant des champs de bits ne sont pas portables.</b> <br>D'autre part, utiliser des champs <b>n'économise pas forcément de la</b> <b>mémoire</b>. En effet, bien qu'il y ait un gain de place mémoire pour le stockage des données, la taille du code nécessaire à la manipulation des champs va croître.</aside>
         </section>
 
         <section>
@@ -574,7 +568,7 @@
             </code></pre>
             <div class="frame-blue">20 bits<br>→(3)4 bytes au lieu de 12</div>
           </div>
-          <aside class="notes">2^11= 2048<br>2^4=16<br>2^5=32</aside>
+          <p class="tight"><span class="mono">year</span> : 0 à 2047 (2<sup>11</sup> valeurs), <span class="mono">month</span> : 0 à 15, <span class="mono">day</span> : 0 à 31</p>
         </section>
 
         <section>
@@ -619,7 +613,6 @@
               <p class="centered tight purple">⟵ 32 bits ⟶</p>
             </div>
           </div>
-          <aside class="notes">To access values stored at a particular memory address, DISK_REGISTER_MEMORY we can assign a pointer of the above structure to access the memory via:<br>The disk driver code to access this is now relatively straightforward:</aside>
         </section>
 
       </section>
@@ -670,7 +663,8 @@
           <p class="tight indent-1">- <b>soit</b> un <span class="mono blue">float</span></p>
           <p class="tight indent-1">- <b>soit</b> un <span class="mono blue">int</span></p>
           <p class="tight indent-1">- <b>soit</b> un tableau de <span class="mono blue">char</span>.</p>
-          <aside class="notes">Une variable de type union n'aura <b>qu'un seul membre</b>, choisi dans la liste figurant dans la déclaration du type.</aside>
+          <br>
+          <p class="tight">Usage typique : microcontrôleurs, par ex. lire séparément les 2 octets d'une valeur de 16 bits</p>
         </section>
 
         <section>
@@ -699,7 +693,6 @@
           <p class="tight"><a href="https://www.h-schmidt.net/FloatConverter/IEEE754.html">https://www.h-schmidt.net/FloatConverter/IEEE754.html</a></p>
           <br>
           <p><b>Remarque : </b>une variable union ne peut être initialisée lors de sa déclaration qu'à travers son premier membre.</p>
-          <aside class="notes">Les union servent typiquement sur des microcontroleurs pour séparer la sortie d’un convertisseur A/D 16 bits<br>En 2 bytes {LSB,MSB} de façon plus rapide et efficace que par des bit shift. CF cours de Microcontroleur CIFOM (Karim Gehrig)</aside>
         </section>
 
         <section>
@@ -725,7 +718,6 @@
             }; // int obligatoire pour gcc => minimum 32 bits
           </code></pre>
           <img src="./medias/ch12_rgb565.png" alt="Bits du format RGB565" style="position: absolute; top: 210px; right: 40px; width: 620px; border: 1px solid #CCCCCC;">
-          <aside class="notes">Les union servent typiquement sur des microcontroleurs pour séparer la sortie d’un convertisseur A/D 16 bits<br>En 2 bytes {LSB,MSB} de façon plus rapide et efficace que par des bit shift. CF cours de Microcontroleur CIFOM (Karim Gehrig)</aside>
         </section>
 
         <section>
@@ -755,7 +747,6 @@
             <tr><td class="lbl">RGB565_value</td><td class="rd">1</td><td class="rd">0</td><td class="rd">0</td><td class="rd">0</td><td class="rd">0</td><td class="gr">1</td><td class="gr">0</td><td class="gr">0</td><td class="gr">0</td><td class="gr">0</td><td class="gr">0</td><td class="bl">1</td><td class="bl">0</td><td class="bl">0</td><td class="bl">0</td><td class="bl">1</td></tr>
             <tr><td class="lbl">RGB565_global</td><td class="g1" colspan="4">8</td><td class="g1" colspan="4">4</td><td class="g2" colspan="4">1</td><td class="g2" colspan="4">1</td></tr>
           </table>
-          <aside class="notes">Les union servent typiquement sur des microcontroleurs pour séparer la sortie d’un convertisseur A/D 16 bits<br>En 2 bytes {LSB,MSB} de façon plus rapide et efficace que par des bit shift. CF cours de Microcontroleur CIFOM (Karim Gehrig)</aside>
         </section>
 
       </section>
@@ -785,7 +776,6 @@
             </code></pre>
           </div>
           <p class="centered gray">[optionnel]</p>
-          <aside class="notes">Note: comme pour les structures on peut <br>déclarer une énumération anonyme<br>déclarer une ou plusieurs variable de type enum  à la déclaration de l'énumération.</aside>
         </section>
 
         <section>
@@ -807,7 +797,6 @@
             <span style="color: #FF0000;">int <s>red =</s> 254;  </span>// symbole réservé (dans la portée)
             <b>}</b>
           </code></pre>
-          <aside class="notes">Généralement</aside>
         </section>
 
         <section>
@@ -822,7 +811,6 @@
           <p class="tight indent-1">utiliser une valeur identifiée par une énumération comme une constante</p>
           <br>
           <p class="tight">La valeur d'une variable de type <highlight>enum</highlight> n'est pas limitée aux valeurs énumérées</p>
-          <aside class="notes">On ne peut pas déclarer le même identifiant dans deux déclarations enum<br>*Quel est le type  de la variable enum ? int short long ?</aside>
         </section>
 
       </section>
@@ -950,7 +938,6 @@
             <span class="blue">struct</span> <span class="purple">t1</span> v1; <span class="red">// struct traine</span>
             <span class="purple">T2</span> v2;        <span class="green">// Abstraction</span>
           </code></pre>
-          <aside class="notes">Voir exemple du cours avec tableau de pointeurs sur de structures!!</aside>
         </section>
 
         <section>

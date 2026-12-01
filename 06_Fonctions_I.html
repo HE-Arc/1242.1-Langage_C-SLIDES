@@ -427,9 +427,6 @@
               <p class="tight" style="padding-left: 0; margin-top: 230px;"><span class="blue"><b>Définition</b></span></p>
             </div>
           </div>
-          <aside class="notes">« foo » = machin
-
-Souvent utilisé avec « bar » = truc dans les exemples</aside>
         </section>
 
         <section>
@@ -451,8 +448,6 @@ Souvent utilisé avec « bar » = truc dans les exemples</aside>
           <p class="tight">Les <highlight>noms des paramètres sont facultatifs</highlight> dans le prototype</p>
           <p class="tight">Le compilateur vérifie l'adéquation entre le prototype et les appels</p>
           <p class="tight">Le nom de fonction doit être unique. On ne peut pas définir 2 fonctions avec le même nom (pas de surcharge).</p>
-          <aside class="notes">[extern/static/]  retiré (voir plus tard)
-Signature: nom de la fonction + liste des types (sans le type de retour)</aside>
         </section>
 
         <section>
@@ -599,7 +594,7 @@ Signature: nom de la fonction + liste des types (sans le type de retour)</aside>
               </code></pre>
             </div>
           </div>
-          <aside class="notes">!!! Ici , n'est pas l'opérateur de succession. L'ordre d'évaluation des paramètres dépend du compilateur.</aside>
+          <p class="tight">🌶️ Ici, les virgules séparent les paramètres (pas l'opérateur séquentiel) : l'ordre d'évaluation des paramètres n'est pas fixé</p>
         </section>
 
       </section>
@@ -771,15 +766,6 @@ Signature: nom de la fonction + liste des types (sans le type de retour)</aside>
             </div>
           </div>
           <p class="centered tight"><error><inline-code>print_stars</inline-code> modifie le <inline-code>i</inline-code> de <inline-code>main</inline-code> : la boucle de <inline-code>main</inline-code> ne fait qu'un tour</error></p>
-          <aside class="notes">locale
-*****
-*****
-*****
-*****
-*****
-
-globale
-*****</aside>
         </section>
 
         <section>
@@ -823,7 +809,6 @@ globale
             </div>
           </div>
           <p><highlight>Les variables statiques gardent leur valeur entre les appels, mais restent visibles seulement dans leur fonction</highlight></p>
-          <aside class="notes">16  17  18</aside>
         </section>
 
       </section>
@@ -882,10 +867,6 @@ globale
 
             <text x="880" y="770" fill="#FF0000" font-size="26">⚠ Schéma simplifié : dépend de l’OS et du matériel</text>
           </svg>
-          <aside class="notes">https://stackoverflow.com/questions/79923/what-and-where-are-the-stack-and-heap
-
-"Quel est le rôle du kernel ?
-Un noyau de système d'exploitation, ou simplement noyau, ou kernel en anglais, est une des parties fondamentales de certains systèmes d'exploitation. Il gère les ressources de l'ordinateur et permet aux différents composants — matériels et logiciels — de communiquer entre eux. " [wikipédia]</aside>
         </section>
 
         <section>
@@ -932,7 +913,6 @@ Un noyau de système d'exploitation, ou simplement noyau, ou kernel en anglais, 
               </svg>
             </div>
           </div>
-          <aside class="notes">Bss : “Block Started by Symbol”</aside>
         </section>
 
         <section>
@@ -1171,7 +1151,6 @@ Un noyau de système d'exploitation, ou simplement noyau, ou kernel en anglais, 
           <h3><error>En C, le passage des paramètres ne se fait que par valeur</error></h3>
           <br>
           <p>Simuler le passage par adresse : voir chapitre Fonction II</p>
-          <aside class="notes">la fonction appelante fait une copie des valeurs passées en paramètre dans la pile d'exécution et la fonction appelée utilise ces copies pour ses paramètres. Ces copies disparaîtront lors du retour à la fonction appelante. Donc toute modification de ces copies dans la fonction appelée n'a aucun effet sur les valeurs des variables de la fonction appelante. </aside>
         </section>
 
         <section>

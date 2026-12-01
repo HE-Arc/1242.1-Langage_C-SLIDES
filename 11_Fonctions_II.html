@@ -131,7 +131,6 @@
         <p class="tight">4. Valeur de retour d’une fonction</p>
         <p class="tight">5. Pointeur sur des fonctions</p>
         <p class="tight">6. Callback</p>
-        <aside class="notes">Référence:<br>http://fr.wikibooks.org/wiki/Programmation_C/Tableaux<br>intéressant  . P.ex. la possibilité d'écrire   T[i]    ou i[T]   (à éviter!!)</aside>
       </section>
 
       <!----------          POINTEURS DE POINTEURS ET ARITHMETIQUE          ---------->
@@ -252,7 +251,8 @@
             <tr><td class="blue">ptr--;</td><td><span class="blue">ptr</span> <span style="font-family: 'Roboto', Helvetica, sans-serif; font-weight: normal;">pointe sur</span> <span class="blue">a[i-1]</span></td></tr>
             <tr><td class="blue">ptr -= n;</td><td><span class="blue">ptr</span> <span style="font-family: 'Roboto', Helvetica, sans-serif; font-weight: normal;">pointe sur</span> <span class="blue">a[i-n]</span></td></tr>
           </table>
-          <aside class="notes"><b><i>Domaine des opérations :</i></b><br>L'addition, la soustraction, l'incrémentation et la décrémentation sur les pointeurs sont seulement définies <b><i>à l'intérieur d'un tableau</i>.</b><br>Si l'adresse formée par le pointeur et l'indice sort du domaine du tableau, alors le résultat n'est pas défini.<br><b><i>Seule exception :</i></b><br>Il est permis de 'pointer' sur le premier octet derrière un tableau (à condition que cet octet se trouve dans le même segment de mémoire que le tableau). Cette règle, introduite avec le standard ANSI-C, légalise la définition de boucles qui incrémentent le pointeur <i>avant</i> l'évaluation de la condition d'arrêt.</aside>
+          <br>
+          <p class="tight"><warning>⚠</warning> Seulement à l'intérieur du tableau, ou juste après le dernier élément ; au-delà : comportement indéfini (voir 9.4)</p>
         </section>
 
         <section>
@@ -515,7 +515,8 @@
             <span>Paramètres nommés</span>
             <span>Paramètres anonymes</span>
           </div>
-          <aside class="notes"><b>Voir fonctions variadiques</b><br>https://fr.wikipedia.org/wiki/Fonction_variadique<br>Exemples:<br>Printf, scanf</aside>
+          <br>
+          <p class="tight">Fonctions variadiques, comme <span class="mono">printf</span> et <span class="mono">scanf</span></p>
         </section>
 
         <section>

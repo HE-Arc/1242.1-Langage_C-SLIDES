@@ -253,7 +253,6 @@
           </code></pre>
           <br>
           <p>La <em>liste d'expressions</em> doit <highlight>posséder le même nombre de valeurs</highlight> qu'il y a de spécifications de format.</p>
-          <aside class="notes">valeurs supplémentaires : ignorées / valeurs manquantes : comportement indéfini (UB) / si le type des expressions ne correspond pas au format d'affichage spécifié : comportement indéfini (UB), la valeur affichée est imprévisible.</aside>
         </section>
 
         <section>
@@ -359,7 +358,7 @@
           <div class="container">
             <div class="col-left" style="flex: 3; padding-left: 150px;">
               <p><inline-code>printf("%lf", 157.892600<error>32</error>);</inline-code></p>
-              <table class="cells"><tr><td>1</td><td>5</td><td>7</td><td>.</td><td>8</td><td>9</td><td>2</td><td>6</td><td>0</td><td>0</td></tr></table>
+              <table class="cells"><tr><td>1</td><td>5</td><td>7</td><td>.</td><td>8</td><td>9</td><td>2</td><td>6</td><td>0</td><td>0</td><td class="label"><highlight>→ 6 décimales par défaut</highlight></td></tr></table>
               <p><inline-code>printf("%6.1lf", 157.89260032);</inline-code></p>
               <table class="cells"><tr><td class="b blank"></td><td class="b">1</td><td class="b">5</td><td class="b">7</td><td class="b">.</td><td class="b">9</td><td class="label"><highlight>→ décalage ET arrondi</highlight></td></tr></table>
               <p><inline-code>printf("%+09.2lf",157.89260032);</inline-code></p>
@@ -384,7 +383,6 @@
             </div>
           </div>
           <p style="font-size: 0.8em;"><warning>⚠</warning> <inline-code>printf</inline-code> <highlight>arrondit</highlight> à la valeur la plus proche, alors qu'un cast <highlight>tronque</highlight> : <inline-code>(int)157.89</inline-code> vaut <inline-code>157</inline-code>, pas <inline-code>158</inline-code> (chapitre 3).</p>
-          <aside class="notes">Par défaut, on a 6 chiffres après la virgule.</aside>
         </section>
 
       </section>
@@ -505,7 +503,7 @@
 
             Sorted info: 28 / 11 / 1970
           </code></pre>
-          <aside class="notes">Si l’on introduit les valeurs sans les barres obliques, scanf s’arrête au premier caractère qui ne correspond pas, le laisse dans le tampon et renvoie le nombre de valeurs lues (voir 4.5, « Valeur de retour de scanf() »).</aside>
+          <p style="font-size: 0.8em;"><warning>⚠</warning> Sans les <inline-code>/</inline-code>, <inline-code>scanf</inline-code> s'arrête au premier caractère qui ne correspond pas, le laisse dans le tampon et renvoie le nombre de valeurs lues (voir 4.5)</p>
         </section>
 
         <section>
@@ -752,7 +750,7 @@
               return 0;
             }
           </code></pre>
-          <aside class="notes">Le programme suivant permet de saisir au clavier puis d'afficher sur l'écran les valeurs de quelques variables de type int et char. !!! Attention aux espaces</aside>
+          <p style="font-size: 0.8em;"><warning>⚠</warning> Attention aux espaces dans les formats : <inline-code>" %c"</inline-code> (voir 4.6)</p>
         </section>
 
         <section>
@@ -786,8 +784,7 @@
               return 0;
             }
           </code></pre>
-          <p style="font-size: 0.8em;">Anticipation : tableaux et chaînes de caractères sont vus au chapitre 8.</p>
-          <aside class="notes">Le programme suivant lit deux mots au clavier dans des tableaux de char. Pas de &amp; devant un tableau ; %79s limite la saisie à 79 caractères + '\0'. %s s'arrête au premier blanc : un prénom composé avec un espace n'est pas lu en entier.</aside>
+          <p style="font-size: 0.8em;">Anticipation : tableaux et chaînes de caractères sont vus au chapitre 8. Pas de <inline-code>&amp;</inline-code> devant un tableau.</p>
         </section>
 
       </section>
@@ -861,7 +858,7 @@
 
                 alut     comment vas-tu?
               </code></pre>
-              <p style="font-size: 0.6em;">Le <inline-code>S</inline-code> tapé en premier est lu par <inline-code>getch()</inline-code> : directement, sans écho à l'écran ni passage par le tampon.</p>
+              <p style="font-size: 0.6em;">Le <inline-code>S</inline-code> tapé en premier est lu par <inline-code>getch()</inline-code> (<inline-code>&lt;conio.h&gt;</inline-code>, Windows) : directement, sans écho à l'écran ni passage par le tampon.</p>
               <table class="cells" style="font-size: 0.7em;">
                 <tr>
                   <td class="b">a</td><td class="b">l</td><td class="b">u</td><td class="b">t</td><td class="b blank"></td>
@@ -882,7 +879,6 @@
               </code></pre>
             </div>
           </div>
-          <aside class="notes">getch() requiert &lt;conio.h&gt;. Que se passerait-il si au lieu de scanf("%c" … il y avait scanf(" %c" ?</aside>
         </section>
 
       </section>

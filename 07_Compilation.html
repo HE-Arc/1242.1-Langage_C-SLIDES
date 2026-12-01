@@ -172,14 +172,6 @@
 <text x="1340" y="338" text-anchor="middle" font-size="28" font-weight="bold" fill="#0000FF">Fichier</text>
 <text x="1340" y="372" text-anchor="middle" font-size="28" font-weight="bold" fill="#0000FF">exécutable</text>
 </svg>
-          <aside class="notes">Note: GCC signifie "Gnu Compiler Collection" et inclut plusieurs compilateurs pour les langages C, C++, Objective-C, Objective-C++, Java, ...
-
-Prétraitement (traitement par le préprocesseur): le fichier source est analysé par le préprocesseur qui effectue des transformations purement textuelles (remplacement de chaînes de caractères, inclusion d'autres fichiers source …).
-Compilation: la compilation proprement dite traduit le fichier généré par le préprocesseur en assembleur, c’est-à-dire en une suite d'instructions du microprocesseur qui utilisent des mnémoniques rendant la lecture possible.
-Assemblage: cette opération transforme le code assembleur en un fichier binaire, c’est-à-dire en instructions directement compréhensibles par le processeur. Généralement, la compilation et l'assemblage se font dans la foulée, sauf si l'on spécifie explicitement que l'on veut le code assembleur. Le fichier produit par l'assemblage est appelé fichier objet.
-Édition de liens: un programme est souvent séparé en plusieurs fichiers source, pour des raisons de clarté mais aussi parce qu'il fait généralement appel à des bibliothèques de fonctions standard déjà écrites. Une fois chaque code source assemblé, il faut donc lier entre eux les différents fichiers objets. L'édition de liens produit alors un fichier dit exécutable.
-
-https://en.wikipedia.org/wiki/Translation_unit_(programming)</aside>
         </section>
 
         <section>
@@ -193,10 +185,6 @@ https://en.wikipedia.org/wiki/Translation_unit_(programming)</aside>
           <p class="tight indent-1"><highlight>#include</highlight></p>
           <p class="tight">  Compilation conditionnelle</p>
           <p class="tight indent-1"><highlight>#if</highlight>, <highlight>#ifdef</highlight>, <highlight>#ifndef</highlight>, <highlight>#else</highlight>, <highlight>#elif</highlight>, <highlight>#endif</highlight></p>
-          <aside class="notes">Référence Microsoft:    https://learn.microsoft.com/cpp/preprocessor/preprocessor-directives
-
-Pragma directives specify machine(or operating)  specific compiler features.
-Syntax:  #pragma &lt;token-string&gt;    il existe toute une liste de token-string</aside>
         </section>
 
         <section>
@@ -248,14 +236,23 @@ SQUARE(3+2) ?
           </code></pre>
             </div>
           </div>
-          <aside class="notes">MAX(4,6): OK
-2 * MAX(4,6); /* Sera remplacé par :  2 * 4 &gt; 6 ? 4 : 6 = 8 &gt; 6 ? 4 : 6 = 4
-SQUARE(5) OK
-SQUARE (3+2) -&gt;  3+2*3+2 = 3+6+2 = 11
+        </section>
 
-#define ABS(x) ((x) &gt;= 0 ? (x) : -(x))
+        <section>
+          <h2>7.1.1 Le prétraitement : solution</h2>
+          <pre style="width: 1500px;"><code
+            class="nohighlight"
+            data-trim
+            data-noescape
+            style="font-size: 1.75em; font-weight: bold;">
 
-Même correcte, une macro évalue son argument plusieurs fois : MAX(i++, j) incrémente i deux fois. Préférer une fonction.</aside>
+               <error>incorrecte</error>                <highlight>correcte</highlight>
+MAX(4,6)       4&gt;6?4:6       → <span class="blue">6</span>        <span class="blue">6</span>
+2*MAX(4,6)     2*4&gt;6?4:6     → <span class="blue">4</span>        <span class="blue">12</span>
+SQUARE(5)      5*5           → <span class="blue">25</span>       <span class="blue">25</span>
+SQUARE(3+2)    3+2*3+2       → <span class="blue">11</span>       <span class="blue">25</span>
+          </code></pre>
+          <p><warning>⚠</warning> Même correcte, une macro peut évaluer son argument plusieurs fois : <inline-code>MAX(i++, j)</inline-code> peut incrémenter <inline-code>i</inline-code> deux fois → préférer une fonction</p>
         </section>
 
         <section>
@@ -303,7 +300,7 @@ Même correcte, une macro évalue son argument plusieurs fois : MAX(i++, j) incr
           <h2>7.1.1 Le prétraitement / pré-compilation</h2>
           <p><b>Symboles prédéfinis (ANSI/ISO) </b></p>
           <p class="tight indent-1"><highlight>__FILE__</highlight>&emsp;<highlight>__DATE__</highlight>&emsp;<highlight>__TIME__</highlight></p>
-          <p class="tight indent-1"><highlight>__LINE__</highlight>&emsp;<highlight>__STDC__</highlight></p>
+          <p class="tight indent-1"><highlight>__LINE__</highlight>&emsp;<highlight>__STDC__</highlight>&emsp;<highlight>__STDC_VERSION__</highlight> (<inline-code>202311L</inline-code> en C23)</p>
           <br>
           <div class="container">
             <div class="col-left" style="flex: 3; text-align: center;">
@@ -340,9 +337,7 @@ Même correcte, une macro évalue son argument plusieurs fois : MAX(i++, j) incr
           </code></pre>
             </div>
           </div>
-          <aside class="notes">En pratique, utiliser assert de &lt;assert.h&gt;.
-Une macro sur plusieurs instructions s'écrit habituellement do { … } while (0), pour se comporter comme une instruction.
-__STDC_VERSION__ donne la norme utilisée (202311L en C23) : voir l'exemple 07.99.</aside>
+          <p class="tight">En pratique : <highlight>assert</highlight> de <inline-code>&lt;assert.h&gt;</inline-code></p>
         </section>
 
         <section>
@@ -398,7 +393,6 @@ myLoop: <span class="blue">dec</span> CX
               <p class="centered" style="font-size: 0.8em;">Vue ascii</p>
             </div>
           </div>
-          <aside class="notes">https://stackoverflow.com/questions/1020498/how-to-view-the-assembly-behind-the-code-using-visual-c</aside>
         </section>
 
         <section>
@@ -408,8 +402,8 @@ myLoop: <span class="blue">dec</span> CX
           <p>Une fois chaque code source assemblé, il faut <highlight>lier entre eux les différents fichiers objets</highlight></p>
           <p>L'édition de liens produit alors soit</p>
           <p class="tight indent-1">Un fichier <highlight>exécutable</highlight></p>
-          <p class="tight indent-1">Une bibliothèque de fonctions</p>
-          <aside class="notes">Une bibliothèque statique (.a) est une archive de fichiers objets, créée par ar et non par l'éditeur de liens.</aside>
+          <p class="tight indent-1">Une bibliothèque de fonctions dynamique</p>
+          <p class="tight">Une bibliothèque statique (<inline-code>.a</inline-code>) est une archive de fichiers objets, créée par <inline-code>ar</inline-code></p>
         </section>
 
       </section>
@@ -504,7 +498,6 @@ myLoop: <span class="blue">dec</span> CX
             <tr><td class="ext">.so</td><td><span class="blue">Bibliothèques dynamiques Linux </span>(« Shared Object »)</td></tr>
           </table>
           <p>Note : <b>gcc</b>  est l’acronyme de « GNU Compiler Collection »</p>
-          <aside class="notes">http://en.wikipedia.org/wiki/GNU_Compiler_Collection </aside>
         </section>
 
         <section>
@@ -905,8 +898,6 @@ void myHelloWorld1(void)
               <p class="centered"><b>dynamique</b> : le fichier objet est lié avec la bibliothèque, mais les liens sont établis <b>lors du lancement de l'exécutable</b>. </p>
             </div>
           </div>
-          <aside class="notes">https://www.youtube.com/watch?v=eW5he5uFBNM
-Static and Dynamic Linking using GCC for Linux - YouTube</aside>
         </section>
 
         <section>
@@ -954,7 +945,6 @@ void fonction(void)
               <p class="centered" style="font-size: 0.85em;"><span class="arrow-text">⟵</span> Déclaration sans définition de la variable <b>n</b> qui indique qu’elle est définie ailleurs</p>
             </div>
           </div>
-          <aside class="notes">https://stackoverflow.com/questions/1433204/how-do-i-use-extern-to-share-variables-between-source-files</aside>
         </section>
 
         <section>
@@ -962,7 +952,7 @@ void fonction(void)
           <p>Une fonction déclarée avec le mot-clé <highlight>static</highlight> n’est utilisable que dans le fichier où elle est déclarée</p>
           <p>Par défaut, une fonction est <b>globale</b>. Cela signifie qu'elle est accessible de n'importe quelle fonction, et même depuis un autre module </p>
           <p>Si la fonction doit être <b>privée </b>au module, on ajoutera donc le mot-clé <highlight>static </highlight>devant la fonction (pour cacher son implémentation par exemple) </p>
-          <aside class="notes">Idem pour une variable globale static : invisible depuis les autres fichiers, même avec extern.</aside>
+          <p>Idem pour une variable globale <highlight>static</highlight> : invisible depuis les autres fichiers, même avec <inline-code>extern</inline-code></p>
         </section>
 
         <section>
@@ -996,9 +986,6 @@ void fonction(void)
 <text x="455" y="558" text-anchor="start" font-size="28" font-weight="normal" fill="#000">Échange de messages entre objets</text>
 <text x="455" y="592" text-anchor="start" font-size="28" font-weight="normal" fill="#000">Diagrammes de classes</text>
 </svg>
-          <aside class="notes">Modules, composés de fichiers:
-Header(.h): contient les prototypes des fonctions , des types, des constantes,…
-Code(.c): contient le code qui sera compilé en bibliothèques</aside>
         </section>
 
         <section>
@@ -1013,15 +1000,6 @@ Code(.c): contient le code qui sera compilé en bibliothèques</aside>
           <p class="tight">Développement et test de chaque module indépendamment</p>
           <p class="tight">Autorise la modification du cœur d’un module sans en toucher l’interface.</p>
           <p class="tight"><error>Difficile d’appliquer un module à d’autres données </error></p>
-          <aside class="notes">Décomposition d’un code en modules
-Organisation hiérarchique des modules
-Regroupement par thèmes dans des modules.
-Encapsulation: cacher le code, donner accès par des headers: Permet de définir les interfaces (header) ensuite tout le monde code dans son coin.
-
-Type abstrait: cacher, si possible, les types de données
-Développement et test de chaque module indépendamment: Faire un petit programme de test d’un module avant de le livrer
-Autorise la modification du cœur d’un module sans en toucher l’interface: Permet de mettre à jour une bibliothèque
-Difficile d’appliquer un module à d’autres données : Tri de tableau d’entier ou tri d’un  tableau de float</aside>
         </section>
 
       </section>
@@ -1119,9 +1097,6 @@ Difficile d’appliquer un module à d’autres données : Tri de tableau d’en
               <p class="tight" style="padding-left: 60px;">• Si non : rien</p>
             </div>
           </div>
-          <aside class="notes">http://gl.developpez.com/tutoriel/outil/makefile/
-
-En rouge, les "étiquettes"</aside>
         </section>
 
         <section>
@@ -1205,8 +1180,6 @@ int main(void)
 
 gcc -Wall -Wextra -Wpedantic -Werror -std=c23 <span class="red">-o main.exe </span>main.c ex_0017_Factorial.c
           </code></pre>
-          <aside class="notes">Fichiers tirés du dépôt ARGOS des étudiants (Exercises/ex_0017_Factorial), commentaires retirés.
-La commande est celle du README d'ARGOS : gcc compile chaque .c séparément (fichiers .o temporaires), puis fait l'édition de liens.</aside>
         </section>
 
         <section>
@@ -1214,11 +1187,7 @@ La commande est celle du README d'ARGOS : gcc compile chaque .c séparément (fi
           <img data-plantuml-src="https://he-arc.github.io/1242.1-Langage_C/diagrams/07_argos_compilation.puml" alt="Diagramme : compilation de ex_0017_Factorial à la main et par argos check" style="display: block; margin: 0 auto; max-width: 1800px; max-height: 670px;">
           <p class="tight"><inline-code>main.exe</inline-code> : <inline-code>main.c</inline-code> + module <inline-code>ex_0017_Factorial</inline-code></p>
           <p class="tight"><inline-code>ex_0017_TEST.exe</inline-code> : test + module <inline-code>ex_0017_Factorial</inline-code> + <b>bibliothèques statiques</b></p>
-          <p class="tight">Le test a son propre <inline-code>main</inline-code> : <inline-code>main.c</inline-code> n'est <highlight>pas utilisé</highlight> par <inline-code>argos check</inline-code></p>
-          <aside class="notes">Diagramme : source PlantUML du site (1242.1-Langage_C/static/diagrams/07_argos_compilation.puml), chargée depuis le site publié et rendue par plantuml.com.
-Le test est écrit en C++ (GoogleTest). Le diagramme montre la version visée : le test inclut le .h du module (dans un bloc extern "C") et le .c est compilé à part, en C. ARGOS inclut encore directement le .c (Epic ARGOS « Tests : compiler le code étudiant en C »).
-Deux main dans le même exécutable : erreur à l'édition de liens. D'où le main.c à part, comme bac à sable.
-CMake nomme les fichiers objets main.c.obj, ex_0017_Factorial.c.obj ; libm est aussi liée.</aside>
+          <p class="tight">Le test a son propre <inline-code>main</inline-code> : <inline-code>main.c</inline-code> n'est <highlight>pas utilisé</highlight> par <inline-code>argos check</inline-code> (sinon, deux <inline-code>main</inline-code>)</p>
         </section>
 
       </section>
