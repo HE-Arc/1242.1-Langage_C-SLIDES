@@ -175,7 +175,7 @@
           <p class="tight">La valeur <highlight>6</highlight> dans la variable <span class="mono blue">myInt</span> est <b>modifiable</b> par le programme</p>
           <p class="tight">Le contenu de <span class="mono blue">ptr_a</span>, <highlight>adresse de la variable</highlight> <span class="mono blue">myInt</span>, est <b>modifiable</b> par le programme</p>
           <p class="tight">Le contenu de <span class="mono blue">ptr_b</span>, <highlight>adresse du pointeur </highlight><span class="mono blue">ptr_a</span>, est <b>modifiable</b> par le programme</p>
-          <p class="tight">Les adresses de <span class="mono blue">myInt, ptr_a</span> et de <span class="mono blue">ptr_b</span> sont des <highlight>constantes</highlight> déterminées à la <b>compilation</b></p>
+          <p class="tight">Les adresses de <span class="mono blue">myInt, ptr_a</span> et de <span class="mono blue">ptr_b</span> sont <highlight>fixes</highlight> pendant toute la vie des variables : <b>non modifiables</b> par le programme</p>
         </section>
 
         <section>
@@ -212,6 +212,8 @@
 
             ptr1 = (double*) ptr2;
           </code></pre>
+          <p class="tight"><warning>⚠</warning> Le cast change le type du pointeur, pas l'objet pointé :</p>
+          <p class="tight">sûr seulement si <span class="mono blue">ptr2</span> pointe vraiment sur un <span class="mono">double</span> ; sinon, lire <span class="mono">*ptr1</span> : <error>comportement indéfini</error></p>
         </section>
 
         <section>
@@ -232,12 +234,13 @@
             data-noescape
             style="font-size: 1.6em; font-weight: bold; line-height: 1.5em;">
 
-            float* ptr = (float*)<span class="blue">0x100000</span>;
+            double* ptr = (double*)<span class="blue">0x100000</span>;
 
-            ptr+1 <span class="note">vaut</span>  0x100004
-            ptr+2 <span class="note">vaut</span>  0x100008
-            ptr-2 <span class="note">vaut</span>  0x0FFFF8 //(0x100000-2*4)
+            ptr+1 <span class="note">vaut</span>  0x100008
+            ptr+2 <span class="note">vaut</span>  0x100010
+            ptr-2 <span class="note">vaut</span>  0x0FFFF0 //(0x100000-2*8)
           </code></pre>
+          <p class="tight">Adresses fictives, pour illustrer le calcul : une vraie adresse vient de <span class="mono">&amp;</span> ou de <span class="mono">malloc</span></p>
         </section>
 
         <section>
@@ -257,7 +260,7 @@
 
         <section>
           <h2>11.1 d. Soustraction de 2 pointeurs</h2>
-          <p>Soit <span class="mono blue">ptr1</span> et <span class="mono blue">ptr2</span> deux pointeurs qui pointent sur le <highlight>même tableau</highlight></p>
+          <p>Soient <span class="mono blue">ptr1</span> et <span class="mono blue">ptr2</span> deux pointeurs qui pointent sur le <highlight>même tableau</highlight></p>
           <div class="frame-blue" style="margin: 0 0 0 200px;">
             <table class="plain" style="margin: 0;">
               <tr><td class="mono blue" style="width: 380px;">ptr2-ptr1</td><td>fournit le nombre <highlight>d’éléments</highlight></td></tr>
@@ -272,6 +275,7 @@
             <tr><td><highlight>négatif</highlight>,</td><td>si <span class="mono blue">ptr2</span> précède <span class="mono blue">ptr1</span></td></tr>
             <tr><td><highlight>indéfini</highlight>,</td><td>si <span class="mono blue">ptr1</span> et <span class="mono blue">ptr2</span> ne pointent pas dans le même tableau</td></tr>
           </table>
+          <p class="tight">Type du résultat : <span class="mono">ptrdiff_t</span> (entier signé, <span class="mono">&lt;stddef.h&gt;</span>), affiché avec <span class="mono">%td</span> (voir 9.4)</p>
         </section>
 
         <section>
@@ -283,13 +287,14 @@
             data-noescape
             style="font-size: 1.6em; font-weight: bold; line-height: 1.5em;">
 
-            float *ptr1=(float*)0x100000;
-            float *ptr2=(float*)0x100004;
+            double *ptr1=(double*)0x100000;
+            double *ptr2=(double*)0x100008;
 
             ptr2-ptr1 <span class="note">vaut</span> 1
             ptr1-ptr2 <span class="note">vaut</span> -1
             ptr2-ptr2 <span class="note">vaut</span> 0
           </code></pre>
+          <p class="tight">Adresses fictives, pour illustrer le calcul : une vraie adresse vient de <span class="mono">&amp;</span> ou de <span class="mono">malloc</span></p>
         </section>
 
       </section>
@@ -334,7 +339,7 @@
                 int main(void)
                 {
                   …
-                  return <span class="red">-1</span>;
+                  return <span class="red">1</span>;
                 }
               </code></pre>
             </div>
@@ -348,12 +353,15 @@
 
                 ..
                 <span class="blue">prog.exe</span>
-                if <span class="red">errorlevel -1</span> goto err
+                if <span class="red">errorlevel 1</span> goto err
                 goto ok
-                err: echo.....
+                :err
+                echo .....
               </code></pre>
             </div>
           </div>
+          <br>
+          <p class="centered"><span class="mono">if errorlevel N</span> : vrai si la valeur retournée est <b>≥ N</b></p>
         </section>
 
         <section>
@@ -384,19 +392,23 @@
             <tr><td class="mono" style="width: 820px;">argv[0] = "myProgFind"</td><td>nom du programme</td></tr>
             <tr><td class="mono">argv[1] = "Salut"</td><td>premier argument</td></tr>
             <tr><td class="mono">argv[2] = "poem.txt"</td><td>deuxième argument</td></tr>
-            <tr><td class="mono">argv[3] = <span class="red">NULL</span></td><td>chaine vide</td></tr>
+            <tr><td class="mono">argv[3] = <span class="red">NULL</span></td><td>pointeur nul : fin de la liste</td></tr>
           </table>
         </section>
 
         <section>
           <h2 class="long-title">11.2 Interaction d’un programme avec l’OS</h2>
           <p class="tight"><b>Variables d’environnement</b></p>
-          <p class="tight">La fonction <span class="mono blue">main()</span> possède un <highlight>3<sup>ème</sup></highlight> argument <span class="mono blue">char *env[]</span>, qui est également un tableau de pointeurs sur des chaînes de caractères.</p>
+          <p class="tight">La fonction <span class="mono blue">main()</span> peut recevoir un <highlight>3<sup>ème</sup></highlight> paramètre <span class="mono blue">char *env[]</span> : c'est une <highlight>extension</highlight> (gcc, MSVC), pas la norme C.</p>
+          <p class="tight">Comme <span class="mono blue">argv</span>, c'est un tableau de pointeurs sur des chaînes de caractères.</p>
           <br>
-          <p class="mono">int main(int argc,char *argv[], <span class="blue">char *env[]</span>)</p>
+          <p class="mono">int main(int argc, char *argv[], <span class="blue">char *env[]</span>)</p>
           <br>
-          <p class="tight">Chaque élément de <span class="mono blue">env</span> contient un <span class="mono blue">char*</span> de la forme : <span class="mono blue">envvar = valeur</span></p>
-          <p class="tight">Par exemple <span class="mono blue">PATH = C:\Windows\System32</span></p>
+          <p class="tight">Chaque élément de <span class="mono blue">env</span> contient un <span class="mono blue">char *</span> de la forme : <span class="mono blue">envvar=valeur</span></p>
+          <p class="tight">Par exemple <span class="mono blue">PATH=C:\Windows\System32</span></p>
+          <br>
+          <p class="tight"><b>Manière portable</b> : <span class="mono blue">getenv()</span> de <span class="mono">&lt;stdlib.h&gt;</span></p>
+          <p class="mono">char *path = getenv("PATH"); <span style="color: #808080;">// "C:\Windows\System32;..." ou NULL</span></p>
         </section>
 
       </section>
@@ -415,62 +427,109 @@
               data-noescape
               style="font-size: 1.6em;">
 
-              float tab[4]={1,2,3,4};
-              unefonction(tab);
+              double tab[4]={1,2,3,4};
+              print_array(tab);
             </code></pre>
           </div>
-          <p class="tight">L'argument de <span class="mono">unefonction()</span> est <highlight>un pointeur sur un <span class="mono">float</span></highlight></p>
-          <p class="tight mono">void unefonction(float* t) ou void unefonction(float t[])</p>
+          <p class="tight">L'argument de <span class="mono">print_array()</span> est <highlight>un pointeur sur un <span class="mono">double</span></highlight></p>
+          <p class="tight mono">void print_array(double* t) ou void print_array(double t[])</p>
           <br>
           <p class="tight"><error>On ne peut pas récupérer la taille d’un tableau dans une fonction</error></p>
           <p class="tight">→ on passe donc cette information en argument</p>
-          <p class="tight indent-1 mono">void unefonction(float *t, short size)</p>
+          <p class="tight indent-1 mono">void print_array(double *t, int size)</p>
         </section>
 
         <section>
           <h2 class="long-title">11.3 Tableau 2D comme argument de fonction</h2>
-          <pre style="width: 1700px;"><code
-            class="c"
-            data-trim
-            data-noescape
-            style="font-size: 1.5em;">
+          <div style="display: flex; align-items: flex-start; justify-content: center; gap: 40px;">
+            <pre style="width: 860px; margin: 0;"><code
+              class="c"
+              data-trim
+              data-noescape
+              style="font-size: 1.2em;">
 
-            void print_vla_2d(int nb_rows, <b>int nb_cols</b>, int array[nb_rows]<b>[nb_cols]</b>)
-            {
-                for (int i = 0; i &lt; nb_rows; ++i)
-                {
-                    for (int j = 0; j &lt; nb_cols; ++j)
-                    {
-                        printf("%d\t", array[i][j]);
-                    }
-                    printf("\n");
-                }
-                printf("\n");
-            }
-          </code></pre>
+              #define NB_ROWS 2
+              #define NB_COLS 3
+
+              void print_static_2d_array(int array[][<b>NB_COLS</b>],
+                                         int nb_rows)
+              {
+                  for (int i = 0; i &lt; nb_rows; ++i)
+                  {
+                      for (int j = 0; j &lt; NB_COLS; ++j)
+                      {
+                          printf("%d\t", array[i][j]);
+                      }
+                      printf("\n");
+                  }
+                  printf("\n");
+              }
+            </code></pre>
+            <pre style="width: 900px; margin: 0;"><code
+              class="c"
+              data-trim
+              data-noescape
+              style="font-size: 1.2em;">
+
+              int main(void)
+              {
+                  int arr[NB_ROWS][NB_COLS] = {{1, 2, 3},
+                                               {4, 5, 6}};
+                  print_static_2d_array(arr, NB_ROWS);
+
+                  return 0;
+              }
+            </code></pre>
+          </div>
+          <p class="tight">La 2<sup>e</sup> dimension doit être <b>connue à la compilation</b> : la fonction ne sert que pour des tableaux de <span class="mono">NB_COLS</span> colonnes</p>
+          <p class="tight">Le nombre de lignes est passé en argument, après le tableau</p>
         </section>
 
         <section>
-          <h2 class="long-title">11.3 Tableau 2D comme argument de fonction</h2>
-          <pre style="width: 1000px;"><code
-            class="c"
-            data-trim
-            data-noescape
-            style="font-size: 1.5em;">
+          <h2 class="long-title">🌶️ 11.3 Tableau 2D comme argument : VLA</h2>
+          <div style="display: flex; align-items: flex-start; justify-content: center; gap: 40px;">
+            <pre style="width: 860px; margin: 0;"><code
+              class="c"
+              data-trim
+              data-noescape
+              style="font-size: 1.2em;">
 
-            …
+              void print_vla_2d_array(<b>int nb_rows, int nb_cols</b>,
+                                      int array[<b>nb_rows</b>][<b>nb_cols</b>])
+              {
+                  for (int i = 0; i &lt; nb_rows; ++i)
+                  {
+                      for (int j = 0; j &lt; nb_cols; ++j)
+                      {
+                          printf("%d\t", array[i][j]);
+                      }
+                      printf("\n");
+                  }
+                  printf("\n");
+              }
+            </code></pre>
+            <pre style="width: 900px; margin: 0;"><code
+              class="c"
+              data-trim
+              data-noescape
+              style="font-size: 1.2em;">
 
-            int main(void)
-            {
-              const int nb_rows = 2;
-              const int nb_cols = 3;
-              int arr[nb_rows][nb_cols];
-              … // Init values in arr
-              print_vla_2d(nb_rows, nb_cols, arr);
+              int main(void)
+              {
+                  const int nb_rows = 2;
+                  const int nb_cols = 3;
+                  int arr[nb_rows][nb_cols];
+                  … // Init values in arr
+                  print_vla_2d_array(nb_rows, nb_cols, arr);
 
-              return 0;
-            }
-          </code></pre>
+                  return 0;
+              }
+            </code></pre>
+          </div>
+          <p class="tight"><span class="mono green">≥C99</span> Tableau de taille variable (VLA) : les dimensions sont connues à l'exécution, la fonction sert pour toutes les tailles</p>
+          <p class="tight"><warning>⚠</warning> Les dimensions sont passées <b>avant</b> le tableau, qui les utilise</p>
+          <p class="tight"><warning>⚠</warning> Un VLA ne peut pas recevoir de valeurs initiales à sa déclaration ; MSVC ne gère pas les VLA</p>
+          <p style="font-size: 0.8em;">Détails : <a href="https://he-arc.github.io/1242.1-Langage_C/docs/cours/chapitre11cours/#1198--comment-passer-un-tableau-2d-%C3%A0-une-fonction-">support de cours, exemple 11.98</a></p>
         </section>
 
         <section>
@@ -484,10 +543,10 @@
             style="font-size: 1.6em;">
 
             char str[10]="Bonjour";
-            unefonction(str);
+            print_string(str);
           </code></pre>
-          <p class="tight">L'argument de <span class="mono">unefonction() </span>est un <highlight>pointeur sur une variable de type char</highlight>.</p>
-          <p class="tight mono">void unefonction(char* str)<span style="font-family: 'Roboto', Helvetica, sans-serif;"> ou </span>void unefonction(char str[])</p>
+          <p class="tight">L'argument de <span class="mono">print_string() </span>est un <highlight>pointeur sur une variable de type char</highlight>.</p>
+          <p class="tight mono">void print_string(char* str)<span style="font-family: 'Roboto', Helvetica, sans-serif;"> ou </span>void print_string(char str[])</p>
           <br>
           <p class="tight">Comme la longueur de la chaîne est connue par le caractère <span class="mono blue">'\0'</span>, il n’est pas nécessaire de passer cette information en argument.</p>
         </section>
@@ -503,15 +562,15 @@
               data-noescape
               style="font-size: 1.6em;">
 
-              a = maxListe(3, 5, 10, -654);
-              c = maxListe(2, 3, 0);
+              a = find_max(3, 5, 10, -654);
+              c = find_max(2, 3, 0);
             </code></pre>
           </div>
           <br>
           <p><b>Prototype :</b> les paramètres anonymes sont déclarés à la fin de l’entête par la syntaxe : <span class="mono blue">... </span></p>
           <br>
-          <p class="mono" style="padding-left: 400px; margin-bottom: 0;">int maxListe(<span style="border-bottom: 3px solid #000;">short nb, int x1,</span> <span class="blue" style="border-bottom: 3px solid #000;">...</span>)</p>
-          <div class="label-under" style="padding-left: 640px; gap: 120px;">
+          <p class="mono" style="padding-left: 400px; margin-bottom: 0;">int find_max(<span style="border-bottom: 3px solid #000;">int n, int x1,</span> <span class="blue" style="border-bottom: 3px solid #000;">...</span>)</p>
+          <div class="label-under" style="padding-left: 660px; gap: 45px;">
             <span>Paramètres nommés</span>
             <span>Paramètres anonymes</span>
           </div>
@@ -523,16 +582,18 @@
           <h2>11.3 Arguments en nombre variable</h2>
           <p class="tight">Définition des macros dans <span class="mono blue">&lt;stdarg.h&gt;</span></p>
           <p class="tight mono blue">va_list &lt;variable&gt;</p>
-          <p class="tight indent-1">Pointeur permettant l’accès aux arguments</p>
+          <p class="tight indent-1">Type permettant l’accès aux arguments</p>
           <p class="tight mono blue">va_start(&lt;variable&gt;, &lt;dernier_arg&gt;)</p>
           <p class="tight indent-1">Initialisation de <span class="mono">&lt;variable&gt;</span><b>.</b> <span class="mono">&lt;dernier_arg&gt;</span> dernier des arguments explicitement nommés dans l'en-tête de la fonction.</p>
           <p class="tight mono blue">va_arg(&lt;variable&gt;, &lt;type&gt;)</p>
           <p class="tight indent-1">Parcours des arguments anonymes : le premier appel de cette macro donne le premier argument anonyme ; chaque appel suivant donne l'argument suivant. <span class="mono">&lt;type&gt;</span> décrit le type de l'argument.</p>
+          <p class="tight mono blue">va_end(&lt;variable&gt;)</p>
+          <p class="tight indent-1">Fin du parcours, <b>obligatoire</b> avant de quitter la fonction</p>
         </section>
 
         <section>
           <h2 class="long-title">11.3 Arguments en nombre variable - Exemple</h2>
-          <p class="tight">Calcul du max d’un ensemble de nombres&nbsp; <span class="mono">m = maxListe(5, -1, 3 , 7, 7, 9);</span></p>
+          <p class="tight">Calcul du max d’un ensemble de nombres&nbsp; <span class="mono">m = find_max(5, -1, 3, 7, 7, 9);</span></p>
           <pre style="width: 1300px;"><code
             class="nohighlight"
             data-trim
@@ -541,18 +602,20 @@
 
             <span class="blue">#include &lt;</span><span class="red">stdarg.h</span><span class="blue">&gt;</span>
 
-            int maxListe(short n, int x1, ...) {
-               <span class="red">va_list</span> <span class="blue">liste</span>;
+            int find_max(int n, int x1, ...) {
+               <span class="red">va_list</span> <span class="blue">list</span>;
                int x, i, max = x1;
-               <span class="red">va_start(</span><span class="blue">liste, x1</span><span class="red">)</span><span class="blue">;</span>     /*Initialisation*/
+               <span class="red">va_start(</span><span class="blue">list, x1</span><span class="red">)</span><span class="blue">;</span>        /* Init */
                for (i = 2; i &lt;= n; i++){
-                  x = <span class="red">va_arg(</span><span class="blue">liste, int</span><span class="red">)</span>; /*Parcours */
+                  x = <span class="red">va_arg(</span><span class="blue">list, int</span><span class="red">)</span>;  /* Next argument */
                   if (x &gt; max)
                      max = x;
                }
+               <span class="red">va_end(</span><span class="blue">list</span><span class="red">)</span><span class="blue">;</span>              /* End */
                return max;
             }
           </code></pre>
+          <p class="tight"><span class="mono">n</span> : nombre total de valeurs, <span class="mono">x1</span> compris (ici 5 : -1, 3, 7, 7, 9)</p>
         </section>
 
       </section>
@@ -562,16 +625,16 @@
 
         <section>
           <h2>11.4 Types de retour</h2>
-          <p>Une fonction peut retourner des pointeurs, par exemple un pointeur sur des entiers</p>
+          <p>Une fonction peut retourner un pointeur, par exemple sur une chaîne de caractères</p>
           <pre style="width: 640px;"><code
             class="nohighlight"
             data-trim
             data-noescape
             style="font-size: 1.6em; font-weight: bold;">
 
-            <span class="red">int*</span> mafonction(void);
+            <span class="red">char *</span>mafonction(void);
           </code></pre>
-          <p><b>Exemple :</b>&nbsp; écrire une fonction <span class="mono">init()</span> qui déclare et initialise une chaîne de caractères à « Bonjour ».</p>
+          <p><b>Exemple :</b>&nbsp; écrire une fonction qui déclare une chaîne de caractères initialisée à « Bonjour » et la retourne.</p>
           <div style="display: flex; align-items: flex-end; gap: 30px; padding-left: 400px;">
             <pre style="width: 500px; margin: 0;"><code
               class="nohighlight"
@@ -579,12 +642,13 @@
               data-noescape
               style="font-size: 1.6em; font-weight: bold;">
 
-              char* s = NULL;
-              s = init();
+              char *s = NULL;
+              s = initOK();
               printf("%s",s);
             </code></pre>
             <p class="flush tight">⟶&nbsp; Bonjour</p>
           </div>
+          <p>Deux versions : <span class="mono">initFALSE()</span> (fausse), puis <span class="mono">initOK()</span></p>
         </section>
 
         <section>
@@ -599,7 +663,7 @@
               data-noescape
               style="font-size: 1.6em; font-weight: bold;">
 
-              char* initFALSE()
+              char *initFALSE(void)
               {
                   char str[] = "Bonjour";
                   return str;
@@ -615,11 +679,11 @@
             </code></pre>
             <div style="width: 560px; display: flex; flex-direction: column; gap: 40px; margin-top: 60px;">
               <div class="frame-red">
-                <p>⚠ Retourne un pointeur sur la variable locale (<span class="mono">str</span>) à la fonction <span class="mono">init()</span>, qui va disparaitre à la fin de la fonction</p>
+                <p>⚠ Retourne un pointeur sur la variable locale (<span class="mono">str</span>) à la fonction <span class="mono">initFALSE()</span>, qui va disparaître à la fin de la fonction</p>
               </div>
               <div class="frame-black">
                 <p><b>Compilation</b></p>
-                <p class="mono red">Warning: function returns address of a local variable</p>
+                <p class="mono red">warning: function returns address of local variable</p>
               </div>
             </div>
           </div>
@@ -634,16 +698,18 @@
               data-noescape
               style="font-size: 1.45em; font-weight: bold;">
 
-              Char *initOK()
+              char *initOK(void)
               {
+                  char str[] = "Bonjour"; // 7 chars + '\0'
                   char *ptr = <span class="blue">malloc(</span>(strlen(str)+1)*sizeof(char)<span class="blue">)</span>;
-                  str[] = "Bonjour"; // 7 chars + ‘\0’
+              <span class="blue">    if (ptr == NULL) return NULL;</span>
                   strcpy(ptr,str);
                   return ptr;
               }
               int main(void)
               {
                   char *s = initOK();
+              <span class="blue">    if (s == NULL) return EXIT_FAILURE;</span>
                   puts(s);
               <span class="blue">    free(s);</span>
               <span class="blue">    s = NULL;</span>
@@ -652,7 +718,7 @@
             </code></pre>
             <div style="width: 500px; display: flex; flex-direction: column; gap: 60px; margin-top: 160px;">
               <div class="frame-black">
-                <p class="blue">Retourne un pointeur sur le heap: OK</p>
+                <p class="blue">Retourne un pointeur sur le tas (heap) : OK</p>
               </div>
               <div class="frame-black">
                 <p><span class="mono blue">malloc()</span> <span class="blue">⇒</span> <span class="mono blue">free()</span> <span class="blue">⇒ mettre le pointeur à NULL</span></p>
@@ -677,10 +743,7 @@
                 data-noescape
                 style="font-size: 1.3em; border: 2px solid #000; background-color: #FFFFFF;">
 
-                <span class="blue">00401318</span> <span class="blue">00401322</span>
-                Process returned 0 (0x0)
-                execution time : 0.016 s
-                Press any key to continue.
+                <span class="blue">00007FF72D571450</span> <span class="blue">00007FF72D57145B</span>
               </code></pre>
             </div>
             <pre style="width: 760px; margin: 0;"><code
@@ -707,8 +770,8 @@
 
         <section>
           <h2>11.5 Pointeur sur des fonctions</h2>
-          <p class="tight">Comment mémoriser cette adresse dans une variable (pointeur) ? Déclarer une <highlight>variable</highlight> (<span style="font-family: 'Courier New', Courier, monospace;">ptrFonction</span>) qui contient l’<b>adresse d’une fonction</b>.</p>
-          <p class="centered"><span class="syntax">&lt;type&gt; (* <span class="blue">ptrFonction</span>)( &lt;args&gt; );</span></p>
+          <p class="tight">Comment mémoriser cette adresse dans une variable (pointeur) ? Déclarer une <highlight>variable</highlight> (<span style="font-family: 'Courier New', Courier, monospace;">ptrFunction</span>) qui contient l’<b>adresse d’une fonction</b>.</p>
+          <p class="centered"><span class="syntax">&lt;type&gt; (* <span class="blue">ptrFunction</span>)( &lt;args&gt; );</span></p>
           <p class="tight"><b>Rappel : </b>pointeur sur un double <span class="mono blue">double *ptrDouble;</span></p>
           <p class="tight">Exemple d’un pointeur sur une fonction</p>
           <p class="tight indent-1 mono blue">double (*ptrFunction)(int, double);</p>
@@ -738,6 +801,45 @@
         </section>
 
         <section>
+          <h2>🌶️ 11.5 Afficher l’adresse d’une fonction</h2>
+          <div style="display: flex; align-items: flex-start; justify-content: center; gap: 60px;">
+            <div style="width: 700px;">
+              <p class="tight"><span class="mono">printf("%p", f1)</span> : warning <span class="mono">-Wformat</span>, <span class="mono">%p</span> attend un <span class="mono">void *</span></p>
+              <p class="tight"><span class="mono">(void *)f1</span> : warning <span class="mono">-Wpedantic</span>, la norme ne convertit pas une adresse de fonction en <span class="mono">void *</span></p>
+              <p class="tight">Portable : lire les <highlight>octets de la variable</highlight> <span class="mono blue">fp</span> (donc <span class="mono blue">&amp;fp</span>), pas ceux de la fonction</p>
+              <pre style="width: 560px; margin: 20px 0 0 0;"><code
+                class="nohighlight"
+                data-trim
+                data-noescape
+                style="font-size: 1.3em; border: 2px solid #000; background-color: #FFFFFF;">
+
+                <span class="blue">50 14 38 a9 f7 7f 00 00</span>
+              </code></pre>
+              <p class="tight">Octets dans l’ordre inverse sur x86 et ARM : adresse <span class="mono">0x7ff7a9381450</span></p>
+            </div>
+            <pre style="width: 860px; margin: 0;"><code
+              class="nohighlight"
+              data-trim
+              data-noescape
+              style="font-size: 1.4em; font-weight: bold;">
+
+              int f1(void){
+                return 0;
+              }
+
+              int main(void){
+                int (*fp)(void) = f1;
+                <span class="blue">unsigned char *bytes = (unsigned char *)&amp;fp;</span>
+                for (size_t i = 0; i &lt; sizeof fp; i++)
+                  printf("%02x ", <span class="blue">bytes[i]</span>);
+                printf("\n");
+                return 0;
+              }
+            </code></pre>
+          </div>
+        </section>
+
+        <section>
           <h2>11.5 Pointeur sur des fonctions</h2>
           <p class="tight">Comment appeler une fonction à partir d’un pointeur de fonction ? Par <highlight>déréférencement du pointeur de fonction</highlight></p>
           <div style="display: flex; align-items: flex-end; justify-content: center; gap: 20px;">
@@ -749,13 +851,13 @@
               style="font-size: 1.6em; font-weight: bold;">
 
               double myFunction(int n, double x) {
-                return (double)n+x;
+                return n+x;
               }
 
               int main(void) {
-                double (*ptrFonction)(int, double);
-                ptrFonction = myFunction;
-                double x <span class="blue">=(<span style="color: #C00000;">*</span>ptrFonction)(4, 5.7);</span>
+                double (*ptrFunction)(int, double);
+                ptrFunction = myFunction;
+                double x <span class="blue">=(<span style="color: #C00000;">*</span>ptrFunction)(4, 5.7);</span>
                 return 0;
               }
             </code></pre>
@@ -778,7 +880,7 @@
             double sub(double x, double y){ return x-y;}
             ...
             double (*tabFct[4])(double,double) =
-                                    {add,sub,mult,div};
+                                    {add,sub,mult,divide};
             tabFct[0]=sub; // => no more 'add' function!
             x=(*tabFct[0])(2,3);
           </code></pre>
@@ -793,19 +895,19 @@
           <p class="tight indent-3"><inline-code><span class="blue">void(*ptrFct)(void);</span></inline-code></p>
           <p class="tight indent-1">reçoit un pointeur sur <span class="mono blue">int</span> et renvoie un pointeur sur un <span class="mono blue">int</span></p>
           <p class="tight indent-3"><inline-code><span class="blue">int*(*ptrFct)(int*);</span></inline-code></p>
-          <p class="tight indent-1"><b>Déclaration </b>d’un tableau de fonctions qui reçoivent un <highlight>pointeur sur </highlight><span class="mono blue">int</span> et renvoient un <highlight>pointeur sur </highlight><span class="mono blue">int</span>.</p>
+          <p class="tight indent-1"><b>Déclaration </b>d’un tableau de pointeurs de fonctions qui reçoivent un <highlight>pointeur sur </highlight><span class="mono blue">int</span> et renvoient un <highlight>pointeur sur </highlight><span class="mono blue">int</span>.</p>
           <p class="tight indent-3"><inline-code>int*(*<span class="blue">ptrFct[taille]</span>)( int* );</inline-code></p>
         </section>
 
         <section>
           <h2>11.5 Résumé</h2>
           <p class="tight"><b>Initialisation</b></p>
-          <p class="tight">D'un pointeur sur des fonctions <span class="mono blue">ptrFct</span> recevant deux <span class="mono blue">int</span> et renvoyant un <span class="mono blue">int</span></p>
-          <p class="tight indent-2"><inline-code><span class="blue">int(*ptrFct)(int, int) = mafct;</span></inline-code></p>
-          <p class="tight">D'un tableau de fonctions recevant un pointeur sur <span class="mono blue">int</span> et renvoyant un pointeur sur un <span class="mono blue">int</span>.</p>
+          <p class="tight">D'un pointeur de fonction <span class="mono blue">ptrFct</span> recevant deux <span class="mono blue">int</span> et renvoyant un <span class="mono blue">int</span></p>
+          <p class="tight indent-2"><inline-code><span class="blue">int(*ptrFct)(int, int) = myFct;</span></inline-code></p>
+          <p class="tight">D'un tableau de pointeurs de fonctions recevant un pointeur sur <span class="mono blue">int</span> et renvoyant un pointeur sur un <span class="mono blue">int</span>.</p>
           <p class="tight indent-1"><inline-code>int*(*<span class="blue">tabPtrFct[taille]</span>)( int* )<span class="blue"> = {f1, f2, f3,…}</span>;</inline-code></p>
-          <p class="tight"><b>Affectation</b> d’un pointeur sur des fonctions <span class="mono blue">ptrFct</span> :</p>
-          <p class="tight indent-1"><inline-code><span class="blue">ptrFct = mafct;</span></inline-code>&nbsp;&nbsp;&nbsp;&nbsp; <inline-code><span class="blue">tabPtrFct[0] = maFct;</span></inline-code></p>
+          <p class="tight"><b>Affectation</b> d’un pointeur de fonction <span class="mono blue">ptrFct</span> :</p>
+          <p class="tight indent-1"><inline-code><span class="blue">ptrFct = myFct;</span></inline-code>&nbsp;&nbsp;&nbsp;&nbsp; <inline-code><span class="blue">tabPtrFct[0] = myFct;</span></inline-code></p>
         </section>
 
       </section>
@@ -836,6 +938,7 @@
               data-noescape
               style="font-size: 1.6em; font-weight: bold;">
 
+              <span class="gray">#include &lt;stdio.h&gt;</span>
               <span class="gray">#include &lt;math.h&gt;</span>
               double <span class="red">zeroValue(</span><span class="blue">double (*ptrFct)(double)</span><span class="red">)</span>
               {
@@ -846,7 +949,7 @@
                  double x,y;
                  x = <span class="red">zeroValue(</span><span class="blue">sin</span><span class="red">)</span><span class="blue">;</span>
                  y = <span class="red">zeroValue(</span><span class="blue">cos</span><span class="red">)</span><span class="blue">;</span>
-                 <span class="purple">printf("%f,%f",x,y);</span>
+                 <span class="purple">printf("%lf,%lf\n",x,y);</span>
 
                  return 0;
               }
