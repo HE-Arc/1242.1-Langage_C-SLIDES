@@ -246,9 +246,12 @@
               #define NMAX 32
               double price[NMAX];
             </code></pre>
-            <p class="flush">La taille du tableau est définie <b>lors de la compilation</b></p>
+            <div>
+              <p class="flush">La taille du tableau est définie <b>lors de la compilation</b></p>
+              <p class="flush"><highlight>C'est la manière du cours</highlight></p>
+            </div>
 
-            <p class="flush mono green" style="font-size: 1.3em;">≥C99</p>
+            <p class="flush mono green" style="font-size: 1.3em;">🌶️ ≥C99</p>
             <div>
               <pre style="width: 100%; margin: 0 0 10px 0;"><code
                 class="c"
@@ -272,7 +275,10 @@
             </div>
             <div style="display: flex; align-items: center; gap: 30px; height: 100%;">
               <div class="brace-right"></div>
-              <p class="flush">La taille du tableau est définie <b>à l’exécution</b></p>
+              <div>
+                <p class="flush">La taille du tableau est définie <b>à l’exécution</b> : tableau de taille variable (VLA)</p>
+                <p class="flush"><warning>⚠</warning> Pas de valeurs initiales, pas avec MSVC</p>
+              </div>
             </div>
           </div>
         </section>
@@ -385,11 +391,11 @@
                 data-noescape
                 style="font-size: 1.5em;">
 
-                const int size = 5;
+                #define SIZE 5
 
-                int squares[size];
+                int squares[SIZE];
 
-                for (int i = 0; <span class="blue">i &lt; size</span>; i++)
+                for (int i = 0; <span class="blue">i &lt; SIZE</span>; i++)
                 {
                     <span class="blue">squares[i]</span> = i * i;
                 }
@@ -402,12 +408,11 @@
             </div>
           </div>
           <p class="tight"><warning>⚠</warning> Condition <inline-code>i &lt; SIZE</inline-code>, jamais <inline-code>i &lt;= SIZE</inline-code> : le dernier indice est <inline-code>SIZE - 1</inline-code></p>
-          <p class="tight"><warning>⚠</warning> Taille <inline-code>const int</inline-code> : pas d'initialisation avec des accolades</p>
         </section>
 
         <section>
           <h2>8.1 Utilisation d'un tableau</h2>
-          <p class="tight"><span class="mono green">≥C99</span> La taille du tableau peut être une expression quelconque. Si elle n'est pas constante, le tableau ne peut pas être initialisé à sa déclaration.</p>
+          <p class="tight">🌶️ <span class="mono green">≥C99</span> La taille du tableau peut être une expression quelconque (VLA). Si elle n'est pas constante, le tableau ne peut pas recevoir de valeurs initiales à sa déclaration.</p>
           <pre style="width: 1150px;"><code
             class="c"
             data-trim
