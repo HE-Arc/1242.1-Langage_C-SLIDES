@@ -140,10 +140,10 @@
           <h2>11.1 Pointeur de pointeur</h2>
           <div style="display: flex; align-items: flex-start; justify-content: center; gap: 60px;">
             <pre style="width: 760px; margin: 0; flex: none;"><code
-              class="nohighlight"
+              class="c"
               data-trim
               data-noescape
-              style="font-size: 1.6em; font-weight: bold; line-height: 1.6em;">
+              style="font-size: 1.6em; line-height: 1.6em;">
 
               int myInt = 6;
               int *<span class="blue">ptr_a</span> = &amp;myInt;
@@ -229,12 +229,12 @@
           <h2 class="long-title">11.1 b. Addition et soustraction via 1 entier</h2>
           <p><b>Exemple :</b> addition/soustraction d’un entier à un pointeur</p>
           <pre style="width: 1300px;"><code
-            class="nohighlight"
+            class="c"
             data-trim
             data-noescape
-            style="font-size: 1.6em; font-weight: bold; line-height: 1.5em;">
+            style="font-size: 1.6em; line-height: 1.5em;">
 
-            double* ptr = (double*)<span class="blue">0x100000</span>;
+            double* ptr = (double*)<b>0x100000</b>;
 
             ptr+1 <span class="note">vaut</span>  0x100008
             ptr+2 <span class="note">vaut</span>  0x100010
@@ -282,10 +282,10 @@
           <h2>11.1 d. Soustraction de 2 pointeurs</h2>
           <p><b>Exemple</b></p>
           <pre style="width: 1000px;"><code
-            class="nohighlight"
+            class="c"
             data-trim
             data-noescape
-            style="font-size: 1.6em; font-weight: bold; line-height: 1.5em;">
+            style="font-size: 1.6em; line-height: 1.5em;">
 
             double *ptr1=(double*)0x100000;
             double *ptr2=(double*)0x100008;
@@ -310,13 +310,13 @@
           <p class="indent-1 tight">Valeurs <highlight>reçues</highlight> de l’OS avec</p>
           <p class="indent-2 tight">une <b>liste d’arguments </b></p>
           <pre style="width: 1000px; margin: 10px 0 0 500px;"><code
-            class="nohighlight"
+            class="c"
             data-trim
             data-noescape
-            style="font-size: 1.6em; font-weight: bold;">
+            style="font-size: 1.6em;">
 
-            int main(<span class="blue">int argc,  char *argv[]</span>);
-            int main(<span class="blue">int argc,  char **argv </span>);
+            int main(<b>int argc,  char *argv[]</b>);
+            int main(<b>int argc,  char **argv </b>);
           </code></pre>
           <p class="tight" style="padding-left: 860px;"><i>argument count</i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <i>argument vector</i></p>
           <br>
@@ -331,10 +331,10 @@
             <div>
               <p class="flush tight"><b>Programme C </b>: <highlight>prog.c</highlight></p>
               <pre style="width: 640px; margin: 0;"><code
-                class="nohighlight"
+                class="c"
                 data-trim
                 data-noescape
-                style="font-size: 1.6em; font-weight: bold; line-height: 1.4em;">
+                style="font-size: 1.6em; line-height: 1.4em;">
 
                 int main(void)
                 {
@@ -346,13 +346,13 @@
             <div>
               <p class="flush tight"><b>Fichier batch </b>: <error>test.bat</error></p>
               <pre style="width: 760px; margin: 0;"><code
-                class="nohighlight"
+                class="dos"
                 data-trim
                 data-noescape
-                style="font-size: 1.6em; font-weight: bold; line-height: 1.4em; background-color: #FBE5D6;">
+                style="font-size: 1.6em; line-height: 1.4em; background-color: #FBE5D6;">
 
                 ..
-                <span class="blue">prog.exe</span>
+                <b>prog.exe</b>
                 if <span class="red">errorlevel 1</span> goto err
                 goto ok
                 :err
@@ -368,12 +368,12 @@
           <h2 class="long-title">11.2 Interaction d’un programme avec l’OS</h2>
           <h3 class="plain" style="padding-left: 200px;">Valeurs transmises au lancement d’un programme</h3>
           <pre style="width: 1000px; margin: 0 0 0 330px;"><code
-            class="nohighlight"
+            class="c"
             data-trim
             data-noescape
-            style="font-size: 1.6em; font-weight: bold;">
+            style="font-size: 1.6em;">
 
-            int main(<span class="blue">int argc, char * argv[]</span>);
+            int main(<b>int argc, char * argv[]</b>);
           </code></pre>
           <div style="display: flex; align-items: center; gap: 50px; padding-left: 200px; margin-top: 20px;">
             <p class="flush tight"><b>Exemple</b></p>
@@ -595,23 +595,23 @@
           <h2 class="long-title">11.3 Arguments en nombre variable - Exemple</h2>
           <p class="tight">Calcul du max d’un ensemble de nombres&nbsp; <span class="mono">m = find_max(5, -1, 3, 7, 7, 9);</span></p>
           <pre style="width: 1300px;"><code
-            class="nohighlight"
+            class="c"
             data-trim
             data-noescape
-            style="font-size: 1.6em; font-weight: bold;">
+            style="font-size: 1.6em;">
 
-            <span class="blue">#include &lt;</span><span class="red">stdarg.h</span><span class="blue">&gt;</span>
+            <b>#include &lt;stdarg.h&gt;</b>
 
             int find_max(int n, int x1, ...) {
-               <span class="red">va_list</span> <span class="blue">list</span>;
+               <b>va_list</b> <b>list</b>;
                int x, i, max = x1;
-               <span class="red">va_start(</span><span class="blue">list, x1</span><span class="red">)</span><span class="blue">;</span>        /* Init */
+               <b>va_start(list, x1);</b>        /* Init */
                for (i = 2; i &lt;= n; i++){
-                  x = <span class="red">va_arg(</span><span class="blue">list, int</span><span class="red">)</span>;  /* Next argument */
+                  x = <b>va_arg(list, int)</b>;  /* Next argument */
                   if (x &gt; max)
                      max = x;
                }
-               <span class="red">va_end(</span><span class="blue">list</span><span class="red">)</span><span class="blue">;</span>              /* End */
+               <b>va_end(list);</b>              /* End */
                return max;
             }
           </code></pre>
@@ -627,20 +627,20 @@
           <h2>11.4 Types de retour</h2>
           <p>Une fonction peut retourner un pointeur, par exemple sur une chaîne de caractères</p>
           <pre style="width: 640px;"><code
-            class="nohighlight"
+            class="c"
             data-trim
             data-noescape
-            style="font-size: 1.6em; font-weight: bold;">
+            style="font-size: 1.6em;">
 
-            <span class="red">char *</span>mafonction(void);
+            <b>char *</b>mafonction(void);
           </code></pre>
           <p><b>Exemple :</b>&nbsp; écrire une fonction qui déclare une chaîne de caractères initialisée à « Bonjour » et la retourne.</p>
           <div style="display: flex; align-items: flex-end; gap: 30px; padding-left: 400px;">
             <pre style="width: 500px; margin: 0;"><code
-              class="nohighlight"
+              class="c"
               data-trim
               data-noescape
-              style="font-size: 1.6em; font-weight: bold;">
+              style="font-size: 1.6em;">
 
               char *s = NULL;
               s = initOK();
@@ -658,10 +658,10 @@
               <p class="centered" style="font-size: 1.6em; font-weight: bold; color: #FF0000; line-height: 1.2;">⚠<br>À<br>NE SURTOUT<br>PAS<br>FAIRE&nbsp; !!!</p>
             </div>
             <pre style="width: 700px; margin: 0; flex: none;"><code
-              class="nohighlight"
+              class="c"
               data-trim
               data-noescape
-              style="font-size: 1.6em; font-weight: bold;">
+              style="font-size: 1.6em;">
 
               char *initFALSE(void)
               {
@@ -693,26 +693,26 @@
           <h2>11.4 Types de retour</h2>
           <div style="display: flex; align-items: flex-start; justify-content: center; gap: 40px;">
             <pre style="width: 1200px; margin: 0; flex: none;"><code
-              class="nohighlight"
+              class="c"
               data-trim
               data-noescape
-              style="font-size: 1.45em; font-weight: bold;">
+              style="font-size: 1.45em;">
 
               char *initOK(void)
               {
                   char str[] = "Bonjour"; // 7 chars + '\0'
-                  char *ptr = <span class="blue">malloc(</span>(strlen(str)+1)*sizeof(char)<span class="blue">)</span>;
-              <span class="blue">    if (ptr == NULL) return NULL;</span>
+                  char *ptr = <b>malloc(</b>(strlen(str)+1)*sizeof(char)<b>)</b>;
+              <b>    if (ptr == NULL) return NULL;</b>
                   strcpy(ptr,str);
                   return ptr;
               }
               int main(void)
               {
                   char *s = initOK();
-              <span class="blue">    if (s == NULL) return EXIT_FAILURE;</span>
+              <b>    if (s == NULL) return EXIT_FAILURE;</b>
                   puts(s);
-              <span class="blue">    free(s);</span>
-              <span class="blue">    s = NULL;</span>
+              <b>    free(s);</b>
+              <b>    s = NULL;</b>
                   return 0;
               }
             </code></pre>
@@ -734,43 +734,7 @@
 
         <section>
           <h2>11.5 Pointeur sur des fonctions</h2>
-          <div style="display: flex; align-items: flex-start; justify-content: center; gap: 60px;">
-            <div style="display: flex; flex-direction: column; justify-content: space-between; height: 640px;">
-              <p class="flush">Adresse d’une fonction</p>
-              <pre style="width: 560px; margin: 0;"><code
-                class="nohighlight"
-                data-trim
-                data-noescape
-                style="font-size: 1.3em; border: 2px solid #000; background-color: #FFFFFF;">
-
-                <span class="blue">00007FF72D571450</span> <span class="blue">00007FF72D57145B</span>
-              </code></pre>
-            </div>
-            <pre style="width: 760px; margin: 0;"><code
-              class="nohighlight"
-              data-trim
-              data-noescape
-              style="font-size: 1.6em; font-weight: bold;">
-
-              int <span class="blue">f1</span>(void){
-                return 0;
-              }
-
-              double <span class="blue">f2</span>(double x){
-                return x;
-              }
-
-              int main(void){
-                <span class="blue">printf("%p %p\n", f1, f2);</span>
-                return 0;
-              }
-            </code></pre>
-          </div>
-        </section>
-
-        <section>
-          <h2>11.5 Pointeur sur des fonctions</h2>
-          <p class="tight">Comment mémoriser cette adresse dans une variable (pointeur) ? Déclarer une <highlight>variable</highlight> (<span style="font-family: 'Courier New', Courier, monospace;">ptrFunction</span>) qui contient l’<b>adresse d’une fonction</b>.</p>
+          <p class="tight">Une fonction a une adresse en mémoire, comme une variable. Comment mémoriser cette adresse dans une variable (pointeur) ? Déclarer une <highlight>variable</highlight> (<span style="font-family: 'Courier New', Courier, monospace;">ptrFunction</span>) qui contient l’<b>adresse d’une fonction</b>.</p>
           <p class="centered"><span class="syntax">&lt;type&gt; (* <span class="blue">ptrFunction</span>)( &lt;args&gt; );</span></p>
           <p class="tight"><b>Rappel : </b>pointeur sur un double <span class="mono blue">double *ptrDouble;</span></p>
           <p class="tight">Exemple d’un pointeur sur une fonction</p>
@@ -782,18 +746,18 @@
           <h2>11.5 Pointeur sur des fonctions</h2>
           <p><b>Affectation d’un pointeur de fonction</b></p>
           <pre style="width: 1000px;"><code
-            class="nohighlight"
+            class="c"
             data-trim
             data-noescape
-            style="font-size: 1.6em; font-weight: bold; line-height: 1.4em;">
+            style="font-size: 1.6em; line-height: 1.4em;">
 
-            double <span class="red">myFunction</span>(int n, double x){
+            double <b>myFunction</b>(int n, double x){
               return n+x;
             }
 
             int main(void) {
-              double (*<span class="blue">ptrFunction</span>)(int, double);
-              <span class="blue">ptrFunction</span> = <span class="red">myFunction</span>;
+              double (*<b>ptrFunction</b>)(int, double);
+              <b>ptrFunction</b> = <b>myFunction</b>;
 
               return 0;
             }
@@ -801,27 +765,86 @@
         </section>
 
         <section>
-          <h2>🌶️ 11.5 Afficher l’adresse d’une fonction</h2>
-          <div style="display: flex; align-items: flex-start; justify-content: center; gap: 60px;">
-            <div style="width: 700px;">
-              <p class="tight"><span class="mono">printf("%p", f1)</span> : warning <span class="mono">-Wformat</span>, <span class="mono">%p</span> attend un <span class="mono">void *</span></p>
-              <p class="tight"><span class="mono">(void *)f1</span> : warning <span class="mono">-Wpedantic</span>, la norme ne convertit pas une adresse de fonction en <span class="mono">void *</span></p>
-              <p class="tight">Portable : lire les <highlight>octets de la variable</highlight> <span class="mono blue">fp</span> (donc <span class="mono blue">&amp;fp</span>), pas ceux de la fonction</p>
-              <pre style="width: 560px; margin: 20px 0 0 0;"><code
-                class="nohighlight"
-                data-trim
-                data-noescape
-                style="font-size: 1.3em; border: 2px solid #000; background-color: #FFFFFF;">
-
-                <span class="blue">50 14 38 a9 f7 7f 00 00</span>
-              </code></pre>
-              <p class="tight">Octets dans l’ordre inverse sur x86 et ARM : adresse <span class="mono">0x7ff7a9381450</span></p>
-            </div>
-            <pre style="width: 860px; margin: 0;"><code
-              class="nohighlight"
+          <h2>🌶️ 11.5 Préambule : les octets d’un <span class="mono">double</span></h2>
+          <p class="tight">Tout objet, quel que soit son type, peut être lu <highlight>octet par octet</highlight> via un <span class="mono blue">unsigned char *</span></p>
+          <div style="display: flex; align-items: center; justify-content: center; gap: 40px; margin-top: 10px;">
+            <pre style="width: 1000px; margin: 0; flex: none;"><code
+              class="c"
               data-trim
               data-noescape
-              style="font-size: 1.4em; font-weight: bold;">
+              style="font-size: 1.4em;">
+
+              double d = 3.14;
+              <b>unsigned char *bytes = (unsigned char *)&amp;d;</b>
+              for (size_t i = 0; i &lt; sizeof d; i++)
+                printf("%02x ", <b>bytes[i]</b>);
+              printf("\n");
+            </code></pre>
+            <pre class="terminal" style="width: 560px; margin: 0; flex: none;"><code
+              class="nohighlight"
+              data-trim
+              style="font-size: 1.4em;">
+
+              1f 85 eb 51 b8 1e 09 40
+            </code></pre>
+          </div>
+          <svg class="diagram" width="1800" height="300" viewBox="0 0 1800 300" style="display: block; margin: 20px auto 0;">
+            <rect class="memcell" x="420" y="20" width="1280" height="80" />
+            <text class="white" x="1060" y="72" text-anchor="middle">3.14 = 0x40091EB851EB851F</text>
+            <text class="blue" x="400" y="72" text-anchor="end">double d</text>
+            <g style="stroke: #808080; stroke-width: 3; stroke-dasharray: 10 8;">
+              <line x1="420" y1="100" x2="420" y2="180" />
+              <line x1="580" y1="100" x2="580" y2="180" />
+              <line x1="740" y1="100" x2="740" y2="180" />
+              <line x1="900" y1="100" x2="900" y2="180" />
+              <line x1="1060" y1="100" x2="1060" y2="180" />
+              <line x1="1220" y1="100" x2="1220" y2="180" />
+              <line x1="1380" y1="100" x2="1380" y2="180" />
+              <line x1="1540" y1="100" x2="1540" y2="180" />
+              <line x1="1700" y1="100" x2="1700" y2="180" />
+            </g>
+            <text x="400" y="152" text-anchor="end" style="fill: #FF0000; font-size: 32px;">(unsigned char *)&amp;d</text>
+            <rect class="memcell" x="420" y="180" width="160" height="80" />
+            <rect class="memcell" x="580" y="180" width="160" height="80" />
+            <rect class="memcell" x="740" y="180" width="160" height="80" />
+            <rect class="memcell" x="900" y="180" width="160" height="80" />
+            <rect class="memcell" x="1060" y="180" width="160" height="80" />
+            <rect class="memcell" x="1220" y="180" width="160" height="80" />
+            <rect class="memcell" x="1380" y="180" width="160" height="80" />
+            <rect class="memcell" x="1540" y="180" width="160" height="80" />
+            <text class="white" x="500" y="232" text-anchor="middle">1f</text>
+            <text class="white" x="660" y="232" text-anchor="middle">85</text>
+            <text class="white" x="820" y="232" text-anchor="middle">eb</text>
+            <text class="white" x="980" y="232" text-anchor="middle">51</text>
+            <text class="white" x="1140" y="232" text-anchor="middle">b8</text>
+            <text class="white" x="1300" y="232" text-anchor="middle">1e</text>
+            <text class="white" x="1460" y="232" text-anchor="middle">09</text>
+            <text class="white" x="1620" y="232" text-anchor="middle">40</text>
+            <text class="blue" x="400" y="232" text-anchor="end">bytes</text>
+            <g>
+              <text class="blue" x="500" y="292" text-anchor="middle" style="font-size: 28px;">[0]</text>
+              <text class="blue" x="660" y="292" text-anchor="middle" style="font-size: 28px;">[1]</text>
+              <text class="blue" x="820" y="292" text-anchor="middle" style="font-size: 28px;">[2]</text>
+              <text class="blue" x="980" y="292" text-anchor="middle" style="font-size: 28px;">[3]</text>
+              <text class="blue" x="1140" y="292" text-anchor="middle" style="font-size: 28px;">[4]</text>
+              <text class="blue" x="1300" y="292" text-anchor="middle" style="font-size: 28px;">[5]</text>
+              <text class="blue" x="1460" y="292" text-anchor="middle" style="font-size: 28px;">[6]</text>
+              <text class="blue" x="1620" y="292" text-anchor="middle" style="font-size: 28px;">[7]</text>
+            </g>
+          </svg>
+          <p class="tight">Mêmes 8 octets, 2 lectures : 1 <span class="mono">double</span> ou 8 <span class="mono">unsigned char</span></p>
+        </section>
+
+        <section>
+          <h2>🌶️ 11.5 Afficher l’adresse d’une fonction</h2>
+          <p class="tight"><span class="mono">printf("%p", f1)</span> : warning <span class="mono">-Wformat</span>, <span class="mono">%p</span> attend un <span class="mono">void *</span></p>
+          <p class="tight"><span class="mono">(void *)f1</span> : warning <span class="mono">-Wpedantic</span>, la norme ne convertit pas une adresse de fonction en <span class="mono">void *</span></p>
+          <p class="tight">Portable : lire les <highlight>octets de la variable</highlight> <span class="mono blue">fp</span> (donc <span class="mono blue">&amp;fp</span>), pas ceux de la fonction</p>          <div style="display: flex; align-items: center; justify-content: center; gap: 40px; margin-top: 20px;">
+            <pre style="width: 1000px; margin: 0; flex: none;"><code
+              class="c"
+              data-trim
+              data-noescape
+              style="font-size: 1.4em;">
 
               int f1(void){
                 return 0;
@@ -829,13 +852,23 @@
 
               int main(void){
                 int (*fp)(void) = f1;
-                <span class="blue">unsigned char *bytes = (unsigned char *)&amp;fp;</span>
+                <b>unsigned char *bytes = (unsigned char *)&amp;fp;</b>
                 for (size_t i = 0; i &lt; sizeof fp; i++)
-                  printf("%02x ", <span class="blue">bytes[i]</span>);
+                  printf("%02x ", <b>bytes[i]</b>);
                 printf("\n");
                 return 0;
               }
             </code></pre>
+            <div style="width: 600px;">
+              <pre class="terminal" style="width: 560px; margin: 0;"><code
+                class="nohighlight"
+                data-trim
+                style="font-size: 1.4em;">
+
+                50 14 38 a9 f7 7f 00 00
+              </code></pre>
+              <p class="flush tight">Octets dans l’ordre inverse sur x86 et ARM : adresse <span class="mono">0x7ff7a9381450</span></p>
+            </div>
           </div>
         </section>
 
@@ -845,10 +878,10 @@
           <div style="display: flex; align-items: flex-end; justify-content: center; gap: 20px;">
             <p class="centered tight" style="width: 300px; margin-bottom: 80px;">Opérateur<br>de<br>déréférencement</p>
             <pre style="width: 1000px; margin: 0; flex: none;"><code
-              class="nohighlight"
+              class="c"
               data-trim
               data-noescape
-              style="font-size: 1.6em; font-weight: bold;">
+              style="font-size: 1.6em;">
 
               double myFunction(int n, double x) {
                 return n+x;
@@ -857,7 +890,7 @@
               int main(void) {
                 double (*ptrFunction)(int, double);
                 ptrFunction = myFunction;
-                double x <span class="blue">=(<span style="color: #C00000;">*</span>ptrFunction)(4, 5.7);</span>
+                double x <b>=(<span class="red">*</span>ptrFunction)(4, 5.7);</b>
                 return 0;
               }
             </code></pre>
@@ -871,10 +904,10 @@
           <p class="centered"><span class="syntax">&lt;type&gt; (* tabPtrFonction<span class="blue">[taille] </span>)( &lt;args&gt; );</span></p>
           <p class="tight"><b>Exemple </b></p>
           <pre style="width: 1300px;"><code
-            class="nohighlight"
+            class="c"
             data-trim
             data-noescape
-            style="font-size: 1.6em; font-weight: bold;">
+            style="font-size: 1.6em;">
 
             double add(double x, double y){ return x+y;}
             double sub(double x, double y){ return x-y;}
@@ -933,23 +966,23 @@
           <h2>11.6 Callback</h2>
           <div style="display: flex; align-items: flex-end; justify-content: center; gap: 30px;">
             <pre style="width: 1100px; margin: 0; flex: none;"><code
-              class="nohighlight"
+              class="c"
               data-trim
               data-noescape
-              style="font-size: 1.6em; font-weight: bold;">
+              style="font-size: 1.6em;">
 
-              <span class="gray">#include &lt;stdio.h&gt;</span>
-              <span class="gray">#include &lt;math.h&gt;</span>
-              double <span class="red">zeroValue(</span><span class="blue">double (*ptrFct)(double)</span><span class="red">)</span>
+              #include &lt;stdio.h&gt;
+              #include &lt;math.h&gt;
+              double <b>zeroValue(double (*ptrFct)(double))</b>
               {
-                return <span class="blue">(*ptrFct)(0.0)</span>;
+                return <b>(*ptrFct)(0.0)</b>;
               }
               int main(void)
               {
                  double x,y;
-                 x = <span class="red">zeroValue(</span><span class="blue">sin</span><span class="red">)</span><span class="blue">;</span>
-                 y = <span class="red">zeroValue(</span><span class="blue">cos</span><span class="red">)</span><span class="blue">;</span>
-                 <span class="purple">printf("%lf,%lf\n",x,y);</span>
+                 x = <b>zeroValue(sin);</b>
+                 y = <b>zeroValue(cos);</b>
+                 printf("%lf,%lf\n",x,y);
 
                  return 0;
               }
