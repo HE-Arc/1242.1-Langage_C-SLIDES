@@ -1,0 +1,137 @@
+@startuml
+' Chapter 12 - kinds of lists: linear, circular, singly linked, doubly linked
+allowmixing
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam defaultFontSize 18
+skinparam defaultFontName monospaced
+skinparam ArrowColor black
+skinparam ArrowThickness 1.5
+skinparam map {
+  BackgroundColor white
+  BorderColor black
+}
+
+' Nodes with a single ptr_next carry their name as the bold first line of a label holding a
+' creole table (a map always draws a header row); a blank last line keeps the label's centre,
+' where arrows attach, on the table's middle. Nodes with several pointers stay maps, with
+' their name as header, so that each arrow leaves its own pointer row.
+package "Liste doublement chaînée" {
+  map "node_0" as dbl0 {
+    value => 4
+    ptr_prev => NULL
+    ptr_next => 0x55e6b4f0
+  }
+  map "node_1" as dbl1 {
+    value => 7
+    ptr_prev => 0x55e6a2c0
+    ptr_next => 0x55e6c610
+  }
+  map "node_2" as dbl2 {
+    value => 1
+    ptr_prev => 0x55e6b4f0
+    ptr_next => 0x55e6d830
+  }
+  map "node_3" as dbl3 {
+    value => 2
+    ptr_prev => 0x55e6c610
+    ptr_next => NULL
+  }
+}
+package "Liste simplement chaînée" {
+  label sim0 [
+<b>node_0</b>
+<#white,#black>| value | 4 |
+| ptr_next | 0x55e5b4f0 |
+<U+00A0>
+]
+  label sim1 [
+<b>node_1</b>
+<#white,#black>| value | 7 |
+| ptr_next | 0x55e5c610 |
+<U+00A0>
+]
+  label sim2 [
+<b>node_2</b>
+<#white,#black>| value | 1 |
+| ptr_next | 0x55e5d830 |
+<U+00A0>
+]
+  label sim3 [
+<b>node_3</b>
+<#white,#black>| value | 2 |
+| ptr_next | NULL |
+<U+00A0>
+]
+}
+package "Liste circulaire" {
+  label cir0 [
+<b>node_0</b>
+<#white,#black>| value | 4 |
+| ptr_next | 0x55e4b4f0 |
+<U+00A0>
+]
+  label cir1 [
+<b>node_1</b>
+<#white,#black>| value | 7 |
+| ptr_next | 0x55e4c610 |
+<U+00A0>
+]
+  label cir2 [
+<b>node_2</b>
+<#white,#black>| value | 1 |
+| ptr_next | 0x55e4d830 |
+<U+00A0>
+]
+  label cir3 [
+<b>node_3</b>
+<#white,#black>| value | 2 |
+| ptr_next | 0x55e4a2c0 |
+<U+00A0>
+]
+}
+package "Liste linéaire" {
+  label lin0 [
+<b>node_0</b>
+<#white,#black>| value | 4 |
+| ptr_next | 0x55e3b4f0 |
+<U+00A0>
+]
+  label lin1 [
+<b>node_1</b>
+<#white,#black>| value | 7 |
+| ptr_next | 0x55e3c610 |
+<U+00A0>
+]
+  label lin2 [
+<b>node_2</b>
+<#white,#black>| value | 1 |
+| ptr_next | 0x55e3d830 |
+<U+00A0>
+]
+  label lin3 [
+<b>node_3</b>
+<#white,#black>| value | 2 |
+| ptr_next | NULL |
+<U+00A0>
+]
+}
+
+lin0 --> lin1
+lin1 --> lin2
+lin2 --> lin3
+cir0 --> cir1
+cir1 --> cir2
+cir2 --> cir3
+cir3 --> cir0
+sim0 --> sim1
+sim1 --> sim2
+sim2 --> sim3
+dbl0::ptr_next --> dbl1
+dbl1::ptr_next --> dbl2
+dbl1::ptr_prev -[norank]-> dbl0
+dbl2::ptr_next --> dbl3
+dbl2::ptr_prev -[norank]-> dbl1
+dbl3::ptr_prev -[norank]-> dbl2
+@enduml

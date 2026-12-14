@@ -605,13 +605,13 @@
             int find_max(int n, int x1, ...) {
                <b>va_list</b> <b>list</b>;
                int x, i, max = x1;
-               <b>va_start(list, x1);</b>        /* Init */
+               <b>va_start(list, x1);</b>
                for (i = 2; i &lt;= n; i++){
-                  x = <b>va_arg(list, int)</b>;  /* Next argument */
+                  x = <b>va_arg(list, int)</b>;
                   if (x &gt; max)
                      max = x;
                }
-               <b>va_end(list);</b>              /* End */
+               <b>va_end(list);</b>
                return max;
             }
           </code></pre>

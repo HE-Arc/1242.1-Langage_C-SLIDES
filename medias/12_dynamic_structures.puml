@@ -1,0 +1,120 @@
+@startuml
+' Chapter 12 - dynamic data structures: lists, trees, graphs
+allowmixing
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam defaultFontSize 18
+skinparam defaultFontName monospaced
+skinparam ArrowColor black
+skinparam ArrowThickness 1.5
+skinparam map {
+  BackgroundColor white
+  BorderColor black
+}
+
+' Nodes with a single ptr_next carry their name as the bold first line of a label holding a
+' creole table (a map always draws a header row); a blank last line keeps the label's centre,
+' where arrows attach, on the table's middle. Nodes with several pointers stay maps, with
+' their name as header, so that each arrow leaves its own pointer row.
+package "Graphes" {
+  map "node_0" as g0 {
+    value => 1
+    ptr_neighbor_0 => 0x55e5b200
+    ptr_neighbor_1 => 0x55e5d400
+  }
+  map "node_1" as g1 {
+    value => 2
+    ptr_neighbor_0 => 0x55e5c300
+    ptr_neighbor_1 => 0x55e5e500
+  }
+  map "node_2" as g2 {
+    value => 3
+    ptr_neighbor_0 => 0x55e5a100
+    ptr_neighbor_1 => NULL
+  }
+  map "node_3" as g3 {
+    value => 4
+    ptr_neighbor_0 => 0x55e5e500
+    ptr_neighbor_1 => NULL
+  }
+  map "node_4" as g4 {
+    value => 5
+    ptr_neighbor_0 => 0x55e5c300
+    ptr_neighbor_1 => NULL
+  }
+}
+package "Arbres" {
+  map "node_0" as a0 {
+    value => 8
+    ptr_child_0 => 0x55e4b200
+    ptr_child_1 => 0x55e4c300
+    ptr_child_2 => 0x55e4d400
+  }
+  map "node_1" as a1 {
+    value => 3
+    ptr_child_0 => NULL
+    ptr_child_1 => NULL
+    ptr_child_2 => NULL
+  }
+  map "node_2" as a2 {
+    value => 5
+    ptr_child_0 => NULL
+    ptr_child_1 => NULL
+    ptr_child_2 => NULL
+  }
+  map "node_3" as a3 {
+    value => 9
+    ptr_child_0 => 0x55e4e500
+    ptr_child_1 => NULL
+    ptr_child_2 => NULL
+  }
+  map "node_4" as a4 {
+    value => 1
+    ptr_child_0 => NULL
+    ptr_child_1 => NULL
+    ptr_child_2 => NULL
+  }
+}
+package "Listes" {
+  label l0 [
+<b>node_0</b>
+<#white,#black>| value | 4 |
+| ptr_next | 0x55e3b4f0 |
+<U+00A0>
+]
+  label l1 [
+<b>node_1</b>
+<#white,#black>| value | 7 |
+| ptr_next | 0x55e3c610 |
+<U+00A0>
+]
+  label l2 [
+<b>node_2</b>
+<#white,#black>| value | 1 |
+| ptr_next | 0x55e3d830 |
+<U+00A0>
+]
+  label l3 [
+<b>node_3</b>
+<#white,#black>| value | 2 |
+| ptr_next | NULL |
+<U+00A0>
+]
+}
+
+l0 --> l1
+l1 --> l2
+l2 --> l3
+a0::ptr_child_0 --> a1
+a0::ptr_child_1 --> a2
+a0::ptr_child_2 --> a3
+a3::ptr_child_0 --> a4
+g0::ptr_neighbor_0 --> g1
+g0::ptr_neighbor_1 --> g3
+g1::ptr_neighbor_0 --> g2
+g1::ptr_neighbor_1 --> g4
+g2::ptr_neighbor_0 --> g0
+g3::ptr_neighbor_0 --> g4
+g4::ptr_neighbor_0 -[norank]-> g2
+@enduml

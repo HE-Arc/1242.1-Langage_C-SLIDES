@@ -1,0 +1,78 @@
+@startuml
+' Chapter 12 - add at the end: ptr_last->ptr_next = elem; ptr_last = elem;
+allowmixing
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam defaultFontSize 18
+skinparam defaultFontName monospaced
+skinparam ArrowColor black
+skinparam ArrowThickness 1.5
+<style>
+rectangle {
+  HorizontalAlignment left
+}
+</style>
+skinparam card {
+  BackgroundColor #F8F8BE
+  BorderColor black
+}
+skinparam map {
+  BackgroundColor white
+  BorderColor black
+}
+
+' Pointer variables: an invisible frame whose title names the variable, holding a card with
+' only its (fictitious) address. Frame padding is not configurable, so leading non-breaking
+' spaces shift each title onto its card's left edge. Short values such as NULL are padded to
+' the width of an address, otherwise a title wider than its card is no longer aligned with it.
+' Nodes follow the same convention: a title naming the node above a label holding a creole
+' table, since a map always draws a header row. A label rather than a card, whose inner padding
+' would leave a gap between the arrows and the table. Arrows leave the node's edge, not its
+' ptr_next row.
+rectangle "<U+00A0><size:4><U+00A0></size>elem" as elem #transparent;line:transparent {
+  card "0x55e3d830" as elem_value
+}
+rectangle "<U+00A0><size:4><U+00A0></size>ptr_first" as ptr_first #transparent;line:transparent {
+  card "0x55e3c610" as ptr_first_value
+}
+rectangle "<U+00A0><size:4><U+00A0></size>ptr_last" as ptr_last #transparent;line:transparent {
+  card "<color:red>0x55e3d830</color>" as ptr_last_value
+}
+rectangle "<U+00A0><U+00A0><size:2><U+00A0></size>node_charles" as charles #transparent;line:transparent {
+  label charles_value [
+<#white,#black>| name | Charles |
+| ptr_next | 0x55e3b4f0 |
+]
+}
+rectangle "<U+00A0><U+00A0><size:2><U+00A0></size>node_blaise" as blaise #transparent;line:transparent {
+  label blaise_value [
+<#white,#black>| name | Blaise |
+| ptr_next | 0x55e3a2c0 |
+]
+}
+rectangle "<U+00A0><U+00A0><size:2><U+00A0></size>node_anne" as anne #transparent;line:transparent {
+  label anne_value [
+<#white,#black>| name | Anne |
+| ptr_next | <color:blue>0x55e3d830</color> |
+]
+}
+rectangle "<U+00A0><U+00A0><size:2><U+00A0></size>node_denise" as denise #transparent;line:transparent {
+  label denise_value [
+<#white,#black>| name | Denise |
+| ptr_next | NULL |
+]
+}
+
+elem_value --> denise_value
+ptr_first_value --> charles_value
+charles_value --> blaise_value
+blaise_value --> anne_value
+anne_value -[#blue,bold]-> denise_value
+ptr_last_value -[#red,bold]-> denise_value
+ptr_last_value .[#red].> anne_value : <color:red><size:28>✘</size></color>
+' layout only
+elem_value -[hidden]> ptr_first_value
+ptr_first_value -[hidden]> ptr_last_value
+ptr_last_value -[hidden]-> charles_value
+@enduml

@@ -1,0 +1,51 @@
+@startuml
+' Chapter 12 - display: the list Blaise, Anne
+allowmixing
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam defaultFontSize 18
+skinparam defaultFontName monospaced
+skinparam ArrowColor black
+skinparam ArrowThickness 1.5
+<style>
+rectangle {
+  HorizontalAlignment left
+}
+</style>
+skinparam card {
+  BackgroundColor #F8F8BE
+  BorderColor black
+}
+skinparam map {
+  BackgroundColor white
+  BorderColor black
+}
+
+' Pointer variables: an invisible frame whose title names the variable, holding a card with
+' only its (fictitious) address. Frame padding is not configurable, so leading non-breaking
+' spaces shift each title onto its card's left edge. Short values such as NULL are padded to
+' the width of an address, otherwise a title wider than its card is no longer aligned with it.
+' Named tables (struct variables, arrays, list nodes) are a label holding a creole table, since a
+' map always draws a header row. The name is the label's bold first line, so it sits right above
+' the table; a blank last line keeps the label's centre, where arrows attach, on the table's middle.
+' Arrows therefore leave a node's edge, not its ptr_next row.
+rectangle "<U+00A0><size:4><U+00A0></size>ptr_first" as ptr_first #transparent;line:transparent {
+  card "0x55e3b4f0" as ptr_first_value
+}
+label blaise_value [
+<b>node_blaise</b>
+<#white,#black>| name | Blaise |
+| ptr_next | 0x55e3a2c0 |
+<U+00A0>
+]
+label anne_value [
+<b>node_anne</b>
+<#white,#black>| name | Anne |
+| ptr_next | NULL |
+<U+00A0>
+]
+
+ptr_first_value --> blaise_value
+blaise_value --> anne_value
+@enduml

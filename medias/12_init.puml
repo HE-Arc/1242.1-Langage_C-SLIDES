@@ -1,0 +1,34 @@
+@startuml
+' Chapter 12 - ptr_first = NULL;
+allowmixing
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam defaultFontSize 18
+skinparam defaultFontName monospaced
+skinparam ArrowColor black
+skinparam ArrowThickness 1.5
+<style>
+rectangle {
+  HorizontalAlignment left
+}
+</style>
+skinparam card {
+  BackgroundColor #F8F8BE
+  BorderColor black
+}
+skinparam map {
+  BackgroundColor white
+  BorderColor black
+}
+
+' Pointer variables: an invisible frame whose title names the variable, holding a card with
+' only its (fictitious) address. Frame padding is not configurable, so leading non-breaking
+' spaces shift each title onto its card's left edge. Short values such as NULL are padded to
+' the width of an address, otherwise a title wider than its card is no longer aligned with it.
+rectangle "<U+00A0><size:4><U+00A0></size>ptr_first" as ptr_first #transparent;line:transparent {
+  card "<U+00A0><U+00A0><U+00A0>NULL<U+00A0><U+00A0><U+00A0>" as ptr_first_value
+}
+
+
+@enduml

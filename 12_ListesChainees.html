@@ -1,0 +1,1218 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <title>HE-Arc - 1242.1 Langage C - Chapitre 12 - Listes chaînées</title>
+
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/hearc.css" id="theme">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="https://www.he-arc.ch/wp-content/uploads/2021/12/cropped-hearc-icon-192x192.png"
+    type="image/vnd.microsoft.icon" />
+
+  <!-- Theme used for syntax highlighted code -->
+  <link rel="stylesheet" href="plugin/highlight/vs.css" id="highlight-theme">
+
+  <style>
+    .reveal .indent-1 { padding-left: 300px; }
+    .reveal .centered { text-align: center; padding-left: 0; }
+    .reveal p.tight { margin: 8px 0; }
+    .reveal p.flush { padding-left: 0; }
+    .reveal h2 .mono { text-transform: none; }
+    .reveal h2.long-title { font-size: 1.25em; padding-left: 120px; padding-right: 120px; }
+    .reveal .tightlist p { margin: 0; line-height: 1.25; }
+
+    .reveal .mono { font-family: 'Courier New', Courier, monospace; font-weight: bold; }
+    .reveal .red { color: #FF0000; }
+    .reveal .blue { color: #0000FF; }
+    .reveal .green { color: #00B050; }
+    .reveal code .red, .reveal code .blue, .reveal code .purple { font-weight: bold; }
+    .reveal code .purple { color: #7030A0; }
+    .reveal code .light { color: #808080; font-weight: normal; }
+    .reveal code .small { font-size: 0.8em; }
+    .reveal code .ring { border: 3px solid #FF0000; border-radius: 50%; padding: 0 6px; }
+    .reveal code .red *, .reveal code .blue *, .reveal code .green *, .reveal code .purple * { color: inherit; }
+    .reveal pre code.nohighlight { font-weight: bold; }
+
+    .reveal .framed { border: 2px solid #000000; padding: 10px 30px; margin: 30px 120px 0 120px; }
+    .reveal .framed p { padding-left: 0; }
+
+    /* from chapter 12 (structures, enum) */
+    .reveal h3.plain { text-transform: none; }
+    .reveal .gray { color: #808080; }
+    .reveal code .gray { color: #808080; font-weight: normal; }
+    .reveal code .orange { color: #E36C09; font-weight: bold; }
+    .reveal pre.syntax-box code { background-color: #F8F8BE; border: 2px solid #000000; }
+
+
+    .reveal .indent-2 { padding-left: 400px; }
+
+    /* diagrams: medias/12_*.svg, exported from medias/12_*.puml */
+    .reveal img.fig { display: block; margin: 20px auto; max-width: none; max-height: none; }
+    .reveal .figrow { display: flex; align-items: center; justify-content: center; gap: 60px; margin-top: 20px; }
+    .reveal .figrow img.fig { margin: 0; }
+  </style>
+</head>
+
+<body>
+  <img id="logo-hearc" src="./medias/logo_he-arc.png" alt="Logo HE-ARC">
+  <img id="logo-hesso" src="./medias/logo_hes-so.png" alt="Logo HES-SO">
+  <p id="course-infos">1242.1 Langage C - 2026-2027</p>
+
+  <!----------          CONTENT          ---------->
+  <div class="reveal">
+    <div class="slides">
+
+
+      <!----------          TITLE          ---------->
+      <section>
+        <h1>
+          Chapitre 12
+        </h1>
+        <h2>
+          Listes chaînées
+        </h2>
+        <p class="tight">1. Outils</p>
+        <p class="tight">2. Structures dynamiques</p>
+        <p class="tight">3. Opérations de base</p>
+        <p class="tight">4. Programme</p>
+        <p class="tight">Annexe : listes chaînées avec deux pointeurs</p>
+      </section>
+
+      <!----------          OUTILS          ---------->
+      <section>
+
+        <section>
+          <h2>Outils pour les listes chaînées</h2>
+          <p class="tight"><b>Déjà vus</b></p>
+          <p class="tight indent-1"><span class="mono">struct</span>, <span class="mono">typedef</span> (chapitre 08)</p>
+          <p class="tight indent-1">pointeurs, <span class="mono">NULL</span> (chapitre 09)</p>
+          <p class="tight indent-1"><span class="mono">malloc</span>, <span class="mono">free</span> (chapitre 10)</p>
+          <p class="tight indent-1">pointeur de pointeur (chapitre 11)</p>
+          <br>
+          <p class="tight"><b>Nouveaux</b></p>
+          <p class="tight indent-1">accès aux membres par un pointeur : <span class="mono">-&gt;</span></p>
+          <p class="tight indent-1">structure passée par adresse à une fonction</p>
+          <p class="tight indent-1">structure récursive, avec <span class="mono">typedef</span></p>
+          <p class="tight indent-1">énumération : <span class="mono">enum</span></p>
+        </section>
+
+        <section>
+          <h2>Outils : pointeur sur une structure</h2>
+          <p class="tight">Avec un <highlight>pointeur</highlight> sur une structure (<span class="mono">struct PatientFileB</span> du chapitre 08),</p>
+          <p class="tight">accès aux membres avec l'opérateur flèche : <error>-&gt;</error></p>
+          <div style="display: flex; align-items: center; gap: 60px; padding-left: 300px;">
+            <p class="flush tight" style="width: 220px;"><b>Syntaxe</b></p>
+            <pre style="width: 1100px; margin: 0;"><code
+              class="nohighlight"
+              data-trim
+              data-noescape
+              style="font-size: 1.6em; font-weight: bold;">
+
+              &lt;pointeur&gt;<span class="red">-&gt;</span>&lt;membre&gt;
+            </code></pre>
+          </div>
+          <div style="display: flex; align-items: center; gap: 60px; padding-left: 300px; margin-top: 20px;">
+            <p class="flush tight" style="width: 220px;"><b>Exemple</b></p>
+            <pre style="width: 1100px; margin: 0;"><code
+              class="c"
+              data-trim
+              data-noescape
+              style="font-size: 1.6em;">
+
+              struct PatientFileB patient_x = {"Jean", …};
+              struct PatientFileB <span class="red">*</span><span class="blue">ptr_patient</span> = <span class="red">&amp;</span>patient_x;
+              <span class="blue">ptr_patient</span><span class="red">-&gt;</span>height = 190.0;
+              <span class="blue">ptr_patient</span><span class="red">-&gt;</span>birthDate<span class="red">.</span>year = 1976;
+            </code></pre>
+          </div>
+          <img class="fig" src="./medias/12_struct_pointer.svg" alt="ptr_patient pointe sur la structure patient_x" style="width: 826px;">
+          <p class="tight">Équivalent : <span class="mono">(*ptr_patient).height = 190.0;</span></p>
+        </section>
+
+        <section>
+          <h2>Outils : structure passée à une fonction</h2>
+          <pre style="width: 700px; margin-left: 200px;"><code
+            class="c"
+            data-trim
+            data-noescape
+            style="font-size: 1.6em;">
+
+            <span class="purple">struct my_struct</span>
+            {
+            	...
+            };
+          </code></pre>
+          <p class="tight">Une fonction peut retourner un résultat de type structure, ou un pointeur sur une structure</p>
+          <p class="tight indent-1 mono"><span class="purple">struct my_struct</span> <span class="red">function1(</span>…<span class="red">)</span>;</p>
+          <p class="tight indent-1 mono"><span class="purple">struct my_struct</span><span class="red"> *function2(</span>…<span class="red">)</span>;</p>
+          <p class="tight">Une structure peut être passée comme paramètre à une fonction</p>
+          <p class="tight indent-1 mono">… <span class="red">function3(</span><span class="purple">struct my_struct</span><span class="red"> s)</span>;  // by value (copy)</p>
+          <p class="tight indent-1 mono">… <span class="red">function4(</span><span class="purple">struct my_struct</span><span class="red"> *ptr_s);</span>  // by address</p>
+          <p class="tight">Par adresse, la fonction modifie la structure de l'appelant : <span class="mono">ptr_s<span class="red">-&gt;</span>member = …;</span></p>
+        </section>
+
+        <section>
+          <h2>Outils : structure récursive</h2>
+          <p class="tight"><highlight>Structure récursive</highlight> : un membre est un <b>pointeur</b> sur le type en cours de déclaration</p>
+          <pre style="width: 1300px;"><code
+            class="c"
+            data-trim
+            data-noescape
+            style="font-size: 1.6em;">
+
+            <span class="purple">struct node</span>
+            {
+               char         name[20];
+               <span class="purple">struct node</span> <span class="red">*</span>ptr_next;  // address of the next node
+            };
+          </code></pre>
+          <p class="tight">Possible car, à la compilation, il suffit que le type du membre soit :</p>
+          <p class="tight indent-1"><b>déclaré</b> : <span class="mono">struct node</span> l'est dès <span class="mono">struct node {</span></p>
+          <p class="tight indent-1">de <b>taille connue</b> : celle d'un pointeur l'est, quel que soit le type pointé</p>
+          <p class="tight">Un membre <span class="mono">struct node</span> (sans <span class="mono">*</span>) est impossible : sa taille n'est pas encore connue</p>
+        </section>
+
+        <section>
+          <h2>Outils : <span class="mono blue">typedef</span> d'une structure nommée</h2>
+          <p class="tight">Structure anonyme (8.4) : <span class="mono"><span class="blue">typedef</span> struct { … } Patient;</span></p>
+          <p class="tight indent-1">→ pas de nom pour écrire un pointeur sur elle-même</p>
+          <p class="tight">Pour un nœud, la structure garde son nom :</p>
+          <pre style="width: 1600px;"><code
+            class="c"
+            data-trim
+            data-noescape
+            style="font-size: 1.6em;">
+
+            typedef <span class="purple">struct node</span>
+            {
+               char         name[20];
+               <span class="purple">struct node</span> *ptr_next;  // Node is not defined yet here
+            } <span class="purple">Node</span>;
+
+            <span class="purple">Node</span> *ptr_first = NULL;
+          </code></pre>
+        </section>
+
+        <section>
+          <h2>Outils : énumération</h2>
+          <p>Permet d'attribuer un <highlight>identificateur</highlight> à un entier grâce au mot-clé <highlight>enum</highlight>.</p>
+          <div style="display: flex; align-items: flex-start; gap: 40px; padding-left: 200px;">
+            <p class="flush tight" style="width: 220px;"><b>Syntaxe </b></p>
+            <pre class="syntax-box" style="width: 1000px; margin: 0; flex: none;"><code
+              class="nohighlight"
+              data-trim
+              data-noescape
+              style="font-size: 1.6em;">
+
+              <span class="blue">enum</span> <span class="purple">nomdutype</span>
+              <b>{</b>
+                  identificateur1  <span class="gray">[= valeur1]</span><b>,</b>    <span class="orange" style="font-weight: normal;">0</span>
+                  identificateur2  <span class="gray">[= valeur2]</span><b>,</b>    <span class="orange" style="font-weight: normal;">1</span>
+                  ...                              <span class="orange" style="font-weight: normal;">2</span>
+                  identificateurN  <span class="gray">[= valeurN]</span>      <span class="orange" style="font-weight: normal;">...</span>
+
+              <b>}</b>   <span class="gray">[liste_variables]</span>  <b>;</b>
+            </code></pre>
+          </div>
+          <p class="centered gray">[optionnel]</p>
+        </section>
+
+        <section>
+          <h2>Outils : énumération, exemples</h2>
+          <pre style="width: 1800px;"><code
+            class="c"
+            data-trim
+            data-noescape
+            style="font-size: 1.6em;">
+
+            int main(void)
+            {
+              enum status{<span class="purple">stopped</span>, <span class="purple">running</span>} motor;
+              enum colors{<span class="purple">red</span>, <span class="purple">orange</span>, <span class="purple">green</span>};
+              enum week_days{<span class="purple">monday, tuesday, wednesday, thursday, friday, saturday, sunday</span>};
+              enum colors traffic_light = <span class="purple">red</span>;
+              motor = <span class="purple">running</span>;
+              if (traffic_light != <span class="purple">green</span>)
+                motor = <span class="purple">stopped</span>;
+              <span style="color: #FF0000;">int red = 254;  </span>// error: red is already an enum constant
+            }
+          </code></pre>
+        </section>
+
+        <section>
+          <h2>Outils : énumération, remarques</h2>
+          <p class="tight">Plus lisible : <span class="mono">green</span> plutôt que <span class="mono">2</span> ; VS Code propose les valeurs possibles.</p>
+          <br>
+          <p class="tight">Une constante énumérée est un nom comme un autre : dans la même portée, il n'est plus disponible pour une autre déclaration (<span class="mono">int red</span>, slide précédente).</p>
+          <br>
+          <p class="tight">Une constante énumérée s'utilise comme un entier : <span class="mono" style="white-space: nowrap;">int n = green;</span> (vaut 2).</p>
+          <br>
+          <p class="tight">Une variable <highlight>enum</highlight> n'est pas limitée aux valeurs énumérées :</p>
+          <p class="tight indent-1"><span class="mono">traffic_light = 42;</span> est accepté sans avertissement.</p>
+          <br>
+          <p class="tight">🌶️ <span class="mono green">≥C23</span> Le type entier sous-jacent peut être fixé (1 octet au lieu de 4) :</p>
+          <p class="tight indent-1"><span class="mono">enum colors : unsigned char {red, orange, green};</span></p>
+        </section>
+
+        <section>
+          <h2>Outils : <span class="mono blue">typedef</span> d'un <span class="mono blue">enum</span></h2>
+          <h3 class="plain">Syntaxe</h3>
+          <p class="centered mono"><span class="blue">typedef</span> &lt;Déf énum&gt; &lt;<span class="purple">Nom de type</span>&gt;;</p>
+          <br>
+          <h3 class="plain">Exemple</h3>
+          <pre style="width: 1800px;"><code
+            class="c"
+            data-trim
+            data-noescape
+            style="font-size: 1.6em;">
+
+            typedef enum {monday, tuesday, wednesday, thursday,
+                          friday, saturday, sunday} <span class="purple">WeekDay</span>;
+            <span class="purple">WeekDay</span> current_day, last_day;
+            current_day = wednesday;
+            last_day = current_day;
+          </code></pre>
+        </section>
+
+      </section>
+
+      <!----------          STRUCTURES DYNAMIQUES          ---------->
+      <section>
+
+<section>
+<h2>Listes chaînées</h2>
+<p class="tight"><b>Problème</b></p>
+<p class="tight indent-1">Données dont on ne connaît <highlight>pas la taille</highlight>.</p>
+<p class="tight indent-1">Données dont la <highlight>quantité et l’organisation varient</highlight> dans le temps.</p>
+<p><b>Solution : <span class="blue">les structures dynamiques.</span></b></p>
+<img class="fig" src="./medias/12_array_vs_list.svg" alt="Tableau standard et liste simplement chaînée" style="width: 1473px;">
+</section>
+
+<section>
+<h2>Listes chaînées</h2>
+<p class="tight"><b>Structures dynamiques</b></p>
+<img class="fig" src="./medias/12_dynamic_structures.svg" alt="Structures dynamiques : listes, arbres, graphes" style="width: 940px;">
+</section>
+
+<section>
+<h2>Listes chaînées</h2>
+<img class="fig" src="./medias/12_list_kinds.svg" alt="Liste linéaire, circulaire, simplement et doublement chaînée" style="width: 1300px;">
+</section>
+
+<section>
+<h2>Listes chaînées : exemple</h2>
+<p class="tight">Liste simplement chaînée contenant des noms</p>
+<img class="fig" src="./medias/12_list_example.svg" alt="ptr_first sur la pile pointe sur Charles, puis Blaise et Anne sur le tas" style="width: 1447px;">
+</section>
+
+<section>
+<h2>Listes chaînées : exemple</h2>
+<div class="figrow">
+<div>
+<p class="flush tight">Déclaration d’une structure <span class="mono" style="font-weight: normal;">node</span></p>
+<pre style="width: 778px; margin: 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.5em;">
+<span class="purple">struct node</span>
+{
+   char          name[20];
+   <span class="purple">struct node</span> *ptr_next;
+};
+</code></pre>
+<p class="flush tight">Déclaration d'un pointeur</p>
+<pre style="width: 778px; margin: 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.5em;">
+<span class="purple">struct node</span> *ptr_first = NULL;
+</code></pre>
+<p class="flush tight">Alternative avec <span class="mono" style="font-weight: normal;">typedef</span></p>
+<pre style="width: 778px; margin: 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.5em;">
+typedef struct node <span class="purple">Node</span>;
+<span class="purple">Node</span> *ptr_first = NULL;
+</code></pre>
+</div>
+<img class="fig" src="./medias/12_node_declaration.svg" alt="Type struct node (name, ptr_next) et pointeur ptr_first à NULL" style="width: 279px;">
+</div>
+</section>
+
+      </section>
+
+      <!----------          OPERATIONS DE BASE          ---------->
+      <section>
+
+<section>
+<h2>Listes chaînées : opérations</h2>
+<div class="framed">
+<p class="flush"><highlight style="font-size: 1.15em;">Opérations de base</highlight></p>
+<p class="tight" style="padding-left: 100px;"><b><span class="blue">Initialisation </span>du pointeur sur le 1<sup>er</sup> nœud</b></p>
+<p class="tight" style="padding-left: 100px;"><b><span class="blue">Ajout</span> d'un nouveau nœud</b></p>
+<p class="tight" style="padding-left: 200px;">- Allocation mémoire d’un nouveau nœud</p>
+<p class="tight" style="padding-left: 200px;">- Initialisation du nouveau nœud</p>
+<p class="tight" style="padding-left: 200px;">- Ajout du nouveau nœud à une liste vide</p>
+<p class="tight" style="padding-left: 200px;">- Ajout du nouveau nœud au début d’une liste non vide</p>
+<p class="tight" style="padding-left: 100px;"><b><span class="blue">Affichage</span> de la liste</b></p>
+</div>
+</section>
+
+<section>
+<h2>Listes chaînées : initialisation</h2>
+<p class="tight"><highlight>Initialisation </highlight>du pointeur sur le premier nœud</p>
+<div class="figrow">
+<img class="fig" src="./medias/12_init.svg" alt="ptr_first vaut NULL" style="width: 300px;">
+<pre style="width: 418px; margin: 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.5em;">
+ptr_first = NULL;
+</code></pre>
+</div>
+</section>
+
+<section>
+<h2>Listes chaînées : ajout</h2>
+<p class="tight"><highlight>Ajout</highlight> d’un nouveau nœud</p>
+<p class="tight indent-1">1) Allocation en mémoire d’un <b>nouveau</b> nœud</p>
+<img class="fig" src="./medias/12_add_alloc.svg" alt="ptr_new_node pointe sur un nouveau nœud non initialisé" style="width: 621px;">
+<pre style="width: 1325px; margin: 20px auto 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.5em;">
+<span class="purple">struct node</span> *ptr_new_node = <span class="blue">malloc</span>(sizeof(<span class="purple">struct node</span>));
+if (ptr_new_node == NULL) return EXIT_FAILURE;
+</code></pre>
+</section>
+
+<section>
+<h2>Listes chaînées : ajout</h2>
+<p class="tight"><highlight>Ajout</highlight> d’un nouveau nœud</p>
+<p class="tight indent-1">2) Initialisation en mémoire d’un <b>nouveau</b> nœud</p>
+<img class="fig" src="./medias/12_add_init.svg" alt="Le nouveau nœud contient Anne et NULL" style="width: 632px;">
+<pre style="width: 1450px; margin: 20px auto 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.5em;">
+fgets(ptr_new_node<span class="blue">-&gt;</span>name, sizeof(ptr_new_node<span class="blue">-&gt;</span>name), stdin);
+ptr_new_node<span class="blue">-&gt;</span>ptr_next = NULL;
+</code></pre>
+</section>
+
+<section>
+<h2>Listes chaînées : ajout</h2>
+<p class="tight"><highlight>Ajout</highlight> d’un nouveau nœud (suite)</p>
+<p class="tight indent-1">3) Ajout du nouveau nœud à une liste <b>vide</b></p>
+<div class="figrow">
+<img class="fig" src="./medias/12_add_empty_1.svg" alt="Schéma de la liste : add empty 1" style="width: 632px;">
+<pre style="width: 749px; margin: 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.5em;">
+if (ptr_first <span class="red">==</span> NULL)
+{
+
+
+}
+</code></pre>
+</div>
+</section>
+
+<section>
+<h2>Listes chaînées : ajout</h2>
+<p class="tight"><highlight>Ajout</highlight> d’un nouveau nœud (suite)</p>
+<p class="tight indent-1">3) Ajout du nouveau nœud à une liste <b>vide</b></p>
+<div class="figrow">
+<img class="fig" src="./medias/12_add_empty_2.svg" alt="Schéma de la liste : add empty 2" style="width: 632px;">
+<pre style="width: 749px; margin: 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.5em;">
+if (ptr_first <span class="red">==</span> NULL)
+{
+  <span class="blue">ptr_first = ptr_new_node;</span>
+
+}
+</code></pre>
+</div>
+</section>
+
+<section>
+<h2>Listes chaînées : ajout</h2>
+<p class="tight"><highlight>Ajout</highlight> d’un nouveau nœud (suite)</p>
+<p class="tight indent-1">3) Ajout du nouveau nœud à une liste <b>vide</b></p>
+<div class="figrow">
+<img class="fig" src="./medias/12_add_empty_3.svg" alt="Schéma de la liste : add empty 3" style="width: 592px;">
+<pre style="width: 749px; margin: 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.5em;">
+if (ptr_first <span class="red">==</span> NULL)
+{
+  ptr_first = ptr_new_node;
+
+}
+</code></pre>
+</div>
+</section>
+
+<section>
+<h2>Listes chaînées : ajout</h2>
+<p class="tight"><highlight>Ajout</highlight> d’un nouveau nœud (suite)</p>
+<p class="tight indent-1">4) Ajout d’un nœud <b>au début</b> de chaîne</p>
+<img class="fig" src="./medias/12_add_first_1.svg" alt="Schéma de la liste : add first 1" style="width: 1293px;">
+<pre style="width: 842px; margin: 20px auto 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.5em;">
+if (ptr_first <span class="red">!=</span> NULL)
+{
+
+
+}
+</code></pre>
+</section>
+
+<section>
+<h2>Listes chaînées : ajout</h2>
+<p class="tight"><highlight>Ajout</highlight> d’un nouveau nœud (suite)</p>
+<p class="tight indent-1">4) Ajout d’un nœud <b>au début</b> de chaîne</p>
+<img class="fig" src="./medias/12_add_first_2.svg" alt="Schéma de la liste : add first 2" style="width: 1293px;">
+<pre style="width: 780px; margin: 20px auto 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.5em;">
+<span class="blue">ptr_new_node-&gt;ptr_next = ptr_first;</span>
+</code></pre>
+</section>
+
+<section>
+<h2>Listes chaînées : ajout</h2>
+<p class="tight"><highlight>Ajout</highlight> d’un nouveau nœud (suite)</p>
+<p class="tight indent-1">4) Ajout d’un nœud <b>au début</b> de chaîne</p>
+<img class="fig" src="./medias/12_add_first_3.svg" alt="Schéma de la liste : add first 3" style="width: 1297px;">
+<pre style="width: 850px; margin: 20px auto 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.5em;">
+if (ptr_first <span class="red">!=</span> NULL)
+{
+  ptr_new_node-&gt;ptr_next = ptr_first;
+  <span class="blue">ptr_first = ptr_new_node;</span>
+}
+</code></pre>
+</section>
+
+<section>
+<h2>Listes chaînées : ajout</h2>
+<p class="tight"><highlight>Ajout</highlight> d’un nouveau nœud (suite)</p>
+<p class="tight indent-1">4) Ajout d’un nœud <b>au début</b> de chaîne</p>
+<img class="fig" src="./medias/12_add_first_4.svg" alt="Schéma de la liste : add first 4" style="width: 1259px;">
+<pre style="width: 850px; margin: 20px auto 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.5em;">
+if (ptr_first <span class="red">!=</span> NULL)
+{
+  ptr_new_node-&gt;ptr_next = ptr_first;
+  ptr_first = ptr_new_node;
+}
+</code></pre>
+</section>
+
+<section>
+<h2>Listes chaînées : ajout</h2>
+<p class="tight"><highlight>Ajout</highlight> d’un nouveau nœud (suite)</p>
+<p class="tight indent-1">Les étapes 3 et 4 réunies :</p>
+<pre style="width: 907px; margin: 10px 0 10px 300px;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.5em;">
+ptr_new_node-&gt;ptr_next = NULL;
+if (ptr_first == NULL)
+   ptr_first = ptr_new_node;
+else
+{
+   ptr_new_node-&gt;ptr_next = ptr_first;
+   ptr_first            = ptr_new_node;
+}
+</code></pre>
+<p class="tight indent-1">se simplifient en :</p>
+<pre style="width: 907px; margin: 10px 0 10px 300px;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.5em;">
+ptr_new_node-&gt;ptr_next = ptr_first;
+ptr_first            = ptr_new_node;
+</code></pre>
+</section>
+
+<section>
+<h2>Listes chaînées : affichage</h2>
+<p class="tight"><highlight>Affichage</highlight></p>
+<img class="fig" src="./medias/12_display_1.svg" alt="Schéma de la liste : display 1" style="width: 960px;">
+</section>
+
+<section>
+<h2>Listes chaînées : affichage</h2>
+<p class="tight"><highlight>Affichage</highlight></p>
+<img class="fig" src="./medias/12_display_2.svg" alt="Schéma de la liste : display 2" style="width: 960px;">
+<pre style="width: 706px; margin: 20px auto 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.5em;">
+<span class="purple">struct node</span><span class="blue"> *ptr;</span>
+<span class="blue">ptr = ptr_first;</span>
+while (ptr != NULL)
+{
+  printf("%s\n", ptr-&gt;name);
+  ptr = ptr-&gt;ptr_next;
+}
+</code></pre>
+</section>
+
+<section>
+<h2>Listes chaînées : affichage</h2>
+<p class="tight"><highlight>Affichage</highlight></p>
+<img class="fig" src="./medias/12_display_3.svg" alt="Schéma de la liste : display 3" style="width: 960px;">
+<pre style="width: 749px; margin: 20px auto 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.5em;">
+<span class="purple">struct node</span><span class="blue"> *ptr;</span>
+ptr = ptr_first;
+while (<span class="blue">ptr != NULL</span>) // <span class="blue">true</span>
+{
+  printf("%s\n", <span class="blue">ptr-&gt;name</span>);
+  ptr = ptr-&gt;ptr_next;
+}
+</code></pre>
+</section>
+
+<section>
+<h2>Listes chaînées : affichage</h2>
+<p class="tight"><highlight>Affichage</highlight></p>
+<img class="fig" src="./medias/12_display_4.svg" alt="Schéma de la liste : display 4" style="width: 960px;">
+<pre style="width: 706px; margin: 20px auto 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.5em;">
+<span class="purple">struct node</span><span class="blue"> *ptr;</span>
+ptr = ptr_first;
+while (ptr != NULL)
+{
+  printf("%s\n", ptr-&gt;name);
+  <span class="blue">ptr = ptr-&gt;ptr_next;</span>
+}
+</code></pre>
+</section>
+
+<section>
+<h2>Listes chaînées : affichage</h2>
+<p class="tight"><highlight>Affichage</highlight></p>
+<img class="fig" src="./medias/12_display_5.svg" alt="Schéma de la liste : display 5" style="width: 960px;">
+<pre style="width: 749px; margin: 20px auto 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.5em;">
+<span class="purple">struct node</span><span class="blue"> *ptr;</span>
+ptr = ptr_first;
+while (<span class="blue">ptr != NULL</span>) // <span class="blue">true</span>
+{
+  printf("%s\n", <span class="blue">ptr-&gt;name</span>);
+  ptr = ptr-&gt;ptr_next;
+}
+</code></pre>
+</section>
+
+<section>
+<h2>Listes chaînées : affichage</h2>
+<p class="tight"><highlight>Affichage</highlight></p>
+<img class="fig" src="./medias/12_display_6.svg" alt="Schéma de la liste : display 6" style="width: 960px;">
+<pre style="width: 706px; margin: 20px auto 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.5em;">
+<span class="purple">struct node</span><span class="blue"> *ptr;</span>
+ptr = ptr_first;
+while (ptr != NULL)
+{
+  printf("%s\n", ptr-&gt;name);
+  <span class="blue">ptr = ptr-&gt;ptr_next;</span>
+}
+</code></pre>
+</section>
+
+<section>
+<h2>Listes chaînées : affichage</h2>
+<p class="tight"><highlight>Affichage</highlight></p>
+<img class="fig" src="./medias/12_display_7.svg" alt="Schéma de la liste : display 7" style="width: 960px;">
+<pre style="width: 749px; margin: 20px auto 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.5em;">
+<span class="purple">struct node</span><span class="blue"> *ptr;</span>
+ptr = ptr_first;
+while <span class="ring">(ptr != NULL)</span>  <span class="red">⟶ false</span>
+{
+  printf("%s\n", ptr-&gt;name);
+  ptr = ptr-&gt;ptr_next;
+}
+</code></pre>
+</section>
+
+      </section>
+
+      <!----------          PROGRAMME          ---------->
+      <section>
+
+<section>
+<h2>Listes chaînées : programme (1)</h2>
+<pre style="width: 1300px;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.6em;">
+#include &lt;ctype.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+<span class="purple">struct node</span>
+{
+  char name[20];
+  <span class="purple">struct node</span> *ptr_next;
+};
+
+bool add_node(<span class="purple">struct node</span> <span class="red">**</span>ptr_ptr_first);
+void display_list(<span class="purple">struct node</span> *ptr_first);
+void empty_list(<span class="purple">struct node</span> <span class="red">**</span>ptr_ptr_first);
+</code></pre>
+</section>
+
+<section>
+<h2>Listes chaînées : programme (2)</h2>
+<pre style="width: 1300px;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.4em;">
+<span class="blue">int main(void)</span>
+{
+  <span class="blue">struct node *ptr_first = NULL;</span>
+  char choice;
+  printf("Insert a new name (Y/N)? ");
+  scanf(" %c", &amp;choice);
+  while (toupper(choice) != 'N')
+  {
+    if (!<span class="blue">add_node(&amp;ptr_first)</span>)
+    {
+      empty_list(&amp;ptr_first);
+      return EXIT_FAILURE;
+    }
+    printf("Insert a new name (Y/N)? ");
+    scanf(" %c", &amp;choice);
+  }
+  <span class="blue">display_list(ptr_first);</span>
+  <span class="blue">empty_list(&amp;ptr_first);</span>
+  return 0;
+}
+</code></pre>
+</section>
+
+<section>
+<h2>Listes chaînées : programme (3)</h2>
+<pre style="width: 1300px;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.4em;">
+<span class="blue">bool add_node(</span><span class="purple">struct node</span> <span class="red">**</span>ptr_ptr_first<span class="blue">)</span>
+{
+  <span class="purple">struct node</span> *ptr_new_node;
+  ptr_new_node = malloc(sizeof(<span class="purple">struct node</span>));
+  if (ptr_new_node == NULL)
+  {
+    printf("Not enough memory\n");
+    return false;
+  }
+
+  printf("Enter a name: ");
+  int c;
+  while ((c = getchar()) != '\n' &amp;&amp; c != EOF)
+  {
+  }
+  fgets(ptr_new_node-&gt;name, sizeof(ptr_new_node-&gt;name), stdin);
+  ptr_new_node-&gt;name[strcspn(ptr_new_node-&gt;name, "\n")] = '\0';
+
+  ptr_new_node-&gt;ptr_next = <span class="red">*</span>ptr_ptr_first;
+  <span class="red">*</span>ptr_ptr_first        = ptr_new_node<span class="blue">;</span>
+  return true;
+}
+</code></pre>
+</section>
+
+<section>
+<h2>Listes chaînées : programme (4)</h2>
+<pre style="width: 1300px;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.3em;">
+<span class="blue">void display_list(</span><span class="purple">struct node</span> *ptr_first<span class="blue">)</span>
+{
+  <span class="purple">struct node</span> *ptr;
+  ptr = ptr_first;
+  if (ptr == NULL)
+    printf("The list is empty\n");
+  else
+  {
+    printf("\nList content:\n");
+    while (ptr != NULL)
+    {
+      printf("%s\n", ptr-&gt;name);
+      ptr = ptr-&gt;ptr_next;
+    }
+  }
+}
+</code></pre>
+</section>
+
+<section>
+<h2>Listes chaînées : programme (5)</h2>
+<pre style="width: 1300px;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.3em;">
+<span class="blue">void empty_list(</span><span class="purple">struct node</span> <span class="red">**</span>ptr_ptr_first<span class="blue">)</span>
+{
+  <span class="purple">struct node</span> *ptr, *next;
+  ptr = <span class="red">*</span>ptr_ptr_first;
+  while (ptr != NULL)
+  {
+    next = ptr-&gt;ptr_next;  // (1) save the next node
+    free(ptr);             // (2) free the current node
+    ptr = next;            // (3) go to the saved node
+  }
+  <span class="blue">*ptr_ptr_first = NULL;</span>   // the caller's list is now empty
+}
+
+// (1) must come before (2): after free(ptr),
+// reading ptr-&gt;ptr_next is undefined behavior
+</code></pre>
+</section>
+
+      </section>
+
+      <!----------          EXERCICES          ---------->
+      <section>
+        <h2>📝 Exercices</h2>
+        <p style="text-align: center; padding-left: 0;">
+          <a href="https://he-arc.github.io/1242.1-Langage_C/docs/cours/chapitre12cours/">Exercices du chapitre 12</a>
+        </p>
+      </section>
+
+      <!----------          ANNEXE          ---------->
+      <section>
+
+<section>
+<h2>ANNEXE</h2>
+<br>
+<p class="tight"><highlight>Listes chaînées avec deux pointeurs</highlight></p>
+<p class="tight">ptr_first : pointe sur le premier nœud</p>
+<p class="tight">ptr_last&nbsp; : pointe sur le dernier nœud</p>
+</section>
+
+<section>
+<h2 class="long-title">Exemple : liste simplement chaînée contenant des noms</h2>
+<img class="fig" src="./medias/12_two_ptr_example.svg" alt="Schéma de la liste : two ptr example" style="width: 1380px; margin-top: 80px;">
+</section>
+
+<section>
+<h2>Annexe</h2>
+<div class="figrow">
+<div>
+<p class="flush tight">Déclaration du type nœud :</p>
+<pre style="width: 793px; margin: 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.44em;">
+<span class="purple">struct node</span>
+{
+   char         name[20];
+   <span class="purple">struct node</span> *ptr_next;
+};
+</code></pre>
+<p class="flush tight">Déclaration des deux pointeurs :</p>
+<pre style="width: 795px; margin: 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.44em;">
+<span class="purple">struct node</span> *ptr_first = NULL,
+            *ptr_last = NULL;
+</code></pre>
+<p class="flush tight">Alternative avec <span class="mono" style="font-weight: normal;">typedef</span></p>
+<pre style="width: 793px; margin: 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.44em;">
+typedef struct node <span class="purple">Node</span>;
+<span class="purple">Node</span> *ptr_first, *ptr_last;
+</code></pre>
+</div>
+<img class="fig" src="./medias/12_two_ptr_declaration.svg" alt="Schéma de la liste : two ptr declaration" style="width: 515px;">
+</div>
+</section>
+
+<section>
+<h2>Annexe</h2>
+<div class="framed tightlist" style="width: 1230px; margin: 0 auto; padding: 4px 16px; font-size: 0.85em;">
+<p class="flush tight"><b>Opérations de base :</b></p>
+<p class="flush tight">a)&nbsp; Initialisation des pointeurs</p>
+<p class="flush tight">b)&nbsp; Ajouter un nœud</p>
+<p class="flush tight" style="padding-left: 70px;">1) Allocation mémoire d’un nouveau nœud</p>
+<p class="flush tight" style="padding-left: 70px;">2) Initialisation du nœud</p>
+<p class="flush tight" style="padding-left: 70px;">3) Ajout du nœud à la liste</p>
+<p class="flush tight" style="padding-left: 140px;">Au début de la liste</p>
+<p class="flush tight" style="padding-left: 140px;">À la fin de la liste</p>
+<p class="flush tight">c)&nbsp; Afficher la liste</p>
+</div>
+<p class="tight">a) Initialisation des pointeurs</p>
+<div class="figrow">
+<pre style="width: 400px; margin: 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.44em;">
+ptr_first = NULL;
+ptr_last  = NULL;
+</code></pre>
+<img class="fig" src="./medias/12_two_ptr_init.svg" alt="Schéma de la liste : two ptr init" style="width: 157px;">
+</div>
+</section>
+
+<section>
+<h2>Annexe</h2>
+<p class="tight">b) Ajouter un nœud</p>
+<p class="tight indent-1">1) Allocation en mémoire d’un nouveau nœud</p>
+<div class="figrow">
+<img class="fig" src="./medias/12_two_ptr_alloc.svg" alt="Schéma de la liste : two ptr alloc" style="width: 448px;">
+<pre style="width: 891px; margin: 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.44em;">
+<span class="purple">struct node</span> *elem;
+elem = <span class="blue">malloc</span>(sizeof(<span class="purple">struct node</span>));
+if (elem == NULL) return EXIT_FAILURE;
+</code></pre>
+</div>
+<p class="tight indent-1">2) Initialisation d’un nœud</p>
+<div class="figrow">
+<img class="fig" src="./medias/12_two_ptr_init_node.svg" alt="Schéma de la liste : two ptr init node" style="width: 458px;">
+<pre style="width: 1130px; margin: 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.44em;">
+fgets(elem<span class="blue">-&gt;</span>name, sizeof(elem<span class="blue">-&gt;</span>name), stdin);
+elem<span class="blue">-&gt;</span>ptr_next = NULL;
+</code></pre>
+</div>
+</section>
+
+<section>
+<h2>Annexe</h2>
+<p class="tight indent-1">b) Ajouter un nœud</p>
+<p class="tight indent-2">3) Ajout d’un nœud à une liste vide</p>
+<div class="figrow">
+<img class="fig" src="./medias/12_two_ptr_empty_1.svg" alt="Schéma de la liste : two ptr empty 1" style="width: 477px;">
+<pre style="width: 662px; margin: 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.44em;">
+if (ptr_last == NULL)
+{
+
+
+}
+</code></pre>
+</div>
+</section>
+
+<section>
+<h2>Annexe</h2>
+<p class="tight indent-1">b) Ajouter un nœud</p>
+<p class="tight indent-2">3) Ajout d’un nœud à une liste vide</p>
+<div class="figrow">
+<img class="fig" src="./medias/12_two_ptr_empty_2.svg" alt="Schéma de la liste : two ptr empty 2" style="width: 477px;">
+<pre style="width: 662px; margin: 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.44em;">
+if (ptr_last == NULL)
+{
+  <span class="blue">ptr_first = elem;</span>
+
+}
+</code></pre>
+</div>
+</section>
+
+<section>
+<h2>Annexe</h2>
+<p class="tight indent-1">b) Ajouter un nœud</p>
+<p class="tight indent-2">3) Ajout d’un nœud à une liste vide</p>
+<div class="figrow">
+<img class="fig" src="./medias/12_two_ptr_empty_3.svg" alt="Schéma de la liste : two ptr empty 3" style="width: 477px;">
+<pre style="width: 662px; margin: 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.44em;">
+if (ptr_last == NULL)
+{
+  ptr_first = elem;
+  <span class="blue">ptr_last = elem;</span>
+}
+</code></pre>
+</div>
+</section>
+
+<section>
+<h2>Annexe</h2>
+<p class="tight indent-1">b) Ajouter un nœud</p>
+<p class="tight indent-2">3) Ajout d’un nœud à une liste vide</p>
+<div class="figrow">
+<img class="fig" src="./medias/12_two_ptr_empty_4.svg" alt="Schéma de la liste : two ptr empty 4" style="width: 477px;">
+<pre style="width: 662px; margin: 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.44em;">
+if (ptr_last == NULL)
+{
+  ptr_first = elem;
+  ptr_last = elem;
+}
+</code></pre>
+</div>
+</section>
+
+<section>
+<h2>Annexe</h2>
+<p class="tight indent-1">b) Ajouter un nœud</p>
+<p class="tight indent-2">3) Ajout d’un nœud <b>au début</b> de liste</p>
+<img class="fig" src="./medias/12_two_ptr_first_1.svg" alt="Schéma de la liste : two ptr first 1" style="width: 1137px;">
+<pre style="width: 672px; margin: 20px auto 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.44em;">
+if (ptr_last != NULL)
+{
+
+
+}
+</code></pre>
+</section>
+
+<section>
+<h2>Annexe</h2>
+<p class="tight indent-1">b) Ajouter un nœud</p>
+<p class="tight indent-2">3) Ajout d’un nœud <b>au début</b> de liste</p>
+<img class="fig" src="./medias/12_two_ptr_first_2.svg" alt="Schéma de la liste : two ptr first 2" style="width: 1137px;">
+<pre style="width: 672px; margin: 20px auto 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.44em;">
+if (ptr_last != NULL)
+{
+  <span class="blue">elem-&gt;ptr_next = ptr_first;</span>
+
+}
+</code></pre>
+</section>
+
+<section>
+<h2>Annexe</h2>
+<p class="tight indent-1">b) Ajouter un nœud</p>
+<p class="tight indent-2">3) Ajout d’un nœud <b>au début</b> de liste</p>
+<img class="fig" src="./medias/12_two_ptr_first_3.svg" alt="Schéma de la liste : two ptr first 3" style="width: 1137px;">
+<pre style="width: 672px; margin: 20px auto 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.44em;">
+if (ptr_last != NULL)
+{
+  elem-&gt;ptr_next = ptr_first;
+  <span class="blue">ptr_first = elem;</span>
+}
+</code></pre>
+</section>
+
+<section>
+<h2>Annexe</h2>
+<p class="tight indent-1">b) Ajouter un nœud</p>
+<p class="tight indent-2">3) Ajout d’un nœud <b>au début</b> de liste</p>
+<img class="fig" src="./medias/12_two_ptr_first_4.svg" alt="Schéma de la liste : two ptr first 4" style="width: 1137px;">
+<pre style="width: 672px; margin: 20px auto 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.44em;">
+if (ptr_last != NULL)
+{
+  elem-&gt;ptr_next = ptr_first;
+  ptr_first = elem;
+}
+</code></pre>
+</section>
+
+<section>
+<h2>Annexe</h2>
+<p class="tight indent-1">b) Ajouter un nœud</p>
+<p class="tight indent-2">3) Ajout d’un nœud <b>à la fin</b> de liste</p>
+<img class="fig" src="./medias/12_two_ptr_last_1.svg" alt="Schéma de la liste : two ptr last 1" style="width: 1470px;">
+<pre style="width: 662px; margin: 20px auto 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.44em;">
+if (ptr_last != NULL)
+{
+
+
+}
+</code></pre>
+</section>
+
+<section>
+<h2>Annexe</h2>
+<p class="tight indent-1">b) Ajouter un nœud</p>
+<p class="tight indent-2">3) Ajout d’un nœud <b>à la fin</b> de liste</p>
+<img class="fig" src="./medias/12_two_ptr_last_2.svg" alt="Schéma de la liste : two ptr last 2" style="width: 1470px;">
+<pre style="width: 662px; margin: 20px auto 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.44em;">
+if (ptr_last != NULL)
+{
+  <span class="blue">ptr_last-&gt;ptr_next = elem;</span>
+  <span class="red">ptr_last = elem;</span>
+}
+</code></pre>
+</section>
+
+<section>
+<h2>Annexe</h2>
+<p class="tight indent-1">b) Ajouter un nœud</p>
+<p class="tight indent-2">3) Ajout d’un nœud <b>à la fin</b> de liste</p>
+<img class="fig" src="./medias/12_two_ptr_last_3.svg" alt="Schéma de la liste : two ptr last 3" style="width: 1470px;">
+<pre style="width: 662px; margin: 20px auto 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.44em;">
+if (ptr_last != NULL)
+{
+  ptr_last-&gt;ptr_next = elem;
+  ptr_last = elem;
+}
+</code></pre>
+</section>
+
+<section>
+<h2>Annexe</h2>
+<p class="tight"><b class="green">Bon usage : </b>définir une structure pour la liste !</p>
+<img class="fig" src="./medias/12_list_struct.svg" alt="Schéma de la liste : list struct" style="width: 1300px;">
+<pre style="width: 952px; margin: 10px auto 0;"><code
+  class="c"
+  data-trim
+  data-noescape
+  style="font-size: 1.3em;">
+struct list
+{
+  <span class="purple">struct node</span> *ptr_first;
+  <span class="purple">struct node</span> *ptr_last;
+};
+
+struct list <span class="red">*</span>my_list;
+my_list = malloc(sizeof(struct list));
+if (my_list == NULL) return EXIT_FAILURE;
+my_list-&gt;ptr_first = NULL;
+my_list-&gt;ptr_last = NULL;
+
+<span class="blue">add_node(my_list);</span>
+
+<span class="light">// instead of <b>add_node(&amp;ptr_first, &amp;ptr_last);</b></span>
+</code></pre>
+</section>
+
+      </section>
+
+    </div>
+  </div>
+
+  <!----------          CONTENT          ---------->
+
+  <script src="dist/reveal.js"></script>
+  <script src="plugin/notes/notes.js"></script>
+  <script src="plugin/markdown/markdown.js"></script>
+  <script src="plugin/highlight/highlight.js"></script>
+  <script>
+    // More info about initialization & config:
+    // - https://revealjs.com/initialization/
+    // - https://revealjs.com/config/
+    Reveal.initialize({
+      hash: true,
+      width: 1920,
+      height: 1080,
+      transition: "none",
+      center: false,
+      slideNumber: 'c/t',
+
+      // Learn about plugins: https://revealjs.com/plugins/
+      plugins: [RevealMarkdown, RevealHighlight, RevealNotes]
+    });
+  </script>
+</body>
+
+</html>

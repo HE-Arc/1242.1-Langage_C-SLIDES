@@ -1,0 +1,38 @@
+@startuml
+' Chapter 12 - pointer to a structure: ptr_patient->height, ptr_patient->birthDate.year
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam defaultFontSize 18
+skinparam defaultFontName monospaced
+skinparam ArrowColor black
+skinparam ArrowThickness 1.5
+<style>
+rectangle {
+  HorizontalAlignment left
+}
+</style>
+skinparam card {
+  BackgroundColor #F8F8BE
+  BorderColor black
+}
+
+' Pointer variable: an invisible frame whose title names the variable, holding a card with only
+' its (fictitious) address. Frame padding is not configurable, so leading non-breaking spaces
+' shift the title onto the card's left edge.
+' Struct variable: a label holding a creole table, since a map always draws a header row. The
+' name is the label's bold first line; a blank last line keeps the label's centre, where the
+' arrow attaches, on the table's middle.
+rectangle "<U+00A0><size:4><U+00A0></size>ptr_patient" as ptr_patient #transparent;line:transparent {
+  card "0x7ffd5e8c" as ptr_patient_value
+}
+label patient [
+<b>patient_x</b>
+<#white,#black>| name | "Jean" |
+| birthDate | {…, …, 1976} |
+| height | 190.0 |
+<U+00A0>
+]
+
+ptr_patient_value --> patient
+@enduml
