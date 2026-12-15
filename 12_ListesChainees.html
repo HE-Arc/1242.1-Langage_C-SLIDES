@@ -314,17 +314,17 @@
 <h2>Listes chaînées : exemple</h2>
 <div class="figrow">
 <div>
-<p class="flush tight">Déclaration d’une structure <span class="mono" style="font-weight: normal;">node</span></p>
+<p class="flush tight">Déclaration du type <span class="mono" style="font-weight: normal;">Node</span></p>
 <pre style="width: 778px; margin: 0;"><code
   class="c"
   data-trim
   data-noescape
   style="font-size: 1.5em;">
-<span class="purple">struct node</span>
+typedef <span class="purple">struct node</span>
 {
    char          name[20];
    <span class="purple">struct node</span> *ptr_next;
-};
+} <span class="purple">Node</span>;
 </code></pre>
 <p class="flush tight">Déclaration d'un pointeur</p>
 <pre style="width: 778px; margin: 0;"><code
@@ -332,19 +332,10 @@
   data-trim
   data-noescape
   style="font-size: 1.5em;">
-<span class="purple">struct node</span> *ptr_first = NULL;
-</code></pre>
-<p class="flush tight">Alternative avec <span class="mono" style="font-weight: normal;">typedef</span></p>
-<pre style="width: 778px; margin: 0;"><code
-  class="c"
-  data-trim
-  data-noescape
-  style="font-size: 1.5em;">
-typedef struct node <span class="purple">Node</span>;
 <span class="purple">Node</span> *ptr_first = NULL;
 </code></pre>
 </div>
-<img class="fig" src="./medias/12_node_declaration.svg" alt="Type struct node (name, ptr_next) et pointeur ptr_first à NULL" style="width: 279px;">
+<img class="fig" src="./medias/12_node_declaration.svg" alt="Type Node (name, ptr_next) et pointeur ptr_first à NULL" style="width: 279px;">
 </div>
 </section>
 
@@ -356,14 +347,17 @@ typedef struct node <span class="purple">Node</span>;
 <section>
 <h2>Listes chaînées : opérations</h2>
 <div class="framed">
-<p class="flush"><highlight style="font-size: 1.15em;">Opérations de base</highlight></p>
-<p class="tight" style="padding-left: 100px;"><b><span class="blue">Initialisation </span>du pointeur sur le 1<sup>er</sup> nœud</b></p>
-<p class="tight" style="padding-left: 100px;"><b><span class="blue">Ajout</span> d'un nouveau nœud</b></p>
+<p class="flush"><highlight style="font-size: 1.15em;">Opérations de base : CRUD</highlight></p>
+<p class="tight" style="padding-left: 100px;"><b><span class="blue">Initialisation </span>du pointeur sur le 1<sup>er</sup> nœud</b> (liste vide)</p>
+<p class="tight" style="padding-left: 100px;"><b><span class="blue">C</span>reate : <span class="blue">ajout</span> d'un nouveau nœud</b></p>
 <p class="tight" style="padding-left: 200px;">- Allocation mémoire d’un nouveau nœud</p>
 <p class="tight" style="padding-left: 200px;">- Initialisation du nouveau nœud</p>
 <p class="tight" style="padding-left: 200px;">- Ajout du nouveau nœud à une liste vide</p>
 <p class="tight" style="padding-left: 200px;">- Ajout du nouveau nœud au début d’une liste non vide</p>
-<p class="tight" style="padding-left: 100px;"><b><span class="blue">Affichage</span> de la liste</b></p>
+<p class="tight" style="padding-left: 100px;"><b><span class="blue">R</span>ead : <span class="blue">affichage</span> de la liste</b></p>
+<p class="tight gray" style="padding-left: 100px;"><b>U</b>pdate : modification d’un nœud → en exercice</p>
+<p class="tight gray" style="padding-left: 100px;"><b>D</b>elete : suppression d’un nœud → en exercice</p>
+<p class="tight" style="padding-left: 200px;">- Libération de toute la liste : programme (5)</p>
 </div>
 </section>
 
@@ -392,7 +386,7 @@ ptr_first = NULL;
   data-trim
   data-noescape
   style="font-size: 1.5em;">
-<span class="purple">struct node</span> *ptr_new_node = <span class="blue">malloc</span>(sizeof(<span class="purple">struct node</span>));
+<span class="purple">Node</span> *ptr_new_node = <span class="blue">malloc</span>(sizeof(<span class="purple">Node</span>));
 if (ptr_new_node == NULL) return EXIT_FAILURE;
 </code></pre>
 </section>
@@ -584,7 +578,7 @@ ptr_first            = ptr_new_node;
   data-trim
   data-noescape
   style="font-size: 1.5em;">
-<span class="purple">struct node</span><span class="blue"> *ptr;</span>
+<span class="purple">Node</span><span class="blue"> *ptr;</span>
 <span class="blue">ptr = ptr_first;</span>
 while (ptr != NULL)
 {
@@ -603,7 +597,7 @@ while (ptr != NULL)
   data-trim
   data-noescape
   style="font-size: 1.5em;">
-<span class="purple">struct node</span><span class="blue"> *ptr;</span>
+<span class="purple">Node</span><span class="blue"> *ptr;</span>
 ptr = ptr_first;
 while (<span class="blue">ptr != NULL</span>) // <span class="blue">true</span>
 {
@@ -622,7 +616,7 @@ while (<span class="blue">ptr != NULL</span>) // <span class="blue">true</span>
   data-trim
   data-noescape
   style="font-size: 1.5em;">
-<span class="purple">struct node</span><span class="blue"> *ptr;</span>
+<span class="purple">Node</span><span class="blue"> *ptr;</span>
 ptr = ptr_first;
 while (ptr != NULL)
 {
@@ -641,7 +635,7 @@ while (ptr != NULL)
   data-trim
   data-noescape
   style="font-size: 1.5em;">
-<span class="purple">struct node</span><span class="blue"> *ptr;</span>
+<span class="purple">Node</span><span class="blue"> *ptr;</span>
 ptr = ptr_first;
 while (<span class="blue">ptr != NULL</span>) // <span class="blue">true</span>
 {
@@ -660,7 +654,7 @@ while (<span class="blue">ptr != NULL</span>) // <span class="blue">true</span>
   data-trim
   data-noescape
   style="font-size: 1.5em;">
-<span class="purple">struct node</span><span class="blue"> *ptr;</span>
+<span class="purple">Node</span><span class="blue"> *ptr;</span>
 ptr = ptr_first;
 while (ptr != NULL)
 {
@@ -679,7 +673,7 @@ while (ptr != NULL)
   data-trim
   data-noescape
   style="font-size: 1.5em;">
-<span class="purple">struct node</span><span class="blue"> *ptr;</span>
+<span class="purple">Node</span><span class="blue"> *ptr;</span>
 ptr = ptr_first;
 while <span class="ring">(ptr != NULL)</span>  <span class="red">⟶ false</span>
 {
@@ -706,15 +700,15 @@ while <span class="ring">(ptr != NULL)</span>  <span class="red">⟶ false</span
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
-<span class="purple">struct node</span>
+typedef <span class="purple">struct node</span>
 {
   char name[20];
   <span class="purple">struct node</span> *ptr_next;
-};
+} <span class="purple">Node</span>;
 
-bool add_node(<span class="purple">struct node</span> <span class="red">**</span>ptr_ptr_first);
-void display_list(<span class="purple">struct node</span> *ptr_first);
-void empty_list(<span class="purple">struct node</span> <span class="red">**</span>ptr_ptr_first);
+bool add_node(<span class="purple">Node</span> <span class="red">**</span>ptr_ptr_first);
+void display_list(<span class="purple">Node</span> *ptr_first);
+void empty_list(<span class="purple">Node</span> <span class="red">**</span>ptr_ptr_first);
 </code></pre>
 </section>
 
@@ -727,7 +721,7 @@ void empty_list(<span class="purple">struct node</span> <span class="red">**</sp
   style="font-size: 1.4em;">
 <span class="blue">int main(void)</span>
 {
-  <span class="blue">struct node *ptr_first = NULL;</span>
+  <span class="blue">Node *ptr_first = NULL;</span>
   char choice;
   printf("Insert a new name (Y/N)? ");
   scanf(" %c", &amp;choice);
@@ -755,10 +749,10 @@ void empty_list(<span class="purple">struct node</span> <span class="red">**</sp
   data-trim
   data-noescape
   style="font-size: 1.4em;">
-<span class="blue">bool add_node(</span><span class="purple">struct node</span> <span class="red">**</span>ptr_ptr_first<span class="blue">)</span>
+<span class="blue">bool add_node(</span><span class="purple">Node</span> <span class="red">**</span>ptr_ptr_first<span class="blue">)</span>
 {
-  <span class="purple">struct node</span> *ptr_new_node;
-  ptr_new_node = malloc(sizeof(<span class="purple">struct node</span>));
+  <span class="purple">Node</span> *ptr_new_node;
+  ptr_new_node = malloc(sizeof(<span class="purple">Node</span>));
   if (ptr_new_node == NULL)
   {
     printf("Not enough memory\n");
@@ -787,9 +781,9 @@ void empty_list(<span class="purple">struct node</span> <span class="red">**</sp
   data-trim
   data-noescape
   style="font-size: 1.3em;">
-<span class="blue">void display_list(</span><span class="purple">struct node</span> *ptr_first<span class="blue">)</span>
+<span class="blue">void display_list(</span><span class="purple">Node</span> *ptr_first<span class="blue">)</span>
 {
-  <span class="purple">struct node</span> *ptr;
+  <span class="purple">Node</span> *ptr;
   ptr = ptr_first;
   if (ptr == NULL)
     printf("The list is empty\n");
@@ -813,9 +807,9 @@ void empty_list(<span class="purple">struct node</span> <span class="red">**</sp
   data-trim
   data-noescape
   style="font-size: 1.3em;">
-<span class="blue">void empty_list(</span><span class="purple">struct node</span> <span class="red">**</span>ptr_ptr_first<span class="blue">)</span>
+<span class="blue">void empty_list(</span><span class="purple">Node</span> <span class="red">**</span>ptr_ptr_first<span class="blue">)</span>
 {
-  <span class="purple">struct node</span> *ptr, *next;
+  <span class="purple">Node</span> *ptr, *next;
   ptr = <span class="red">*</span>ptr_ptr_first;
   while (ptr != NULL)
   {
@@ -867,11 +861,11 @@ void empty_list(<span class="purple">struct node</span> <span class="red">**</sp
   data-trim
   data-noescape
   style="font-size: 1.44em;">
-<span class="purple">struct node</span>
+typedef <span class="purple">struct node</span>
 {
    char         name[20];
    <span class="purple">struct node</span> *ptr_next;
-};
+} <span class="purple">Node</span>;
 </code></pre>
 <p class="flush tight">Déclaration des deux pointeurs :</p>
 <pre style="width: 795px; margin: 0;"><code
@@ -879,17 +873,8 @@ void empty_list(<span class="purple">struct node</span> <span class="red">**</sp
   data-trim
   data-noescape
   style="font-size: 1.44em;">
-<span class="purple">struct node</span> *ptr_first = NULL,
-            *ptr_last = NULL;
-</code></pre>
-<p class="flush tight">Alternative avec <span class="mono" style="font-weight: normal;">typedef</span></p>
-<pre style="width: 793px; margin: 0;"><code
-  class="c"
-  data-trim
-  data-noescape
-  style="font-size: 1.44em;">
-typedef struct node <span class="purple">Node</span>;
-<span class="purple">Node</span> *ptr_first, *ptr_last;
+<span class="purple">Node</span> *ptr_first = NULL,
+     *ptr_last = NULL;
 </code></pre>
 </div>
 <img class="fig" src="./medias/12_two_ptr_declaration.svg" alt="Schéma de la liste : two ptr declaration" style="width: 515px;">
@@ -934,8 +919,8 @@ ptr_last  = NULL;
   data-trim
   data-noescape
   style="font-size: 1.44em;">
-<span class="purple">struct node</span> *elem;
-elem = <span class="blue">malloc</span>(sizeof(<span class="purple">struct node</span>));
+<span class="purple">Node</span> *elem;
+elem = <span class="blue">malloc</span>(sizeof(<span class="purple">Node</span>));
 if (elem == NULL) return EXIT_FAILURE;
 </code></pre>
 </div>
@@ -1168,14 +1153,14 @@ if (ptr_last != NULL)
   data-trim
   data-noescape
   style="font-size: 1.3em;">
-struct list
+typedef struct list
 {
-  <span class="purple">struct node</span> *ptr_first;
-  <span class="purple">struct node</span> *ptr_last;
-};
+  <span class="purple">Node</span> *ptr_first;
+  <span class="purple">Node</span> *ptr_last;
+} <span class="purple">List</span>;
 
-struct list <span class="red">*</span>my_list;
-my_list = malloc(sizeof(struct list));
+<span class="purple">List</span> <span class="red">*</span>my_list;
+my_list = malloc(sizeof(<span class="purple">List</span>));
 if (my_list == NULL) return EXIT_FAILURE;
 my_list-&gt;ptr_first = NULL;
 my_list-&gt;ptr_last = NULL;
